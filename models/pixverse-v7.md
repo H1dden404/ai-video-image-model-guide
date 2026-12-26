@@ -6,13 +6,15 @@
 
 픽스버스, 영상 모델, 2026년 12월 15일 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 공식 예제에 한국어 대사가 있습니다. 지원하는 언어 목록은 공식 글에서 못 찾음. [픽스버스](https://pixverse.ai/en/model/pixverse-v7)
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/pixverse-v7.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
 |---|---|---|---|---|
-| 참조→영상 | API 문서에 글자 한도가 없습니다. 글이 너무 길면 오류가 난다는 것만 공통 오류표에 있습니다. | API에서는 참조에 붙인 이름을 @ 와 함께 부르고, 픽스버스 CLI에서는 @image1처럼 번호로 부릅니다. 참조마다 맡은 일과 지킬 것을 적으라고 합니다. | 그림 30장, 영상 5개, 소리 5개까지이고, 섞는다고 그림이 줄어든다는 말은 없습니다. 영상과 소리는 저마다 합쳐 30초까지입니다. 소리만 넣는 것은 참조 문서는 된다, 능력 표는 안 된다고 서로 다릅니다. | 인물이 흔들리면 사람 수를 줄이고 인물마다 참조를 하나씩 맡기라고 합니다. 만들 길이가 참조 영상과 다르면 빠르기가 달라질 수 있습니다. 권하는 참조 수는 공식 글에 없습니다. |
+| 참조→영상 | API 문서에 글자 한도가 없습니다. 글이 너무 길면 오류가 난다는 것만 공통 오류표에 있습니다. | API에서는 참조에 붙인 이름을 @ 와 함께 부르고, 픽스버스 CLI에서는 @image1처럼 번호로 부릅니다. 참조마다 맡은 일과 지킬 것을 적으라고 합니다. | 그림 30장, 영상 5개, 소리 5개까지이고, 섞는다고 그림이 줄어든다는 말은 없습니다. 영상과 소리는 각각 합쳐 30초까지입니다. 소리만 넣는 것은 참조 문서는 된다, 기능 표는 안 된다고 서로 다릅니다. | 인물이 흔들리면 사람 수를 줄이고 인물마다 참조를 하나씩 맡기라고 합니다. 만들 길이가 참조 영상과 다르면 빠르기가 달라질 수 있습니다. 권하는 참조 수는 공식 글에 없습니다. |
 | 글→영상 | 「참조→영상」과 같습니다. | 여러 컷 스위치가 없으니 컷 차례를 글에 적습니다. 시간은 0.1초 단위까지 적을 수 있습니다. 공식 글쓰기 안내는 쓰는 사람의 말로 적고 대사는 원래 말로 두라고 합니다. API로 만들 때는 스위치를 켜야 소리가 납니다. | 참조를 넣지 않는 방식입니다. 길이는 3초부터 60초까지입니다. 같은 페이지의 다른 항목에는 1초부터라고 적혀 있습니다. 60초로 이어 만드는 것은 아직 시험(베타) 방식이라고 합니다. | 만들 형식과 한 문장 줄거리로 시작해, 그대로 둘 인물과 소품, 시간, 카메라, 소리, 뺄 것의 차례로 적습니다. 30초짜리면 시간 조각을 다 더해 30초가 되게 하라고 합니다. |
 | 처음 그림→영상 | API 문서에 글자 한도가 없고, V7은 글을 비워도 됩니다. 글이 너무 길면 오류가 난다는 것만 공통 오류표에 있습니다. | 그림에 있는 것을 다시 묘사하지 말고, 그림의 자세에서 시작해 다음에 바뀌는 것을 적으라고 합니다. API에서는 비율 항목을 보내지 않습니다. | 시작 그림 1장이고 비율은 그림을 따릅니다. 길이는 3초부터 60초까지입니다. 시작 그림과 참조를 함께 넣는 길은 공식 글에 없습니다. | 이 방식만 두고 권하는 조건은 공식 글에 없습니다. 그림은 20MB 안이고, 긴 변이 짧은 변의 4배를 넘지 않아야 합니다. |
 | 처음과 끝 그림→영상 | API 문서에는 V7로 하는 이 방식이 없습니다. 앱 계정으로 쓰는 공식 도구(픽스버스 CLI)에서만 되고, 그 설명서에 글자 한도는 없습니다. 글은 비워도 됩니다. | 처음 그림과 끝 그림을 차례대로 꼭 두 장 넣습니다. 그림이 석 장 이상이면 이웃한 두 장마다 하나씩 나눠 만들라고 합니다. | CLI에서 그림 2장만 넣고, 참조를 더 넣는 항목은 없습니다. 비율은 그림을 따르고 길이는 3초부터 60초까지입니다. API로 해야 하면 V6을 쓰는데 15초까지입니다. | 이 방식만 두고 권하는 조건은 공식 글에 없습니다. 480p 초안 방식으로 먼저 뽑아 보고, 14일 안에 720p나 1080p 완성본으로 바꿀 수 있습니다. |
@@ -65,14 +67,14 @@ Duration, ratio, style → Who, where, what → Light, color, music → shot1 | 
 
 ## 다른 모델과 다른 점
 
-- 참조 그림이 30장으로 이 묶음에서 가장 많고, 영상과 소리의 길이 한도를 따로 셉니다. [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md)
+- 참조 그림을 30장까지 받고, 영상과 소리의 길이 한도를 따로 셉니다. [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md)
 - 처음과 끝 그림 방식이 API에 없습니다. API로 하려면 V6이나 C1을 써야 하고, V7로 하려면 픽스버스 CLI를 써야 합니다. [픽스버스](https://docs.platform.pixverse.ai/first-and-last-frame-video-43051213e0.md)
 - CLI에서 있는 영상을 고칠 때는 참조 그림을 10장까지만 넣고, 원본 말고 다른 참조 영상은 못 넣습니다. [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md)
 - 참조 영상을 넣으면 그 길이까지 값을 매기고, 그림과 소리는 값이 붙지 않습니다. [픽스버스](https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md)
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→영상
 
@@ -156,20 +158,20 @@ shot2 | [5]–[10] 秒
 
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
-| 프롬프트 길이 한도 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상 | 공식 글에서 못 찾음 |  |
-| 길이 한도를 넘기면 | 오류가 납니다(API 공통 오류표의 400018 · 400019. 방식마다 따로 적지는 않습니다) | 참조→영상, 글→영상, 처음 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/error-codes-2394992m0.md) |
-| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상 | 공식 글에서 못 찾음 |  |
+| 프롬프트 길이 한도 | 공식 글에서 못 찾음 | 처음과 끝 그림→영상, 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
+| 길이 한도를 넘기면 | 오류가 납니다(API 공통 오류표의 400018 · 400019. 방식마다 따로 적지는 않습니다) | 처음과 끝 그림→영상, 영상 늘리기 빼고 모두 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/error-codes-2394992m0.md) |
+| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 처음과 끝 그림→영상, 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 1장 | 처음 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md) |
 | 참조 그림 수 | 30장까지 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 참조 영상 수 | 5개까지 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
-| 참조 영상 길이(한 개) | 한 개에 3–30초(영상을 모두 더해 30초 안에서) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
+| 참조 영상 길이(한 개) | 각각 3–30초(영상을 모두 더해 30초 안에서) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 참조 영상 길이(모두 합쳐) | 모두 합쳐 30초까지(소리와 따로 계산) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 참조 소리 수 | 5개까지 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
-| 참조 소리 길이 | 한 개에 3–30초 · 모두 합쳐 30초까지(영상과 따로 계산) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
+| 참조 소리 길이 | 각각 3–30초 · 모두 합쳐 30초까지(영상과 따로 계산) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 참조를 모두 합친 수 | 그림 30장 · 영상 5개 · 소리 5개를 한 번에 함께 넣을 수 있다고 적습니다. 섞는다고 줄어든다는 말은 없습니다 | 참조→영상 | 공식 문서 | [픽스버스](https://pixverse.ai/en/blog/pixverse-unveils-v7) |
 | 조건에 따라 달라지는 값 | 여러 컷을 바라면: 여러 컷 스위치가 없습니다. 컷 차례를 글에 적습니다 | 글→영상, 처음 그림→영상 | 공식 문서 | [픽스버스 1](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md) [픽스버스 2](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md) |
 | 조건에 따라 달라지는 값 | 소리를 바라면: generate\_audio\_switch를 true로 적어야 소리가 납니다 | 글→영상, 처음 그림→영상 | 공식 문서 | [픽스버스 1](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md) [픽스버스 2](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md) |
-| 조건에 따라 달라지는 값 | 길게(60초까지) 만들면: 출시 글은 60초까지 이어 만드는 것을 시험(베타) 방식이라 하고, 한 번에 40컷까지 된다고 적습니다 | 참조→영상, 글→영상, 처음 그림→영상 | 공식 문서 | [픽스버스](https://pixverse.ai/en/blog/pixverse-unveils-v7) |
+| 조건에 따라 달라지는 값 | 길게(60초까지) 만들면: 출시 글은 60초까지 이어 만드는 것을 시험(베타) 방식이라 하고, 한 번에 40컷까지 된다고 적습니다 | 처음과 끝 그림→영상, 영상 늘리기 빼고 모두 | 공식 문서 | [픽스버스](https://pixverse.ai/en/blog/pixverse-unveils-v7) |
 | 조건에 따라 달라지는 값 | V7로 그림 한 장에서 시작하면: 글을 비워도 됩니다 | 처음 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md) |
 | 조건에 따라 달라지는 값 | 그림을 주소로 올리면: 그림 형식(image MIME)로 답하는 주소여야 합니다. application/octet-stream은 안 됩니다 | 참조→영상, 처음 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/upload-image-13016631e0.md) |
 | 조건에 따라 달라지는 값 | 그림을 주소로 넣으면: 공개된 HTTP · HTTPS 주소만 됩니다(포트 80 · 443 · 주소 하나 2,048바이트까지) | 처음 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md) |
@@ -181,7 +183,7 @@ shot2 | [5]–[10] 秒
 | 조건에 따라 달라지는 값 | 그림이나 영상을 넣으면: 글과 길이(3–60초)를 꼭 적습니다. 비율은 auto도 됩니다 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 조건에 따라 달라지는 값 | 만들 길이가 참조 영상의 길이와 다르면: 모델이 빠르기를 맞추느라 결과가 달라질 수 있습니다 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 조건에 따라 달라지는 값 | 참조 영상을 넣으면: 넣은 영상의 길이까지 값을 매깁니다. 참조 영상을 모두 더해 1초 단위로 한 번 올리고, 나오는 초와 더해 계산 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md) |
-| 조건에 따라 달라지는 값 | 소리를 참조로 넣으면(모델 능력 표의 말): 그림이나 영상이 하나는 함께 있어야 한다고 적습니다 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md) |
+| 조건에 따라 달라지는 값 | 소리를 참조로 넣으면(모델 기능 표의 말): 그림이나 영상이 하나는 함께 있어야 한다고 적습니다 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md) |
 | 함께 쓸 수 없는 것 | 템플릿(template\_id)은 V7에서 못 씁니다 | 글→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md) |
 | 함께 쓸 수 없는 것 | 보통 만들기에서 효과음 · 입 모양 맞추기 항목(sound\_effect · lip\_sync)은 V3.5 · V4 · V4.5 · V5에서만 씁니다. V7은 이 목록에 없습니다 | 글→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md) |
 | 함께 쓸 수 없는 것 | 올린 그림 번호(img\_id)와 주소(img\_url) 가운데 하나만 보냅니다 | 처음 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md) |
@@ -197,15 +199,15 @@ shot2 | [5]–[10] 秒
 | 만들 수 있는 길이 | 3–60초(1초 단위) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 만들 수 있는 해상도 | 480p · 720p · 1080p · 2k(소문자로 적습니다) | 글→영상, 처음 그림→영상 | 공식 문서 | [픽스버스 1](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md) [픽스버스 2](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md) |
 | 만들 수 있는 해상도 | 480p · 720p · 1080p · 2k(소문자로 적습니다) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
-| 초당 프레임 수 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상 | 공식 글에서 못 찾음 |  |
+| 초당 프레임 수 | 공식 글에서 못 찾음 | 처음과 끝 그림→영상, 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 화면 비율 | 16:9 · 9:16 · 4:3 · 3:4 · 1:1 · 2:3 · 3:2 · 21:9 | 글→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md) |
 | 화면 비율 | 넣은 그림을 따릅니다 | 처음 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md) |
 | 화면 비율 | auto · 16:9 · 9:16 · 4:3 · 3:4 · 1:1 · 2:3 · 3:2 · 21:9(소리만 넣을 때는 auto 안 됩니다) | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
-| 한 번에 만드는 개수 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상 | 공식 글에서 못 찾음 |  |
+| 한 번에 만드는 개수 | 공식 글에서 못 찾음 | 처음과 끝 그림→영상, 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 글에서 참조를 부르는 법 | 참조에 붙인 이름(ref\_name)을 글에서 @이름 으로 부르고 빈칸을 하나 둡니다. 이름은 안 붙여도 됩니다 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 글에서 참조를 부르는 법 | 이름에는 @ 를 붙이지 않고 큰 글자와 작은 글자를 가림. 한 요청에서 같은 이름을 두 번 쓰지 못합니다 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 공식이 권하는 값 | 나올 영상의 형식과 한 문장 줄거리 → 그대로 둘 인물과 소품 → 컷이나 박자의 시간 → 카메라 길 → 소리 → 뺄 것 차례로 씁니다(참조가 있으면 줄거리 다음에 무엇을 먼저 따를지 우선순위를 적습니다). 30초짜리면 시간 항목을 다 더해 30초가 되게 합니다 | 글→영상, 처음 그림→영상 | 권장 | [픽스버스](https://pixverse.ai/en/blog/pixverse-v7-prompt-guide) |
-| 공식이 권하는 값 | 시간을 0.1초 단위까지 적을 수 있습니다(예 \[0.5s\]) | 참조→영상, 글→영상, 처음 그림→영상 | 공식 문서 | [픽스버스](https://pixverse.ai/en/blog/pixverse-unveils-v7) |
+| 공식이 권하는 값 | 시간을 0.1초 단위까지 적을 수 있습니다(예 \[0.5s\]) | 처음과 끝 그림→영상, 영상 늘리기 빼고 모두 | 공식 문서 | [픽스버스](https://pixverse.ai/en/blog/pixverse-unveils-v7) |
 | 공식이 권하는 값 | 인물이 흔들리면 나오는 사람 수를 줄이고 인물마다 참조를 하나씩 맡깁니다 | 참조→영상 | 권장 | [픽스버스](https://pixverse.ai/en/blog/pixverse-v7-prompt-guide) |
 | 공식이 권하는 값 | 나올 영상의 형식과 한 문장 줄거리 → 참조 가운데 무엇을 먼저 따를지(우선순위) → 그대로 둘 인물과 소품 → 컷이나 박자의 시간 → 카메라 길 → 소리 → 뺄 것 차례로 씁니다. 30초짜리면 시간 항목을 다 더해 30초가 되게 합니다 | 참조→영상 | 권장 | [픽스버스](https://pixverse.ai/en/blog/pixverse-v7-prompt-guide) |
 | 지원 여부 | V7은 이 API의 모델 목록에 없습니다(C1 · V6 · V5.6 · V5만 됩니다) | 처음과 끝 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/first-and-last-frame-video-43051213e0.md) |
@@ -240,11 +242,11 @@ shot2 | [5]–[10] 秒
 | 함께 쓸 수 없는 것 | 참조 영상 하나에는 올린 번호 · 주소 · 픽스버스가 만든 영상 번호 가운데 하나만 씁니다 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 넣을 그림 파일 | JPEG · PNG · WebP · 하나 20MB까지 · 변마다 10,000px 안 | 참조→영상, 처음과 끝 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/upload-image-13016631e0.md) |
 | 넣을 영상 파일 | 50MB까지 | 영상 늘리기 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/video-extend-43051216e0.md) |
-| 넣을 영상 파일 | 올리기 API(Upload Media)로 먼저 올려 넣을 때(API가 받는 형식이고, V6을 콕 집은 말은 없음): MP4 · MOV · WebM | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/upload-media-video-and-audio-43051206e0.md) |
-| 만들 수 있는 길이 | 1–15초(모델 능력 표의 V6 값) | 처음과 끝 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md) |
+| 넣을 영상 파일 | 올리기 API(Upload Media)로 먼저 올려 넣을 때(API가 받는 형식이고, V6만 따로 다룬 말은 없음): MP4 · MOV · WebM | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/upload-media-video-and-audio-43051206e0.md) |
+| 만들 수 있는 길이 | 1–15초(모델 기능 표의 V6 값) | 처음과 끝 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md) |
 | 만들 수 있는 길이 | 1–15초를 더 붙입니다 | 영상 늘리기 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/video-extend-43051216e0.md) |
 | 만들 수 있는 길이 | 그림만 넣으면 1–15초 | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
-| 만들 수 있는 해상도 | 360p · 540p · 720p · 1080p(모델 능력 표의 V6 값) | 처음과 끝 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md) |
+| 만들 수 있는 해상도 | 360p · 540p · 720p · 1080p(모델 기능 표의 V6 값) | 처음과 끝 그림→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md) |
 | 만들 수 있는 해상도 | 360p · 540p · 720p · 1080p | 영상 늘리기 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/video-extend-43051216e0.md) |
 | 만들 수 있는 해상도 | 360p · 540p · 720p · 1080p | 참조→영상 | 공식 문서 | [픽스버스](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md) |
 | 초당 프레임 수 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
@@ -279,7 +281,7 @@ shot2 | [5]–[10] 秒
 | 넣을 영상 파일 | 공식 글에서 못 찾음 | 참조→영상 | 공식 글에서 못 찾음 |  |
 | 넣을 소리 파일 | 공식 글에서 못 찾음 | 참조→영상 | 공식 글에서 못 찾음 |  |
 | 만들 수 있는 길이 | 3–60초 |  | 공식 문서 | [픽스버스](https://pixverse.ai/en/model/pixverse-v7) |
-| 만들 수 있는 해상도 | 480p–2K |  | 공식 문서 | [픽스버스](https://pixverse.ai/en/model/pixverse-v7) |
+| 만들 수 있는 해상도 | 480p\~2K |  | 공식 문서 | [픽스버스](https://pixverse.ai/en/model/pixverse-v7) |
 | 초당 프레임 수 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 | 화면 비율 | 여덟 가지(16:9 · 9:16 · 1:1 따위) |  | 공식 문서 | [픽스버스](https://pixverse.ai/en/model/pixverse-v7) |
 | 한 번에 만드는 개수 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
@@ -294,26 +296,26 @@ shot2 | [5]–[10] 秒
 
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
-| 프롬프트 길이 한도 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
-| 길이 한도를 넘기면 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
-| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
+| 프롬프트 길이 한도 | 공식 글에서 못 찾음 | 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
+| 길이 한도를 넘기면 | 공식 글에서 못 찾음 | 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
+| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 30장까지. 화소를 모두 더해 4억(400MP) 미만이어야 합니다 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 참조 그림 수 | 1장(시작 그림) | 처음 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/create-video.md) |
 | 참조 그림 수 | 꼭 2장(처음 · 끝 차례로) | 처음과 끝 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/transition.md) |
 | 참조 그림 수 | 10장까지(고칠 영상과 함께) | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
 | 참조 영상 수 | 5개까지 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 참조 영상 수 | 고칠 원본 1개뿐(다른 참조 영상은 못 넣습니다) | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
-| 참조 영상 길이(한 개) | 한 개에 3–30초 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
+| 참조 영상 길이(한 개) | 각각 3–30초 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 참조 영상 길이(한 개) | 원본은 3–30초 | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
 | 참조 영상 길이(모두 합쳐) | 모두 합쳐 30초까지(소리와 따로 계산) | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 참조 소리 수 | 5개까지 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 참조 소리 수 | 5개까지 | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
-| 참조 소리 길이 | 한 개에 3–30초 · 모두 합쳐 30초까지(영상과 따로 계산) | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
+| 참조 소리 길이 | 각각 3–30초 · 모두 합쳐 30초까지(영상과 따로 계산) | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 참조 소리 길이 | 공식 글에서 못 찾음 | 영상 고치기 | 공식 글에서 못 찾음 |  |
 | 참조를 모두 합친 수 | 공식 글에서 못 찾음 | 참조→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
 | 조건에 따라 달라지는 값 | V7로 글이나 그림 한 장에서 만들면: 늘 소리가 함께 나옵니다 | 글→영상, 처음 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-models.md) |
-| 조건에 따라 달라지는 값 | V7 Flash로 만들면: 480p와 720p만 됩니다. 고치기는 안 되고, 그림 한 장에서 시작할 때도 글을 꼭 적어야 합니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) |
-| 조건에 따라 달라지는 값 | 초안 방식(V7 Draft Mode)으로 만들면: 480p로만 나옵니다. 14일 안에 720p · 1080p(기본) · 1440p 완성본으로 바꿀 수 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) |
+| 조건에 따라 달라지는 값 | V7 Flash로 만들면: 480p와 720p만 됩니다. 고치기는 안 되고, 그림 한 장에서 시작할 때도 글을 꼭 적어야 합니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) |
+| 조건에 따라 달라지는 값 | 초안 방식(V7 Draft Mode)으로 만들면: 480p로만 나옵니다. 14일 안에 720p · 1080p(기본) · 1440p 완성본으로 바꿀 수 있습니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) |
 | 조건에 따라 달라지는 값 | 참조 영상을 딱 하나 넣으면: 그림이나 소리를 함께 넣어도 길이와 비율이 그 영상을 따르는 것이 기본입니다(따로 정할 수 있습니다) | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 조건에 따라 달라지는 값 | 소리만 넣으면: 글을 비워도 됩니다 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 조건에 따라 달라지는 값 | 참조 그림을 여러 장 넣으면: 화소를 모두 더해 4억(400MP) 미만이어야 합니다 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
@@ -324,7 +326,7 @@ shot2 | [5]–[10] 秒
 | 조건에 따라 달라지는 값 | 원본 영상을 넣어 고치면(create edit): 참조 그림은 10장, 참조 소리는 5개까지이고, 원본 말고 다른 참조 영상은 못 넣습니다 | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
 | 조건에 따라 달라지는 값 | 고치면: 원본이 길이와 화면 형식을 정합니다. 따로 고르는 항목이 없습니다 | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
 | 조건에 따라 달라지는 값 | V7 Flash나 초안 방식이면: 고치기가 안 됩니다 | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) |
-| 함께 쓸 수 없는 것 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
+| 함께 쓸 수 없는 것 | 공식 글에서 못 찾음 | 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 넣을 그림 파일 | JPEG · PNG · WebP. 올릴 때 4096×4096과 20MB 안에 들도록 필요하면 눌러(압축해) 올립니다 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/capabilities.json) |
 | 넣을 그림 파일 | 공식 글에서 못 찾음 | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
 | 넣을 영상 파일 | 하나 200MiB까지(올리기 한도) | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
@@ -338,7 +340,7 @@ shot2 | [5]–[10] 秒
 | 만들 수 있는 해상도 | 480p(기본) · 720p · 1080p · 1440p | 참조→영상, 글→영상, 처음 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-models.md) |
 | 만들 수 있는 해상도 | 480p(기본) · 720p · 1080p · 1440p | 처음과 끝 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/transition.md) |
 | 만들 수 있는 해상도 | 480p(기본) · 720p · 1080p · 1440p | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
-| 초당 프레임 수 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
+| 초당 프레임 수 | 공식 글에서 못 찾음 | 영상 늘리기 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 화면 비율 | 16:9(기본) · 21:9 · 4:3 · 1:1 · 3:4 · 9:16 · 3:2 · 2:3 | 글→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/capabilities.json) |
 | 화면 비율 | 16:9(기본) 따위의 정해진 비율. 그림 한 장만 넣거나 영상을 하나 넣으면 auto가 기본 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 화면 비율 | 넣은 그림을 따릅니다 | 처음 그림→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) |
@@ -349,7 +351,7 @@ shot2 | [5]–[10] 秒
 | 한 번에 만드는 개수 | 1개 | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
 | 글에서 참조를 부르는 법 | 부르는 말: @image1 · @video1 · @audio1처럼 넣은 차례대로 종류마다 번호로 부름 | 참조→영상 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md) |
 | 글에서 참조를 부르는 법 | 원본은 @video1, 참조 그림은 @image1부터, 소리는 @audio1부터 | 영상 고치기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
-| 공식이 권하는 값 | 글은 쓰는 사람의 말로 적고, 대사는 원래 말 그대로 둡니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/pixverse-v7-prompting/SKILL.md) |
+| 공식이 권하는 값 | 글은 쓰는 사람의 말로 적고, 대사는 원래 말 그대로 둡니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 권장 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/pixverse-v7-prompting/SKILL.md) |
 | 공식이 권하는 값 | 컷마다 「shot1 \| 0–4 s」 형식의 이름을 붙입니다. 시간만 나눠 적으면 컷이 갈리지 않습니다. 한 컷으로 이어 찍으려면 첫머리에 「one continuous take」라고 적고, 컷 이름 없이 시간 조각만 적습니다 | 참조→영상, 글→영상 | 권장 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/pixverse-v7-prompting/SKILL.md) |
 | 공식이 권하는 값 | 시간 조각마다 큰 변화는 하나. 단순한 행동이면 컷 목록 말고 몇 문장으로 적습니다 | 글→영상 | 권장 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/pixverse-v7-prompting/SKILL.md) |
 | 공식이 권하는 값 | 참조마다 맡은 일을 주고, 무엇을 지키고 무엇을 바꿀지 적습니다 | 참조→영상, 영상 고치기 | 권장 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/pixverse-v7-prompting/SKILL.md) |
@@ -370,7 +372,7 @@ shot2 | [5]–[10] 秒
 - [Text-to-Video(API)](https://docs.platform.pixverse.ai/text-to-video-13016634e0.md)
 - [Image-to-Video(API)](https://docs.platform.pixverse.ai/image-to-video-13016633e0.md)
 - [Reference-to-Video(API)](https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0.md)
-- [Model Capability Map(모델 능력 표)](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md)
+- [Model Capability Map(모델 기능 표)](https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md)
 - [PixVerse API Pricing(요금)](https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md)
 - [Video reference generation(CLI의 참조 한도)](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/references/video-reference.md)
 - [Edit Video(CLI의 고치기 한도)](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md)

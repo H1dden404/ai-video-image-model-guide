@@ -6,6 +6,8 @@
 
 알리바바, 이미지 모델, 2026년 10월 2일 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 프롬프트는 중문 간체나 영문으로 쓰라고 권합니다. 다른 언어는 결과가 들쭉날쭉할 수 있다고 합니다. [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide)
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/qwen-image-2-1-pro.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
@@ -69,7 +71,7 @@
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→이미지
 
@@ -302,7 +304,7 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 조건에 따라 달라지는 값 | 자동 글 다듬기를 더 꼼꼼히 시키려면: 글 다듬기 방식(prompt\_extend\_mode)을 agent로 바꿉니다. 안 적으면 direct입니다. 그림을 넣을 때는 agent를 못 씁니다 | 글→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 조건에 따라 달라지는 값 | 글을 비우거나 여럿으로 나눠 넣으면: 오류가 납니다. 글은 꼭 하나만 넣어야 합니다 | 글→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 조건에 따라 달라지는 값 | 한국어로 프롬프트를 쓰면: 공식 글은 중문과 영문을 받는다고만 적었습니다. 한국어가 되는지는 적혀 있지 않습니다 | 글→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) 바탕이 비치는 그림을 바라면: 글을 보고 보통 그림이나 투명 채널이 든 그림을 알아서 고른다고 적혀 있습니다 | 글→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/text-to-image) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) 바탕이 비치는 그림을 바라면: 글을 보고 보통 그림이나 투명 채널이 든 그림을 알아서 고른다고 적혀 있습니다 | 글→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/text-to-image) |
 | 조건에 따라 달라지는 값 | 그림만 넣고 글을 비우면: 오류가 납니다. 글은 꼭 하나만 넣어야 합니다 | 참조→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 조건에 따라 달라지는 값 | 한국어처럼 다른 말로 프롬프트를 쓰면: 중문 간체나 영문으로 쓰라고 권합니다. 다른 말은 결과가 들쭉날쭉할 수 있다고 합니다 | 참조→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide) |
 | 조건에 따라 달라지는 값 | 바탕이 비치는 그림을 바라면: 글로 부탁합니다. 글을 보고 보통 그림이나 바탕이 비치는 그림을 알아서 고릅니다. 배경을 고르는 항목(background)은 없습니다 | 참조→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
@@ -343,7 +345,7 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 조건에 따라 달라지는 값 | 생각하기(enable\_thinking) 항목을 안 적으면: 켜진 채로 돕니다(기본값). 다만 자동 글 다듬기가 켜져 있을 때만 듣습니다. 그림이 나아지는 대신 시간이 더 걸립니다 |  | 공식 문서 | [큐원클라우드 1](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) [큐원클라우드 2](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 조건에 따라 달라지는 값 | 자동 글 다듬기를 더 꼼꼼히 시키려면: 글 다듬기 방식(prompt\_extend\_mode)을 agent로 바꿉니다. 안 적으면 direct입니다. 그림을 넣을 때는 agent를 못 씁니다 | 글→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/text-to-image) |
 | 조건에 따라 달라지는 값 | 글을 비우거나 여럿으로 나눠 넣으면: 글을 꼭 하나 넣어야 합니다 | 글→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) 바탕이 비치는 그림을 바라면: 글을 보고 보통 그림이나 투명 채널이 든 그림을 알아서 고른다고 적혀 있습니다 | 글→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/text-to-image) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) 바탕이 비치는 그림을 바라면: 글을 보고 보통 그림이나 투명 채널이 든 그림을 알아서 고른다고 적혀 있습니다 | 글→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/text-to-image) |
 | 조건에 따라 달라지는 값 | 아무 설정도 안 하면: 글을 자동으로 다시 씁니다(prompt\_extend). 끄려면 false로 적습니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
 | 조건에 따라 달라지는 값 | 그림만 넣고 글을 비우면: 글을 꼭 하나 함께 넣어야 합니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
 | 조건에 따라 달라지는 값 | 한국어처럼 다른 말로 프롬프트를 쓰면: 중문 간체나 영문으로 쓰라고 권합니다. 다른 말은 결과가 들쭉날쭉할 수 있다고 합니다 | 참조→이미지 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |

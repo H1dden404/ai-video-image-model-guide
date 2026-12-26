@@ -6,6 +6,8 @@
 
 알리바바, 이미지 모델, 2026년 8월 4일 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 프롬프트는 중문 간체나 영문으로 쓰라고 권합니다. 그림 속 글자는 한국어 예제가 공식 블로그에 있습니다. [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide) [알리바바 클라우드](https://www.alibabacloud.com/blog/603385)
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/qwen-image-3-0.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
@@ -68,7 +70,7 @@
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→이미지
 
@@ -223,7 +225,7 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 조건에 따라 달라지는 값 | 참조 그림을 넣으면: 넣은 그림마다 돈이 따로 듭니다. 모델 소개 페이지의 가격표: 배포 범위 International은 한 장에 0.003달러, Global은 0.00275달러 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/models/qwen-image-3-0) |
 | 조건에 따라 달라지는 값 | 한국어처럼 다른 말로 프롬프트를 쓰면: 중문 간체나 영문으로 쓰라고 권합니다. 다른 말은 결과가 들쭉날쭉할 수 있다고 합니다 | 참조→이미지 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
 | 조건에 따라 달라지는 값 | 그림을 여러 장 넣으면: 나오는 비율은 마지막에 넣은 그림을 따르고, 크기를 안 적으면 글을 보고 해상도를 정한다고 적혀 있습니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
-| 조건에 따라 달라지는 값 | 한 변이 2048픽셀보다 긴 크기로 뽑으려면: 되는지 확실하지 않습니다. 같은 페이지 모델 표는 가로와 세로가 한 개에 512–2048픽셀이라고 적어, 넓이로 따지는 크기 항목 설명과 어긋납니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
+| 조건에 따라 달라지는 값 | 한 변이 2048픽셀보다 긴 크기로 뽑으려면: 되는지 확실하지 않습니다. 같은 페이지 모델 표는 가로와 세로가 각각 512–2048픽셀이라고 적어, 넓이로 따지는 크기 항목 설명과 어긋납니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 함께 쓸 수 없는 것 | 이 모델과 배경을 고르는 항목(background). OpenAI 호환 방식에서 받지 않습니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
 | 함께 쓸 수 없는 것 | 참조 그림과 agent 방식 글 다듬기(prompt\_extend\_mode=agent). 넣으면 400 오류 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 함께 쓸 수 없는 것 | 이 모델과 마스크 항목, 파일을 바로 올리는 방식(multipart). OpenAI 호환 방식에서 받지 않습니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |

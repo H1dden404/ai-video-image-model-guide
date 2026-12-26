@@ -6,15 +6,17 @@
 
 바이트댄스, 영상 모델, 2026년 12월 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 프롬프트로 쓸 수 있는 언어에 한국어가 있습니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api)
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/seedance-2-6-flash.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
 |---|---|---|---|---|
-| 참조→영상 | API는 중문 500자, 영문 1,000낱말까지를 권합니다. 넘으면 막히거나 잘린다는 말은 없고, 길면 자세한 것을 놓칠 수 있다고 합니다. 지몽과 드리미나 앱은 15,000자를 넘으면 만들기를 막습니다. | 참조마다 맡은 일을 적습니다. 영문은 @Image 1, 중문은 @图片1처럼 종류와 번호로 부르고, 번호는 같은 종류 안에서 넣은 차례입니다. 가져오지 않을 것도 함께 적으라고 합니다. 글은 비워도 됩니다. | 그림 10장, 영상 5개, 소리 5개를 함께 채워 모두 20개까지 넣습니다. 영상을 넣어도 그림 수는 줄지 않습니다. 영상끼리 더해 30초, 소리끼리 더해 30초까지입니다. 처음과 끝 그림 방식과 함께 못 쓰고, 진짜 사람 얼굴은 바로 못 올립니다. | 그림으로 넣는 대상은 1–8개, 영상이나 소리로 넣는 대상은 1–5개를 권합니다. 그 영상과 소리는 5–10초가 좋고, 대상이 5개까지면 여러 각도 그림도 됩니다. 이 값은 2.5 가이드의 것이고, 2.6에서 잰 값이라는 말은 없습니다. |
+| 참조→영상 | API는 중문 500자, 영문 1,000낱말까지를 권합니다. 넘으면 막히거나 잘린다는 말은 없고, 길면 자세한 것을 놓칠 수 있다고 합니다. 지몽과 드리미나 앱은 15,000자를 넘으면 만들기를 막습니다. | 참조마다 맡은 일을 적습니다. 영문은 @Image 1, 중문은 @图片1처럼 종류와 번호로 부르고, 번호는 같은 종류 안에서 넣은 차례입니다. 가져오지 않을 것도 함께 적으라고 합니다. 글은 비워도 됩니다. | 그림 10장, 영상 5개, 소리 5개를 함께 채워 모두 20개까지 넣습니다. 영상을 넣어도 그림 수는 줄지 않습니다. 영상끼리 더해 30초, 소리끼리 더해 30초까지입니다. 처음과 끝 그림 방식과 함께 못 쓰고, 진짜 사람 얼굴은 바로 못 올립니다. | 사람이나 물건 같은 대상은 그림으로 넣으면 1–8개, 영상이나 소리로 넣으면 1–5개를 권합니다. 그 영상과 소리는 5–10초가 좋고, 대상이 5개 이하면 여러 각도 그림도 됩니다. 이 값은 2.5 가이드의 것이고, 2.6에서 잰 값이라는 말은 없습니다. |
 | 글→영상 | 「참조→영상」과 같습니다. | 주인공, 움직임, 장소, 화풍, 카메라, 소리 차례로 적으라고 합니다. 음악은 ( ), 효과음은 \< \>, 대사는 { }, 자막은 【 】로 묶습니다. 중국어가 아닌 대사는 앞에 어느 말인지 적습니다. 한국어로도 쓸 수 있습니다. | 참조를 넣지 않는 방식입니다. 길이는 4–30초에서, 비율은 여섯 가지에서 고릅니다. 2.6-flash는 1080p까지, 2.5-flash는 720p까지 나옵니다. 둘 다 4K와 미리 보기(드래프트)는 없습니다. 그림이나 영상을 넣으면 다른 방식으로 바뀝니다. | 짧고 정확한 말로 적고, 결과가 바란 것과 다르면 중요한 것을 앞에 두라고 합니다. 2.5 가이드는 시간을 1초 단위로 나눠 적으라고 권합니다. 비율과 길이는 글이 아니라 설정에서 정합니다. |
-| 처음 그림→영상 | 「참조→영상」과 같습니다. | 글은 비워도 됩니다. 그림을 글에서 부르지 않고, API는 역할 항목(role)에 first\_frame이라고 적습니다. 중국어가 아닌 대사는 앞에 어느 말인지 적습니다. | 처음 그림 1장만 넣습니다. 참조 그림과 영상과 소리는 함께 못 넣습니다. 함께 쓰려면 참조→영상 방식으로 넣고, 글에 어느 그림이 첫 화면인지 적습니다. 비율은 고를 수 없고 처음 그림의 비율로 나옵니다. 길이는 4–30초입니다. | 또렷하고 좋은 그림을 넣으라고 합니다. 한 장에 30MB 아래이고, 가로와 세로가 한 개에 300–6000화소여야 합니다. 2.5 가이드는 넣는 그림에 맞춰 0.4–2.5 사이의 아무 비율이나 된다고 적었습니다. |
+| 처음 그림→영상 | 「참조→영상」과 같습니다. | 글은 비워도 됩니다. 그림을 글에서 부르지 않고, API는 역할 항목(role)에 first\_frame이라고 적습니다. 중국어가 아닌 대사는 앞에 어느 말인지 적습니다. | 처음 그림 1장만 넣습니다. 참조 그림과 영상과 소리는 함께 못 넣습니다. 함께 쓰려면 참조→영상 방식으로 넣고, 글에 어느 그림이 첫 화면인지 적습니다. 비율은 고를 수 없고 처음 그림의 비율로 나옵니다. 길이는 4–30초입니다. | 또렷하고 좋은 그림을 넣으라고 합니다. 한 장에 30MB 미만이고, 가로와 세로가 각각 300–6000화소여야 합니다. 2.5 가이드는 넣는 그림에 맞춰 0.4–2.5 사이의 아무 비율이나 된다고 적었습니다. |
 | 처음과 끝 그림→영상 | 「참조→영상」과 같습니다. | 글은 비워도 됩니다. API는 역할 항목(role)에 first\_frame과 last\_frame을 꼭 적습니다. 처음과 끝에 같은 그림을 써도 됩니다. 중국어가 아닌 대사는 앞에 어느 말인지 적습니다. | 그림은 처음과 끝 2장뿐입니다. 참조 그림과 영상과 소리는 함께 못 넣습니다. 비율은 고를 수 없고 처음 그림을 따라갑니다. 두 그림의 비율이 다르면 API 문서는 끝 그림이 잘린다고, 2.5 가이드는 늘어난다고 적었습니다. | 처음 그림과 끝 그림의 비율을 똑같이 맞추라고 권합니다. 또렷하고 좋은 그림을 넣습니다. 길이는 4–30초에서 고르거나, -1로 두어 모델에 맡길 수 있습니다. |
 | 영상 고치기 | API는 중문 500자, 영문 1,000낱말까지를 권하고, 막히는 한도는 적지 않았습니다. 지몽과 드리미나 앱의 편집 항목은 2,000자를 넘으면 만들기를 막습니다. 앱의 다른 항목은 15,000자까지라, 고치기에서만 크게 줄어듭니다. | 글에 고치기를 뜻하는 말을 꼭 넣으라고 합니다. 영문은 add, remove, replace 같은 말이고, 중문은 增加, 删除, 替换 같은 말입니다. 2.5 가이드는 한 번에 한 가지만 고치라고 합니다. | 고칠 영상이 꼭 있어야 하고 4–30초여야 합니다. 고칠 영상까지 세어 영상 5개에 모두 더해 30초, 그림 10장, 소리 5개까지입니다. 길이와 비율은 못 정합니다. 원본과 같은 비율, 거의 같은 길이로 나오며 0.4초쯤 짧을 수 있습니다. | 고칠 영상은 20초까지, 함께 넣는 참조 그림은 1–5장을 권합니다. 2.5로 만든 영상을 고치면 길이가 원본과 같다고 합니다. 둘 다 2.5 가이드의 말입니다. 넣는 영상과 나오는 영상은 모두 mov로 하라고 합니다. |
 | 영상 늘리기 | 「참조→영상」과 같습니다. | 글에 늘리기를 뜻하는 말을 꼭 넣으라고 합니다. 중문은 向前延长이나 向后延长, 영문은 extend forward나 extend backward입니다. 영문의 방향 말은 공식 글끼리 어긋나니, 원본의 앞인지 뒤인지 풀어서 함께 적습니다. | 늘릴 영상이 꼭 있어야 합니다. 늘릴 영상까지 세어 영상 5개에 모두 더해 30초, 그림 10장, 소리 5개까지입니다. 길이는 4–30초에서 고르지만, 비율은 고를 수 없고 원본의 비율로 나옵니다. | 넣는 영상과 나오는 영상을 모두 mov로 하라고 권합니다. 늘리기에 알맞은 원본 길이나 참조 수를 권하는 말은 공식 글에 없습니다. |
@@ -23,7 +25,7 @@
 
 | 쓰는 곳 | 그림만 | 그림과 영상 | 그림과 영상과 소리 | 처음과 끝 그림 | 공식이 권하는 조합 |
 |---|---|---|---|---|---|
-| API | **그림 10장** 그림만 넣으면 10장까지입니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) | **그림 10장, 영상 5개** 그림 수는 줄지 않습니다. 영상은 모두 더해 30초까지라, 5개를 다 채우면 하나에 평균 6초까지입니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) | **그림 10장, 영상 5개, 소리 5개** 모두 20개를 함께 채울 수 있습니다. 소리도 모두 더해 30초까지입니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) | **처음 · 끝 그림 2장** 처음과 끝 그림을 쓰면 참조 그림, 영상, 소리를 함께 못 넣습니다. 함께 쓰려면 모두 참조로 넣고 글에 어느 그림이 첫 화면인지 적습니다. 비율은 처음 그림을 따라갑니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) | 2.5 가이드는 그림으로 넣는 대상은 1–8개, 영상이나 소리로 넣는 대상은 1–5개를 권합니다. 그 영상과 소리는 5–10초가 좋다고 합니다. |
+| API | **그림 10장** 그림만 넣으면 10장까지입니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) | **그림 10장, 영상 5개** 그림 수는 줄지 않습니다. 영상은 모두 더해 30초까지라, 5개를 다 채우면 하나에 평균 6초까지입니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) | **그림 10장, 영상 5개, 소리 5개** 모두 20개를 함께 채울 수 있습니다. 소리도 모두 더해 30초까지입니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) | **처음 · 끝 그림 2장** 처음과 끝 그림을 쓰면 참조 그림, 영상, 소리를 함께 못 넣습니다. 함께 쓰려면 모두 참조로 넣고 글에 어느 그림이 첫 화면인지 적습니다. 비율은 처음 그림을 따라갑니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) | 2.5 가이드는 사람이나 물건 같은 대상은 그림으로 넣으면 1–8개, 영상이나 소리로 넣으면 1–5개를 권합니다. 그 영상과 소리는 5–10초가 좋다고 합니다. |
 
 ## 공식이 말하는 만드는 차례
 
@@ -61,8 +63,8 @@ subject + action/event + scene and environment + visual style + camera movement/
 
 - 참조는 @Image 1 · @Video 1 · @Audio 1처럼 종류와 번호로 부릅니다. (2.6과 2.5를 함께 다룬 안내의 말) [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6)
 - 참조마다 무엇을 가져오고 무엇은 가져오지 않을지 함께 적습니다. (2.6과 2.5를 함께 다룬 안내의 말) [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh)
-- 여러 각도 그림을 두고 2.6을 콕 집은 말은 없습니다. 다만 공식 2.6 예제는 한 장에 세 방향을 담은 인물 그림을 참조로 썼습니다. (공식 2.6 예제) [바이트플러스](https://ai.byteplus.com/en/activity/seedance2-6)
-- 참조와 첫 화면을 함께 쓰고 싶으면 전능 참조로 넣고, 글에 어느 그림이 첫 화면이나 끝 화면인지 적습니다. 똑같이 맞추려면 처음과 끝 그림 방식을 씁니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api)
+- 여러 각도 그림을 두고 2.6만 따로 다룬 말은 없습니다. 다만 공식 2.6 예제는 한 장에 세 방향을 담은 인물 그림을 참조로 썼습니다. (공식 2.6 예제) [바이트플러스](https://ai.byteplus.com/en/activity/seedance2-6)
+- 참조와 첫 화면을 함께 쓰고 싶으면 참조 방식으로 넣고, 글에 어느 그림이 첫 화면이나 끝 화면인지 적습니다. 똑같이 맞추려면 처음과 끝 그림 방식을 씁니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api)
 - 진짜 사람 얼굴이 든 그림이나 영상은 바로 올릴 수 없습니다. 같은 계정에서 30일 안에 씨댄스나 시드림으로 만든 원본, 준비된 디지털 인물, 본인 확인과 허락을 마친 인물 자산으로 넣습니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide)
 - 주인공이 여럿이면 짝을 하나씩 적고, 많을 때는 목록으로 적습니다. (2.5 프롬프트 가이드의 말(2.6 안내가 이 가이드를 보라고 함)) [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide)
 
@@ -76,7 +78,7 @@ subject + action/event + scene and environment + visual style + camera movement/
 
 ## 가장 좋은 조건
 
-- 작업 종류를 정하지 않을 때는 비율을 adaptive, 길이를 -1로 두고, 참조 영상은 한 개에 4–30초로 넣습니다. (2.6과 2.5를 함께 다룬 안내의 말) [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6)
+- 작업 종류를 정하지 않을 때는 비율을 adaptive, 길이를 -1로 두고, 참조 영상은 각각 4–30초로 넣습니다. (2.6과 2.5를 함께 다룬 안내의 말) [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6)
 - 영상을 고치거나 늘릴 때는 넣는 영상과 나오는 영상을 모두 mov로 합니다. (2.6과 2.5를 함께 다룬 안내의 말) [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6)
 - 느낌을 나타내는 말 대신 카메라에 보이는 것을 적습니다. 눈물이 고이는 것과 눈물이 떨어지는 것은 다른 지시입니다. (2.6을 내세운 공식 블로그) [바이트플러스](https://ai.byteplus.com/resources/how-to-direct-ai-character-performances-seedance)
 - 연기의 타이밍을 볼 때는 카메라를 세워 두고, 타이밍이 맞은 다음에 다가갈지 정합니다. (2.6을 내세운 공식 블로그) [바이트플러스](https://ai.byteplus.com/resources/how-to-direct-ai-character-performances-seedance)
@@ -97,11 +99,11 @@ subject + action/event + scene and environment + visual style + camera movement/
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→영상
 
-네 줄입니다. 보이는 일, 화면의 느낌, 카메라, 소리 차례로 채웁니다. 대사는 { }, 효과음은 \< \>, 음악은 ( )로 묶습니다. 비율과 길이와 해상도는 글이 아니라 설정에서 정합니다.
+네 줄입니다. 보이는 일, 화면의 느낌, 카메라, 소리 차례로 채웁니다. 대사 앞에는 누가 어느 나라 말로 말하는지 적습니다. 대사는 { }, 효과음은 \< \>, 음악은 ( )로 묶습니다. 비율과 길이와 해상도는 글이 아니라 설정에서 정합니다.
 
 영문
 
@@ -109,7 +111,7 @@ subject + action/event + scene and environment + visual style + camera movement/
 What we see: [who] is [doing what] at [place, time of day].
 Look: [style], lit from [direction], mainly [colors].
 Camera: [framing], [one move, or locked off].
-Sound: {[spoken line, with its language]} <[sound effect]> ([music]).
+Sound: [who] says in [language] {[spoken line]} <[sound effect]> ([music]).
 ```
 
 중문
@@ -118,21 +120,21 @@ Sound: {[spoken line, with its language]} <[sound effect]> ([music]).
 画面：[谁]在[地点、时段][做什么]。
 风格：[风格]，光从[方向]来，主色是[颜色]。
 镜头：[景别]，[一种运动，或固定不动]。
-声音：{[台词，注明语种]} <[音效]> ([音乐])。
+声音：[谁]用[语种]说 {[台词]} <[音效]> ([音乐])。
 ```
 
 ### 참조→영상
 
-첫 줄에 무엇을 만들지, 다음 네 줄에 참조마다 가져올 것과 버릴 것을 적습니다. 이어서 시간 차례의 사건, 마지막 모습, 끝까지 바뀌면 안 되는 것을 적습니다. 시간은 정수 초로 빈틈없이 잇습니다.
+첫 줄에 무엇을 만들지, 다음 네 줄에 참조마다 가져올 것과 버릴 것을 적습니다. 이어서 시간 차례의 사건, 마지막 모습, 끝까지 바뀌면 안 되는 것을 적습니다. 시간은 정수 초로 빈틈없이 잇습니다. 공식 안내는 @Image 1처럼 띄어 쓰고, 공식 예제에는 @Image1처럼 붙여 쓴 것도 있습니다.
 
 영문
 
 ```text
 Goal: a [N]-second [kind of video] in which [main event].
-@Image1: take only [the face and clothes of A], ignore the background.
-@Image2: take only [the place and its light], ignore the people.
-@Video1: take only [the movement or camera path].
-@Audio1: take only [whose voice, or the music].
+@Image 1: take only [the face and clothes of A], ignore the background.
+@Image 2: take only [the place and its light], ignore the people.
+@Video 1: take only [the movement or camera path].
+@Audio 1: take only [whose voice, or the music].
 0-[N] s: [event + camera]
 [N]-[M] s: [event + camera]
 Last picture: [what is visible].
@@ -160,7 +162,7 @@ Never change: [face, clothes, number of people, who holds what].
 영문
 
 ```text
-Edit the video @Video1: replace [what is there now] with [what you want]. Use @Image1 only for [its look].
+Edit the video @Video 1: replace [what is there now] with [what you want]. Use @Image 1 only for [its look].
 Leave the rest alone: [people, place, camera path, order of events, sound].
 ```
 
@@ -178,7 +180,7 @@ Leave the rest alone: [people, place, camera path, order of events, sound].
 영문
 
 ```text
-Extend @Video1 for [N] more seconds, picking up right after its final frame.
+Extend @Video 1 for [N] more seconds, picking up right after its final frame.
 Next: [what happens, in order].
 It ends on: [last picture].
 Carry over: [faces, clothes, light, camera speed, background sound].
@@ -223,18 +225,18 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 참조 그림 수 | 0–10장 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 그림 수 | 처음 그림 1장 | 처음 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 그림 수 | 처음 그림과 끝 그림 2장 | 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 참조 그림 수 | 처음과 끝에 같은 그림을 쓰려면: 됩니다. 다만 두 항목에 저마다 넣습니다 | 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 참조 그림 수 | 처음과 끝에 같은 그림을 쓰려면: 됩니다. 다만 두 항목에 각각 넣습니다 | 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 영상 수 | 0–5개 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 영상 수 | 1–5개(고칠 영상이 적어도 하나) | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 영상 수 | 1–5개(늘릴 영상이 적어도 하나) | 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 영상 길이(한 개) | 모델이 「고칠 영상」으로 본 영상: 고칠 영상은 4–30초 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 참조 영상 길이(한 개) | 함께 넣는 다른 참조 영상: 한 개에 2–30초. 다만 고칠 영상까지 모두 더해 30초를 넘지 않아야 합니다 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 참조 영상 길이(한 개) | 함께 넣는 다른 참조 영상: 각각 2–30초. 다만 고칠 영상까지 모두 더해 30초를 넘지 않아야 합니다 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30초까지 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30초까지(고칠 영상도 더합니다) | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30초까지(늘릴 영상도 더합니다) | 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조 소리 수 | 0–5개 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 참조 소리 길이 | 한 개에 2–30초, 모두 더해 30초까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 참조 소리 길이 | 각각 2–30초, 모두 더해 30초까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 참조를 모두 합친 수 | 20개까지(그림 10 + 영상 5 + 소리 5) | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
 | 참조를 모두 합친 수 | 가장 적게: 그림 · 영상 · 소리 가운데 적어도 하나 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
 | 조건에 따라 달라지는 값 | 글을 쓰는 말: 한국어로도 쓸 수 있습니다. 중국어 · 영어 · 스페인어 · 인도네시아어 · 포르투갈어 · 일본어 · 말레이어 · 태국어 · 아랍어 · 베트남어 · 한국어를 받습니다 |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
@@ -242,25 +244,25 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 조건에 따라 달라지는 값 | 해상도 · 비율 · 길이를 적는 길: 요청 항목에 바로 넣기를 권합니다. 이때는 틀린 값을 오류로 알려 줌 |  | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 1080p로 뽑으면(mp4): 10비트 색과 H.265로 나와서, 열리지 않는 재생기가 있을 수 있습니다 |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 나오는 파일을 mov로 정하면: H.264 · 4:4:4 색 · PCM 소리로 나와서, 열리지 않는 재생기가 있을 수 있습니다. 정하지 않으면 mp4 |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 조건에 따라 달라지는 값 | 길이를 -1로 두면: 모델이 4–30초 안에서 정수 초로 알아서 정합니다. 영상 길이는 요금에 영향을 준다고 적혀 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 조건에 따라 달라지는 값 | 길이를 -1로 두면: 모델이 4–30초 안에서 정수 초로 알아서 정합니다. 영상 길이는 요금에 영향을 준다고 적혀 있습니다 | 영상 고치기 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 드래프트로 만들려고 하면: 드래프트(480p 미리 보기)를 쓸 수 없습니다. 2.5 기본 모델만 됩니다 |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
 | 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지): 줄지 않습니다. 종류마다 한도가 따로라서 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개) | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
-| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 한 개에 2–30초이면서 모두 더해 30초까지 | 참조→영상, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 각각 2–30초이면서 모두 더해 30초까지 | 참조→영상, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | flash 모델이라서(2.6과 2.5 기본 모델과 비교해): 그림 30장 → 10장 · 영상 10개 → 5개 · 소리 10개 → 5개, 모두 50개 → 20개 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 참조 소리만 넣으면: 됩니다 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 참조 그림이나 영상에 진짜 사람 얼굴이 있으면: 바로 올릴 수 없습니다. 셋 가운데 하나로 넣음: 정해진 모델로 같은 계정에서 30일 안에 만든 원본 결과물 · 미리 준비된 디지털 인물 · 사용 허락을 받은 실제 인물 자산 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 조건에 따라 달라지는 값 | 얼굴이 나온 자기 결과물을 다시 넣으면: 같은 계정에서 30일 안에 만든 원본만 받습니다. 씨댄스 2.6 · 2.5 · 2.0 계열의 영상과 그 끝 그림, 그리고 시드림 5.0-lite · 5.0-pro · 5.0-flash가 글로 만든 그림이 해당됩니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
-| 조건에 따라 달라지는 값 | 얼굴이 나온 결과물을 편집하거나 다른 곳에서 가져오면: 받지 않습니다. 다른 곳에서 만든 것이나 다시 편집한 것은 안 되고, 압축하거나 전달한 파일도 막힐 수 있습니다. 얼굴이 없는 결과물에는 이 제한이 없습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
-| 조건에 따라 달라지는 값 | 허락받은 실제 인물을 쓰려면: 본인 확인과 본인의 허락을 거친 뒤 그림 · 영상 · 소리를 올리고, 하나마다 받은 자산 ID로 넣습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
+| 조건에 따라 달라지는 값 | 얼굴이 나온 자기 결과물을 다시 넣으면: 같은 계정에서 30일 안에 만든 원본만 받습니다. 씨댄스 2.6 · 2.5 · 2.0 계열의 영상과 그 끝 그림, 그리고 시드림 5.0-lite · 5.0-pro · 5.0-flash가 글로 만든 그림이 해당됩니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
+| 조건에 따라 달라지는 값 | 얼굴이 나온 결과물을 편집하거나 다른 곳에서 가져오면: 받지 않습니다. 다른 곳에서 만든 것이나 다시 편집한 것은 안 되고, 압축하거나 전달한 파일도 막힐 수 있습니다. 얼굴이 없는 결과물에는 이 제한이 없습니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
+| 조건에 따라 달라지는 값 | 허락받은 실제 인물을 쓰려면: 본인 확인과 본인의 허락을 거친 뒤 그림 · 영상 · 소리를 올리고, 하나마다 받은 자산 ID로 넣습니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
 | 조건에 따라 달라지는 값 | 작업 종류를 auto로 두면(기본값): 모델이 넣은 것과 글을 보고 새로 만들기 · 고치기 · 늘리기 가운데 하나로 정한 뒤 값을 검사합니다. 맞지 않으면 일을 맡긴 뒤에 오류가 납니다(고치기로 보면 길이는 -1, 비율은 adaptive여야 합니다) | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 작업 종류를 reference · edit · extend로 정하면: 맡길 때 그 종류의 조건을 먼저 검사해 어긋나면 바로 오류가 납니다. 통과해도 글의 뜻이 다른 종류로 보이면 나중에 오류가 납니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 됩니다. 글은 꼭 넣지 않아도 됩니다 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) · 넣은 그림에 진짜 사람이 있으면: 막힐 수 있습니다. 넣은 그림에 진짜 사람이 들어 있는 것으로 보이면 나는 오류가 따로 있고, 그림을 바꿔 다시 하라고 합니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/error-codes) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) · 넣은 그림에 진짜 사람이 있으면: 막힐 수 있습니다. 넣은 그림에 진짜 사람이 들어 있는 것으로 보이면 나는 오류가 따로 있고, 그림을 바꿔 다시 하라고 합니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/error-codes) |
 | 조건에 따라 달라지는 값 | 처음 그림을 넣으면: 비율을 고를 수 없습니다(adaptive만). 결과가 처음 그림의 비율을 따라감 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 됩니다. 글은 꼭 넣지 않아도 됩니다 | 처음 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 두 그림의 비율이 다르면: 처음 그림이 기준이 되고 끝 그림이 알아서 잘립니다 | 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 됩니다. 글은 꼭 넣지 않아도 됩니다 | 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 고칠 영상은 4–30초, 함께 넣는 다른 영상은 한 개에 2–30초이고, 모두 더해 30초까지 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 고칠 영상은 4–30초, 함께 넣는 다른 영상은 각각 2–30초이고, 모두 더해 30초까지 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 참조 소리나 그림만 넣으면: 안 됩니다. 고칠 참조 영상이 적어도 하나 있어야 합니다 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면(어느 것이 바탕인지): 모델이 글을 보고 고칠 영상 하나를 고릅니다. 비율은 그 영상과 같고, 길이는 거의 같게 나옵니다 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 영상 고치기로 하면: 비율은 adaptive, 길이는 -1로만 되고, 고칠 영상은 4–30초여야 합니다 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
@@ -270,19 +272,19 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면(어느 것이 바탕인지): 모델이 글을 보고 늘릴 영상 하나를 고릅니다. 비율이 그 영상에 맞춰짐 | 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 영상 늘리기로 하면: 비율은 adaptive로만 됩니다(결과가 원본 비율을 따라감). 길이는 정할 수 있습니다 | 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 늘리기로 시키려면: 글에 늘리기를 뜻하는 낱말이 하나는 있어야 합니다(extend forward · extend backward · continue 같은 말) | 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
-| 함께 쓸 수 없는 것 | 처음 그림 방식 · 처음과 끝 그림 방식 · 전능 참조(그림 · 영상 · 소리)는 셋 가운데 하나만 쓸 수 있습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 함께 쓸 수 없는 것 | 참조와 첫 화면을 둘 다 쓰고 싶을 때: 대신하는 길: 전능 참조로 넣고 글에 「이미지 1이 첫 화면」이라고 적으면 비슷하게 됩니다. 똑같이 맞추려면 처음과 끝 그림 방식을 씁니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 함께 쓸 수 없는 것 | 이 방식과 비율 고르기는 함께 못 씁니다(adaptive만 됩니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 함께 쓸 수 없는 것 | 처음 그림 방식 · 처음과 끝 그림 방식 · 참조 방식(그림 · 영상 · 소리)은 셋 가운데 하나만 쓸 수 있습니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 함께 쓸 수 없는 것 | 참조와 첫 화면을 둘 다 쓰고 싶을 때: 대신하는 길: 참조 방식으로 넣고 글에 「이미지 1이 첫 화면」이라고 적으면 비슷하게 됩니다. 똑같이 맞추려면 처음과 끝 그림 방식을 씁니다 | 글→영상 빼고 모두 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 함께 쓸 수 없는 것 | 이 방식과 비율 고르기는 함께 못 씁니다(adaptive만 됩니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 함께 쓸 수 없는 것 | 영상 고치기와 길이 정하기는 함께 못 씁니다 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 넣을 그림 파일 | jpeg · png · webp · bmp · tiff · gif · heic · heif / 한 장 30MB 아래 / 가로세로 300–6000화소 / 가로 나누기 세로 0.4–2.5 / 요청 전체 64MB까지 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 넣을 그림 파일 | 넣는 길: 누구나 열 수 있는 주소(URL) · Base64 · 자산 ID(asset://…). 큰 파일은 Base64로 넣지 말라고 합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 넣을 그림 파일 | jpeg · png · webp · bmp · tiff · gif · heic · heif / 한 장 30MB 미만 / 가로세로 300–6000화소 / 가로 나누기 세로 0.4–2.5 / 요청 전체 64MB까지 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 넣을 그림 파일 | 넣는 길: 누구나 열 수 있는 주소(URL) · Base64 · 자산 ID(asset://…). 큰 파일은 Base64로 넣지 말라고 합니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 넣을 영상 파일 | mp4 · mov / 480p · 720p · 1080p · 4K / 하나 200MB까지 / 초당 24–60장 / 화소 수 407,696–8,847,360 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 넣을 영상 파일 | 영상 하나의 크기: 가로세로 한 개에 300–6000화소 / 가로 나누기 세로 0.4–2.5. 화소 수 한도와 함께 지켜야 합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 넣을 영상 파일 | 영상 하나의 크기: 가로세로 각각 300–6000화소 / 가로 나누기 세로 0.4–2.5. 화소 수 한도와 함께 지켜야 합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 넣을 영상 파일 | 영상 안의 형식: 화면은 H.264나 H.265, 소리는 mp4 면 AAC · MP3, mov 면 AAC · MP3 · PCM | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 넣을 영상 파일 | 넣는 길: 누구나 열 수 있는 주소(URL)나 자산 ID(asset://…)로만 넣습니다. 그림과 소리와 달리 Base64로는 못 넣습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 넣을 소리 파일 | wav · mp3 / 하나 15MB까지 / 요청 전체 64MB까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 넣을 소리 파일 | 넣는 길: 누구나 열 수 있는 주소(URL) · Base64 · 디지털 인물 소리의 자산 ID(asset://…). 큰 파일은 Base64로 넣지 말라고 합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 만들 수 있는 길이 | 4–30초 사이의 정수 초 또는 -1(알아서) · 기본값 -1초 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
+| 만들 수 있는 길이 | 4–30초 사이의 정수 초 또는 -1(알아서) · 기본값 -1초 | 영상 고치기 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 만들 수 있는 길이 | 정할 수 없습니다(-1만 됩니다). 고칠 영상(4–30초)과 거의 같은 길이로 나오고, 0.4초쯤 짧거나 정수 초가 아닐 수 있습니다 | 영상 고치기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 만들 수 있는 해상도 | 480p · 720p · 1080p(기본값 720p) |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 만들 수 있는 해상도 | 480p의 실제 크기: 16:9는 854×480화소, 9:16은 480×854화소 |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
@@ -298,8 +300,8 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 한 번에 만드는 개수 | 1개 | 처음 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 한 번에 만드는 개수 | 1개 | 처음과 끝 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 글에서 참조를 부르는 법 | 소리와 자막을 적을 때: 소리와 글자 표시: 음악 ( ) · 효과음 \< \> · 대사 { } · 자막 【 】 |  | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
-| 글에서 참조를 부르는 법 | 부르는 말: @Image 1 · @Video 1 · @Audio 1처럼 부르고, 저마다 무엇을 가져오고 무엇은 가져오지 않을지 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
-| 글에서 참조를 부르는 법 | 번호를 매기는 법: 같은 종류 안에서 요청에 넣은 차례. 그림, 영상, 소리를 저마다 따로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
+| 글에서 참조를 부르는 법 | 부르는 말: @Image 1 · @Video 1 · @Audio 1처럼 부르고, 각각 무엇을 가져오고 무엇은 가져오지 않을지 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
+| 글에서 참조를 부르는 법 | 번호를 매기는 법: 같은 종류 안에서 요청에 넣은 차례. 그림, 영상, 소리를 각각 따로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
 | 글에서 참조를 부르는 법 | 자산 ID로 넣었을 때: 자산 ID(asset-…)로는 글에서 부를 수 없습니다. 이때도 「종류 + 번호」로 부르고, 번호는 같은 종류 안의 차례 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
 | 글에서 참조를 부르는 법 | API 요청에 넣을 때: role 항목에 그림은 reference\_image, 영상은 reference\_video, 소리는 reference\_audio를 반드시 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 글에서 참조를 부르는 법 | 글에서 부르지 않고 role 항목에 first\_frame으로 정합니다. 이 문서는 role을 적지 않아도 된다고 합니다 | 처음 그림→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
@@ -309,11 +311,11 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 공식이 권하는 값 | 짧고 정확한 보통 말로 씁니다 | 글→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/video-generation-tutorial) |
 | 공식이 권하는 값 | 결과가 바란 것과 다를 때: 흐린 말을 또렷한 말로 바꾸고, 덜 중요한 것은 지우고, 중요한 것을 앞에 둡니다 | 글→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/video-generation-tutorial) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 시간을 1초 단위로 나눠 적습니다 | 글→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
-| 공식이 권하는 값 | 작업 종류를 정하지 않을 때는 비율 adaptive · 길이 -1, 참조 영상은 한 개에 4–30초 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
+| 공식이 권하는 값 | 작업 종류를 정하지 않을 때는 비율 adaptive · 길이 -1, 참조 영상은 각각 4–30초 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 그림으로 넣는 대상(인물 · 동물 · 물건 · 장소)은 1–8개. 9–12개도 되지만 흔들릴 수 있습니다 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 영상이나 소리로 넣는 대상은 1–5개. 6–10개도 되지만 흔들릴 수 있습니다 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 대상을 보여 주는 영상과 소리는 5–10초 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
-| 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 대상이 5개까지면 한 각도든 여러 각도든 됩니다. 그보다 많으면 한 각도가 더 안정되고, 여러 각도가 필요하면 각도마다 한 장씩 나눔 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
+| 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 대상이 5개 이하면 한 각도든 여러 각도든 됩니다. 그보다 많으면 한 각도가 더 안정되고, 여러 각도가 필요하면 각도마다 한 장씩 나눔 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 한 장에 담는 콘티는 15칸까지 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
 | 공식이 권하는 값 | 해상도가 높은 AI 그림을 넣어 풀이나 잎에 지문 같은 무늬가 생기면 · 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 참조 그림을 나올 영상의 해상도보다 크지 않게 줄입니다 | 참조→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-prompt-guide) |
 | 공식이 권하는 값 | 또렷하고 좋은 그림을 올립니다(결과에 크게 영향을 줌) | 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/video-generation-tutorial) |
@@ -339,18 +341,18 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 참조 그림 수 | 0–10장 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 그림 수 | 처음 그림 1장 | 처음 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 그림 수 | 처음 그림과 끝 그림 2장 | 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 참조 그림 수 | 처음과 끝에 같은 그림을 쓰려면: 됩니다. 다만 두 항목에 저마다 넣습니다 | 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 참조 그림 수 | 처음과 끝에 같은 그림을 쓰려면: 됩니다. 다만 두 항목에 각각 넣습니다 | 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 영상 수 | 0–5개 | 참조→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 영상 수 | 1–5개(고칠 영상이 적어도 하나) | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 영상 수 | 1–5개(늘릴 영상이 적어도 하나) | 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 영상 길이(한 개) | 모델이 「고칠 영상」으로 본 영상: 고칠 영상은 4–30초 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 참조 영상 길이(한 개) | 함께 넣는 다른 참조 영상: 한 개에 2–30초. 다만 고칠 영상까지 모두 더해 30초를 넘지 않아야 합니다 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 참조 영상 길이(한 개) | 함께 넣는 다른 참조 영상: 각각 2–30초. 다만 고칠 영상까지 모두 더해 30초를 넘지 않아야 합니다 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30초까지 | 참조→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30초까지(고칠 영상도 더합니다) | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30초까지(늘릴 영상도 더합니다) | 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조 소리 수 | 0–5개 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 참조 소리 길이 | 한 개에 2–30초, 모두 더해 30초까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 참조 소리 길이 | 각각 2–30초, 모두 더해 30초까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 참조를 모두 합친 수 | 20개까지(그림 10 + 영상 5 + 소리 5) | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
 | 참조를 모두 합친 수 | 가장 적게: 그림 · 영상 · 소리 가운데 적어도 하나 | 참조→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
 | 조건에 따라 달라지는 값 | 글을 쓰는 말: 한국어로도 쓸 수 있습니다. 중국어 · 영어 · 스페인어 · 인도네시아어 · 포르투갈어 · 일본어 · 말레이어 · 태국어 · 아랍어 · 베트남어 · 한국어를 받습니다 |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
@@ -358,25 +360,25 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 조건에 따라 달라지는 값 | 해상도 · 비율 · 길이를 적는 길: 요청 항목에 바로 넣기를 권합니다. 이때는 틀린 값을 오류로 알려 줌 |  | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 1080p로 뽑으면(mp4): 10비트 색과 H.265로 나와서, 열리지 않는 재생기가 있을 수 있습니다 |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 나오는 파일을 mov로 정하면: H.264 · 4:4:4 색 · PCM 소리로 나와서, 열리지 않는 재생기가 있을 수 있습니다. 정하지 않으면 mp4 |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 조건에 따라 달라지는 값 | 길이를 -1로 두면: 모델이 4–30초 안에서 정수 초로 알아서 정합니다. 영상 길이는 요금에 영향을 준다고 적혀 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 조건에 따라 달라지는 값 | 길이를 -1로 두면: 모델이 4–30초 안에서 정수 초로 알아서 정합니다. 영상 길이는 요금에 영향을 준다고 적혀 있습니다 | 영상 고치기 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 드래프트로 만들려고 하면: 드래프트(480p 미리 보기)를 쓸 수 없습니다. 2.5 기본 모델만 됩니다 |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
 | 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지): 줄지 않습니다. 종류마다 한도가 따로라서 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개) | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
-| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 한 개에 2–30초이면서 모두 더해 30초까지 | 참조→영상, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 각각 2–30초이면서 모두 더해 30초까지 | 참조→영상, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | flash 모델이라서(2.6과 2.5 기본 모델과 비교해): 그림 30장 → 10장 · 영상 10개 → 5개 · 소리 10개 → 5개, 모두 50개 → 20개 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 참조 소리만 넣으면: 됩니다 | 참조→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 참조 그림이나 영상에 진짜 사람 얼굴이 있으면: 바로 올릴 수 없습니다. 셋 가운데 하나로 넣음: 정해진 모델로 같은 계정에서 30일 안에 만든 원본 결과물 · 미리 준비된 디지털 인물 · 사용 허락을 받은 실제 인물 자산 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 조건에 따라 달라지는 값 | 얼굴이 나온 자기 결과물을 다시 넣으면: 같은 계정에서 30일 안에 만든 원본만 받습니다. 씨댄스 2.6 · 2.5 · 2.0 계열의 영상과 그 끝 그림, 그리고 시드림 5.5 · 5.0-pro · 5.0-flash가 글로 만든 그림이 해당됩니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
-| 조건에 따라 달라지는 값 | 얼굴이 나온 결과물을 편집하거나 다른 곳에서 가져오면: 받지 않습니다. 다른 곳에서 만든 것이나 다시 편집한 것은 안 되고, 압축하거나 전달한 파일도 막힐 수 있습니다. 얼굴이 없는 결과물에는 이 제한이 없습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
-| 조건에 따라 달라지는 값 | 허락받은 실제 인물을 쓰려면: 본인 확인과 본인의 허락을 거친 뒤 그림 · 영상 · 소리를 올리고, 하나마다 받은 자산 ID로 넣습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
+| 조건에 따라 달라지는 값 | 얼굴이 나온 자기 결과물을 다시 넣으면: 같은 계정에서 30일 안에 만든 원본만 받습니다. 씨댄스 2.6 · 2.5 · 2.0 계열의 영상과 그 끝 그림, 그리고 시드림 5.5 · 5.0-pro · 5.0-flash가 글로 만든 그림이 해당됩니다 | 글→영상 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
+| 조건에 따라 달라지는 값 | 얼굴이 나온 결과물을 편집하거나 다른 곳에서 가져오면: 받지 않습니다. 다른 곳에서 만든 것이나 다시 편집한 것은 안 되고, 압축하거나 전달한 파일도 막힐 수 있습니다. 얼굴이 없는 결과물에는 이 제한이 없습니다 | 글→영상 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
+| 조건에 따라 달라지는 값 | 허락받은 실제 인물을 쓰려면: 본인 확인과 본인의 허락을 거친 뒤 그림 · 영상 · 소리를 올리고, 하나마다 받은 자산 ID로 넣습니다 | 글→영상 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
 | 조건에 따라 달라지는 값 | 작업 종류를 auto로 두면(기본값): 모델이 넣은 것과 글을 보고 새로 만들기 · 고치기 · 늘리기 가운데 하나로 정한 뒤 값을 검사합니다. 맞지 않으면 일을 맡긴 뒤에 오류가 납니다(고치기로 보면 길이는 -1, 비율은 adaptive여야 합니다) | 참조→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 작업 종류를 reference · edit · extend로 정하면: 맡길 때 그 종류의 조건을 먼저 검사해 어긋나면 바로 오류가 납니다. 통과해도 글의 뜻이 다른 종류로 보이면 나중에 오류가 납니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 됩니다. 글은 꼭 넣지 않아도 됩니다 | 참조→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) · 넣은 그림에 진짜 사람이 있으면: 막힐 수 있습니다. 넣은 그림에 진짜 사람이 들어 있는 것으로 보이면 나는 오류가 따로 있고, 그림을 바꿔 다시 하라고 합니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/error-codes?lang=zh) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) · 넣은 그림에 진짜 사람이 있으면: 막힐 수 있습니다. 넣은 그림에 진짜 사람이 들어 있는 것으로 보이면 나는 오류가 따로 있고, 그림을 바꿔 다시 하라고 합니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/error-codes?lang=zh) |
 | 조건에 따라 달라지는 값 | 처음 그림을 넣으면: 비율을 고를 수 없습니다(adaptive만). 결과가 처음 그림의 비율을 따라감 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 됩니다. 글은 꼭 넣지 않아도 됩니다 | 처음 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 두 그림의 비율이 다르면: 처음 그림이 기준이 되고 끝 그림이 알아서 잘립니다 | 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 됩니다. 글은 꼭 넣지 않아도 됩니다 | 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 고칠 영상은 4–30초, 함께 넣는 다른 영상은 한 개에 2–30초이고, 모두 더해 30초까지 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면: 고칠 영상은 4–30초, 함께 넣는 다른 영상은 각각 2–30초이고, 모두 더해 30초까지 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 참조 소리나 그림만 넣으면: 안 됩니다. 고칠 참조 영상이 적어도 하나 있어야 합니다 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면(어느 것이 바탕인지): 모델이 글을 보고 고칠 영상 하나를 고릅니다. 비율은 그 영상과 같고, 길이는 거의 같게 나옵니다 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 영상 고치기로 하면: 비율은 adaptive, 길이는 -1로만 되고, 고칠 영상은 4–30초여야 합니다 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
@@ -386,19 +388,19 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 조건에 따라 달라지는 값 | 참조 영상을 여러 개 넣으면(어느 것이 바탕인지): 모델이 글을 보고 늘릴 영상 하나를 고릅니다. 비율이 그 영상에 맞춰짐 | 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 영상 늘리기로 하면: 비율은 adaptive로만 됩니다(결과가 원본 비율을 따라감). 길이는 정할 수 있습니다 | 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 조건에 따라 달라지는 값 | 늘리기로 시키려면: 권하는 설정 방법에 向前延长 · 向后延长 · 延续 · 续写 가운데 하나는 글에 넣으라고 적힘. 다만 같은 글 뒤쪽의 사용 예제는 방향 말 없이 延长 만 씁니다 | 영상 늘리기 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
-| 함께 쓸 수 없는 것 | 처음 그림 방식 · 처음과 끝 그림 방식 · 전능 참조(그림 · 영상 · 소리)는 셋 가운데 하나만 쓸 수 있습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 함께 쓸 수 없는 것 | 참조와 첫 화면을 둘 다 쓰고 싶을 때: 대신하는 길: 전능 참조로 넣고 글에 「이미지 1이 첫 화면」이라고 적으면 비슷하게 됩니다. 똑같이 맞추려면 처음과 끝 그림 방식을 씁니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 함께 쓸 수 없는 것 | 이 방식과 비율 고르기는 함께 못 씁니다(adaptive만 됩니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 함께 쓸 수 없는 것 | 처음 그림 방식 · 처음과 끝 그림 방식 · 참조 방식(그림 · 영상 · 소리)은 셋 가운데 하나만 쓸 수 있습니다 | 글→영상 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 함께 쓸 수 없는 것 | 참조와 첫 화면을 둘 다 쓰고 싶을 때: 대신하는 길: 참조 방식으로 넣고 글에 「이미지 1이 첫 화면」이라고 적으면 비슷하게 됩니다. 똑같이 맞추려면 처음과 끝 그림 방식을 씁니다 | 글→영상 빼고 모두 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 함께 쓸 수 없는 것 | 이 방식과 비율 고르기는 함께 못 씁니다(adaptive만 됩니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 함께 쓸 수 없는 것 | 영상 고치기와 길이 정하기는 함께 못 씁니다 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 넣을 그림 파일 | jpeg · png · webp · bmp · tiff · gif · heic · heif / 한 장 30MB 아래 / 가로세로 300–6000화소 / 가로 나누기 세로 0.4–2.5 / 요청 전체 64MB까지 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 넣을 그림 파일 | 넣는 길: 누구나 열 수 있는 주소(URL) · Base64 · 자산 ID(asset://…). 큰 파일은 Base64로 넣지 말라고 합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 넣을 그림 파일 | jpeg · png · webp · bmp · tiff · gif · heic · heif / 한 장 30MB 미만 / 가로세로 300–6000화소 / 가로 나누기 세로 0.4–2.5 / 요청 전체 64MB까지 | 글→영상 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 넣을 그림 파일 | 넣는 길: 누구나 열 수 있는 주소(URL) · Base64 · 자산 ID(asset://…). 큰 파일은 Base64로 넣지 말라고 합니다 | 글→영상 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 넣을 영상 파일 | mp4 · mov / 480p · 720p · 1080p · 4K / 하나 200MB까지 / 초당 24–60장 / 화소 수 407,696–8,847,360 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 넣을 영상 파일 | 영상 하나의 크기: 가로세로 한 개에 300–6000화소 / 가로 나누기 세로 0.4–2.5. 화소 수 한도와 함께 지켜야 합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 넣을 영상 파일 | 영상 하나의 크기: 가로세로 각각 300–6000화소 / 가로 나누기 세로 0.4–2.5. 화소 수 한도와 함께 지켜야 합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 넣을 영상 파일 | 영상 안의 형식: 화면은 H.264나 H.265, 소리는 mp4 면 AAC · MP3, mov 면 AAC · MP3 · PCM | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 넣을 영상 파일 | 넣는 길: 누구나 열 수 있는 주소(URL)나 자산 ID(asset://…)로만 넣습니다. 그림과 소리와 달리 Base64로는 못 넣습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 넣을 소리 파일 | wav · mp3 / 하나 15MB까지 / 요청 전체 64MB까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 넣을 소리 파일 | 넣는 길: 누구나 열 수 있는 주소(URL) · Base64 · 디지털 인물 소리의 자산 ID(asset://…). 큰 파일은 Base64로 넣지 말라고 합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
-| 만들 수 있는 길이 | 4–30초 사이의 정수 초 또는 -1(알아서) · 기본값 -1초 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
+| 만들 수 있는 길이 | 4–30초 사이의 정수 초 또는 -1(알아서) · 기본값 -1초 | 영상 고치기 빼고 모두 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 만들 수 있는 길이 | 정할 수 없습니다(-1만 됩니다). 고칠 영상(4–30초)과 거의 같은 길이로 나오고, 0.4초쯤 짧거나 정수 초가 아닐 수 있습니다 | 영상 고치기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 만들 수 있는 해상도 | 480p · 720p · 1080p(기본값 720p) |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 만들 수 있는 해상도 | 480p의 실제 크기: 16:9는 854×480화소, 9:16은 480×854화소 |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
@@ -413,8 +415,8 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 한 번에 만드는 개수 | 1개 | 처음 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 한 번에 만드는 개수 | 1개 | 처음과 끝 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 글에서 참조를 부르는 법 | 소리와 자막을 적을 때: 소리와 글자 표시: 음악 ( ) · 효과음 \< \> · 대사 { } · 자막 【 】 |  | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
-| 글에서 참조를 부르는 법 | 부르는 말: @图片1 · @视频1 · @音频1처럼 부르고, 저마다 무엇을 가져오고 무엇은 가져오지 않을지 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
-| 글에서 참조를 부르는 법 | 번호를 매기는 법: 같은 종류 안에서 요청에 넣은 차례. 그림, 영상, 소리를 저마다 따로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
+| 글에서 참조를 부르는 법 | 부르는 말: @图片1 · @视频1 · @音频1처럼 부르고, 각각 무엇을 가져오고 무엇은 가져오지 않을지 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
+| 글에서 참조를 부르는 법 | 번호를 매기는 법: 같은 종류 안에서 요청에 넣은 차례. 그림, 영상, 소리를 각각 따로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
 | 글에서 참조를 부르는 법 | 자산 ID로 넣었을 때: 자산 ID(asset-…)로는 글에서 부를 수 없습니다. 이때도 「종류 + 번호」로 부르고, 번호는 같은 종류 안의 차례 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-portrait-asset-guide?lang=zh) |
 | 글에서 참조를 부르는 법 | API 요청에 넣을 때: role 항목에 그림은 reference\_image, 영상은 reference\_video, 소리는 reference\_audio를 반드시 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
 | 글에서 참조를 부르는 법 | 글에서 부르지 않고 role 항목에 first\_frame으로 정합니다. 이 문서는 role을 적지 않아도 된다고 합니다 | 처음 그림→영상 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh) |
@@ -424,11 +426,11 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 | 공식이 권하는 값 | 짧고 정확한 보통 말로 씁니다 | 글→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/video-generation-tutorial?lang=zh) |
 | 공식이 권하는 값 | 결과가 바란 것과 다를 때: 흐린 말을 또렷한 말로 바꾸고, 덜 중요한 것은 지우고, 중요한 것을 앞에 둡니다 | 글→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/video-generation-tutorial?lang=zh) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 시간을 1초 단위로 나눠 적습니다 | 글→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
-| 공식이 권하는 값 | 작업 종류를 정하지 않을 때는 비율 adaptive · 길이 -1, 참조 영상은 한 개에 4–30초 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
+| 공식이 권하는 값 | 작업 종류를 정하지 않을 때는 비율 adaptive · 길이 -1, 참조 영상은 각각 4–30초 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 그림으로 넣는 대상(인물 · 동물 · 물건 · 장소)은 1–8개. 9–12개도 되지만 흔들릴 수 있습니다 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 영상이나 소리로 넣는 대상은 1–5개. 6–10개도 되지만 흔들릴 수 있습니다 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 대상을 보여 주는 영상과 소리는 5–10초 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
-| 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 대상이 5개까지면 한 각도든 여러 각도든 됩니다. 그보다 많으면 한 각도가 더 안정되고, 여러 각도가 필요하면 각도마다 한 장씩 나눔 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
+| 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 대상이 5개 이하면 한 각도든 여러 각도든 됩니다. 그보다 많으면 한 각도가 더 안정되고, 여러 각도가 필요하면 각도마다 한 장씩 나눔 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
 | 공식이 권하는 값 | 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 한 장에 담는 콘티는 15칸까지 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
 | 공식이 권하는 값 | 해상도가 높은 AI 그림을 넣어 풀이나 잎에 지문 같은 무늬가 생기면 · 2.5 프롬프트 가이드의 값(2.6 안내가 이 가이드를 보라고 하지만, 2.6에서 잰 값이라는 말은 없음): 참조 그림을 나올 영상의 해상도보다 크지 않게 줄입니다 | 참조→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) |
 | 공식이 권하는 값 | 또렷하고 좋은 그림을 올립니다(결과에 크게 영향을 줌) | 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/ark/video-generation-tutorial?lang=zh) |
@@ -443,57 +445,57 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
-| 프롬프트 길이 한도 | 15,000자까지(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 프롬프트 길이 한도 | 세는 법: 완성된 한글 · 한자 · 영문 · 빈칸을 저마다 한 자로 계산 |  | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/u5.a224c51537.js) |
-| 프롬프트 길이 한도 | 전능 참조에서 @참조를 부르면: 글 속의 @참조 하나를 4자로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
+| 프롬프트 길이 한도 | 15,000자까지(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 영상 고치기 빼고 모두 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 프롬프트 길이 한도 | 세는 법: 완성된 한글 · 한자 · 영문 · 빈칸을 각각 한 자로 계산 |  | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/u5.a224c51537.js) |
+| 프롬프트 길이 한도 | 참조 방식에서 @참조를 부르면: 글 속의 @참조 하나를 4자로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 프롬프트 길이 한도 | 영상 고치기(편집) 항목에서: 2,000자까지(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 영상 고치기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 길이 한도를 넘기면 | 오류. 「글이 N자를 넘었습니다」라는 알림이 뜨고 만들기로 넘어가지 않습니다 |  | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/u5.a224c51537.js) |
 | 네거티브 프롬프트 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 10장까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 참조 그림 수 | 처음 항목에 1장(끝 항목은 비움) | 처음 그림→영상 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 참조 그림 수 | 처음 항목과 끝 항목에 한 장씩, 모두 2장까지 | 처음과 끝 그림→영상 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
-| 참조 그림 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 10장까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 그림 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 10장까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 참조 영상 수 | 5개까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 영상 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 영상 길이(한 개) | 한 개에 1.8–30.2초 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 영상 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 영상 길이(한 개) | 각각 1.8–30.2초 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 참조 영상 길이(한 개) | 고칠 영상: 고칠 영상은 4–30초 | 영상 고치기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 영상 길이(한 개) | 전능 참조 항목의 설정값(편집 설정에는 고칠 영상의 길이만 따로 적혀 있음): 한 개에 1.8–30.2초 | 영상 고치기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 영상 길이(한 개) | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 한 개에 1.8–30.2초 | 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 영상 길이(한 개) | 참조 방식의 설정값(편집 설정에는 고칠 영상의 길이만 따로 적혀 있음): 각각 1.8–30.2초 | 영상 고치기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 영상 길이(한 개) | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 각각 1.8–30.2초 | 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 영상 길이(모두 합쳐) | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 영상 길이(모두 합쳐) | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 참조 소리 수 | 5개까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 소리 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 소리 길이 | 한 개에 1.8–30.2초, 모두 더해 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조 소리 길이 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 한 개에 1.8–30.2초, 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 소리 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 소리 길이 | 각각 1.8–30.2초, 모두 더해 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조 소리 길이 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 각각 1.8–30.2초, 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 참조를 모두 합친 수 | 20개까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 참조를 모두 합친 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 20개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 참조를 모두 합친 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 20개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 조건에 따라 달라지는 값 | 글에 인터넷 주소(http …)를 적으면: 막힘. 주소를 빼고 다시 넣으라는 알림이 뜸 |  | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/u5.a224c51537.js) |
-| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 저마다 합쳐 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 각각 합쳐 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 조건에 따라 달라지는 값 | flash 모델이라서(기본 모델과 비교해): 그림 30장 → 10장 · 영상 10개 → 5개 · 소리 10개 → 5개 | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 조건에 따라 달라지는 값 | 처음 그림을 넣으면: 비율이 adaptive(알아서 맞춤)로 묶입니다 | 처음 그림→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 조건에 따라 달라지는 값 | 처음과 끝 그림을 함께 넣으면: 비율이 adaptive(알아서 맞춤)로 묶입니다 | 처음과 끝 그림→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 조건에 따라 달라지는 값 | 영상 고치기(편집) 항목을 쓰면: 글 한도가 15,000자에서 2,000자로 줄어듭니다(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 영상 고치기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지) · 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 저마다 합쳐 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 조건에 따라 달라지는 값 | 편집 항목에서 만들기를 누르면(앱 코드): 고칠 영상까지 넣어 전능 참조의 한도(합계 규칙과 종류별 한도)로 검사합니다. 고칠 영상의 길이만 편집 설정의 값으로 보고, 편집 설정에 없으면 전능 참조의 값을 씁니다 | 영상 고치기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
+| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지) · 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 각각 합쳐 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 조건에 따라 달라지는 값 | 편집 항목에서 만들기를 누르면(앱 코드): 고칠 영상까지 넣어 참조 방식의 한도(합계 규칙과 종류별 한도)로 검사합니다. 고칠 영상의 길이만 편집 설정의 값으로 보고, 편집 설정에 없으면 참조 방식의 값을 씁니다 | 영상 고치기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 조건에 따라 달라지는 값 | 영상 고치기(편집) 항목을 쓰면(비율과 길이): 비율과 길이가 adaptive(알아서 맞춤)로 묶입니다 | 영상 고치기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 조건에 따라 달라지는 값 | 늘리기 단추를 누르면: 늘릴 영상까지 넣어 전능 참조 항목의 한도로 검사한 뒤 전능 참조 항목으로 옮깁니다 | 영상 늘리기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
+| 조건에 따라 달라지는 값 | 늘리기 단추를 누르면: 늘릴 영상까지 넣어 참조 방식의 한도로 검사한 뒤 참조 방식으로 옮깁니다 | 영상 늘리기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 조건에 따라 달라지는 값 | 영상 늘리기를 쓰면(비율): 비율이 adaptive(알아서 맞춤)로 묶입니다 | 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 조건에 따라 달라지는 값 | 늘릴 영상의 해상도를 이 버전이 받지 않으면(앱 코드): 쓸 해상도를 끝내 정하지 못하면 「영상 늘리기는 지금 해상도를 받지 않는다」는 알림이 뜨고 막힘. 어떤 영상은 그 전에 이 버전의 기본 해상도나 첫 해상도로 바꿔 이어 감 | 영상 늘리기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
-| 함께 쓸 수 없는 것 | 처음과 끝 그림 항목 · 전능 참조 항목 · 편집 항목 가운데 한 번에 하나만 고릅니다. 처음 그림만 넣는 것도 처음과 끝 그림 항목에서 합니다. 늘리기는 전능 참조 항목에서 합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
+| 함께 쓸 수 없는 것 | 처음과 끝 그림 항목 · 참조 방식 · 편집 항목 가운데 한 번에 하나만 고릅니다. 처음 그림만 넣는 것도 처음과 끝 그림 항목에서 합니다. 늘리기는 참조 방식에서 합니다 | 글→영상 빼고 모두 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 넣을 그림 파일 | jpeg · png · webp · bmp · tiff · gif · heic · heif / 가로 나누기 세로 0.4–2.5 / 한 장 크기 30까지(설정에 단위는 안 적힘) | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 넣을 그림 파일 | 공식 글에서 못 찾음 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 글에서 못 찾음 |  |
-| 넣을 그림 파일 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): jpeg · png · webp · bmp · tiff · gif · heic · heif / 가로 나누기 세로 0.4–2.5 / 한 장 크기 30까지(설정에 단위는 안 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 넣을 그림 파일 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): jpeg · png · webp · bmp · tiff · gif · heic · heif / 가로 나누기 세로 0.4–2.5 / 한 장 크기 30까지(설정에 단위는 안 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 넣을 영상 파일 | mp4 · mov / 초당 24–60장 / 가로 나누기 세로 0.4–2.5 / 하나 크기 200까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 200MB로 적힘) | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 넣을 영상 파일 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): mp4 · mov / 초당 24–60장 / 가로 나누기 세로 0.4–2.5 / 하나 크기 200까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 200MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 넣을 영상 파일 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): mp4 · mov / 초당 24–60장 / 가로 나누기 세로 0.4–2.5 / 하나 크기 200까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 200MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 넣을 소리 파일 | wav · mp3 / 하나 크기 15까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 15MB로 적힘) | 참조→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 넣을 소리 파일 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): wav · mp3 / 하나 크기 15까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 15MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 만들 수 있는 길이 | 4–30초(설정은 96–720장, 초당 24장) | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 넣을 소리 파일 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): wav · mp3 / 하나 크기 15까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 15MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 만들 수 있는 길이 | 4–30초(설정은 96–720장, 초당 24장) | 영상 고치기 빼고 모두 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 만들 수 있는 길이 | 따로 고르지 않습니다. 설정은 adaptive(알아서 맞춤)이고 고칠 영상은 4–30초 | 영상 고치기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 만들 수 있는 길이 | 길이 설정이 adaptive이고 고칠 영상의 길이를 알 때(앱이 계산하는 법): 고칠 영상의 길이를 나올 길이로 계산 | 영상 고치기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 만들 수 있는 해상도 | 480p · 720p · 1080p |  | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 초당 프레임 수 | 24장 |  | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 화면 비율 | 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 참조→영상, 글→영상 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
-| 화면 비율 | adaptive(알아서 맞춤)로 정해져 있습니다 | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
+| 화면 비율 | adaptive(알아서 맞춤)로 정해져 있습니다 | 참조→영상, 글→영상 빼고 모두 | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
 | 화면 비율 | 비율 설정이 adaptive 이면(이 버전의 설정이 그러함): 고를 수 없습니다. 앱이 비율 항목을 잠그고 adaptive로 보냅니다. 넣은 그림의 크기를 알면 화면에는 그 그림에 맞춘 비율이 뜸 | 처음 그림→영상, 처음과 끝 그림→영상 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 화면 비율 | 비율 설정이 adaptive 이면(이 버전의 설정이 그러함): 고를 수 없습니다. 앱이 비율 항목을 잠그고 adaptive로 보냅니다 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [지몽 앱 코드 파일](https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/ies/dreamina/web/jimeng/static/js/async/ax.1489a24c30.js) |
 | 한 번에 만드는 개수 | 4개까지 |  | 앱에서 읽은 값 | [지몽(중문)](https://jimeng.jianying.com/ai-tool/home) |
@@ -506,64 +508,64 @@ Carry over: [faces, clothes, light, camera speed, background sound].
 
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
-| 프롬프트 길이 한도 | 15,000자까지(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 프롬프트 길이 한도 | 세는 법: 완성된 한글 · 한자 · 영문 · 빈칸을 저마다 한 자로 계산 |  | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/iln.554d9d6a29.js) |
-| 프롬프트 길이 한도 | 전능 참조에서 @참조를 부르면: 글 속의 @참조 하나를 4자로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
+| 프롬프트 길이 한도 | 15,000자까지(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 영상 고치기 빼고 모두 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 프롬프트 길이 한도 | 세는 법: 완성된 한글 · 한자 · 영문 · 빈칸을 각각 한 자로 계산 |  | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/iln.554d9d6a29.js) |
+| 프롬프트 길이 한도 | 참조 방식에서 @참조를 부르면: 글 속의 @참조 하나를 4자로 계산 | 참조→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 프롬프트 길이 한도 | 영상 고치기(편집) 항목에서: 2,000자까지(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 영상 고치기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 길이 한도를 넘기면 | 오류. 「글이 N자를 넘었습니다」라는 알림이 뜨고 만들기로 넘어가지 않습니다 |  | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/iln.554d9d6a29.js) |
 | 네거티브 프롬프트 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 10장까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 참조 그림 수 | 처음 항목에 1장(끝 항목은 비움) | 처음 그림→영상 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 참조 그림 수 | 처음 항목과 끝 항목에 한 장씩, 모두 2장까지 | 처음과 끝 그림→영상 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
-| 참조 그림 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 10장까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 그림 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 10장까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 참조 영상 수 | 5개까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 영상 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 영상 길이(한 개) | 한 개에 1.8–30.2초 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 영상 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 영상 길이(한 개) | 각각 1.8–30.2초 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 참조 영상 길이(한 개) | 고칠 영상: 고칠 영상은 4–30초 | 영상 고치기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 영상 길이(한 개) | 전능 참조 항목의 설정값(편집 설정에는 고칠 영상의 길이만 따로 적혀 있음): 한 개에 1.8–30.2초 | 영상 고치기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 영상 길이(한 개) | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 한 개에 1.8–30.2초 | 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 영상 길이(한 개) | 참조 방식의 설정값(편집 설정에는 고칠 영상의 길이만 따로 적혀 있음): 각각 1.8–30.2초 | 영상 고치기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 영상 길이(한 개) | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 각각 1.8–30.2초 | 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 참조 영상 길이(모두 합쳐) | 모두 더해 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 영상 길이(모두 합쳐) | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 영상 길이(모두 합쳐) | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 참조 소리 수 | 5개까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 소리 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 소리 길이 | 한 개에 1.8–30.2초, 모두 더해 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 참조 소리 길이 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 한 개에 1.8–30.2초, 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 소리 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 5개까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 소리 길이 | 각각 1.8–30.2초, 모두 더해 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조 소리 길이 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 각각 1.8–30.2초, 모두 더해 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 참조를 모두 합친 수 | 20개까지(설정에는 50개로 적혔으나 종류별 한도를 더하면 20개) | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 참조를 모두 합친 수 | 드리미나 소개 페이지의 말: 20개까지(그림 10 · 영상 5 · 소리 5) | 참조→영상 | 공식 문서 | [드리미나](https://dreamina.capcut.com/seedance/seedance-2-6) |
-| 참조를 모두 합친 수 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 20개까지(설정에는 50개로 적혔으나 종류별 한도를 더하면 20개) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 참조를 모두 합친 수 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 20개까지(설정에는 50개로 적혔으나 종류별 한도를 더하면 20개) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 조건에 따라 달라지는 값 | 공식 글에서 못 찾음 | 글→영상 | 공식 글에서 못 찾음 |  |
-| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 저마다 합쳐 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 각각 합쳐 30.2초까지 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 조건에 따라 달라지는 값 | flash 모델이라서(기본 모델과 비교해): 그림 30장 → 10장 · 영상 10개 → 5개 · 소리 10개 → 5개 | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 조건에 따라 달라지는 값 | 처음이나 끝 화면이 중요하면: 고른 모델에 처음 그림 방식이나 처음과 끝 그림 방식이 있으면 그 방식을 직접 고르라고 합니다. 참조로 올린 그림 두 장이 저절로 처음과 끝 화면이 된다고 여기지 말라고 합니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [드리미나](https://dreamina.capcut.com/ai-video/ai-video-reference-inputs-faq) |
 | 조건에 따라 달라지는 값 | 처음 그림을 넣으면: 비율이 adaptive(알아서 맞춤)로 묶입니다 | 처음 그림→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 조건에 따라 달라지는 값 | 처음과 끝 그림을 함께 넣으면: 비율이 adaptive(알아서 맞춤)로 묶입니다 | 처음과 끝 그림→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 조건에 따라 달라지는 값 | 영상 고치기(편집) 항목을 쓰면: 글 한도가 15,000자에서 2,000자로 줄어듭니다(설정에는 숫자만 있고, 앱 코드가 글자 수로 계산) | 영상 고치기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지) · 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 저마다 합쳐 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 조건에 따라 달라지는 값 | 편집 항목에서 만들기를 누르면(앱 코드): 고칠 영상까지 넣어 전능 참조의 한도(합계 규칙과 종류별 한도)로 검사합니다. 고칠 영상의 길이만 편집 설정의 값으로 보고, 편집 설정에 없으면 전능 참조의 값을 씁니다 | 영상 고치기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
+| 조건에 따라 달라지는 값 | 그림에 참조 영상이나 소리를 함께 넣으면(그림 수가 줄어드는지) · 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): 줄지 않습니다. 그림 10장 · 영상 5개 · 소리 5개를 함께 채울 수 있습니다(모두 20개). 다만 영상과 소리는 각각 합쳐 30.2초까지 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 조건에 따라 달라지는 값 | 편집 항목에서 만들기를 누르면(앱 코드): 고칠 영상까지 넣어 참조 방식의 한도(합계 규칙과 종류별 한도)로 검사합니다. 고칠 영상의 길이만 편집 설정의 값으로 보고, 편집 설정에 없으면 참조 방식의 값을 씁니다 | 영상 고치기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 조건에 따라 달라지는 값 | 영상 고치기(편집) 항목을 쓰면(비율과 길이): 비율과 길이가 adaptive(알아서 맞춤)로 묶입니다 | 영상 고치기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 조건에 따라 달라지는 값 | 늘리기 단추를 누르면: 늘릴 영상까지 넣어 전능 참조 항목의 한도로 검사한 뒤 전능 참조 항목으로 옮깁니다 | 영상 늘리기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
+| 조건에 따라 달라지는 값 | 늘리기 단추를 누르면: 늘릴 영상까지 넣어 참조 방식의 한도로 검사한 뒤 참조 방식으로 옮깁니다 | 영상 늘리기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 조건에 따라 달라지는 값 | 영상 늘리기를 쓰면(비율): 비율이 adaptive(알아서 맞춤)로 묶입니다 | 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 조건에 따라 달라지는 값 | 늘릴 영상의 해상도를 이 버전이 받지 않으면(앱 코드): 쓸 해상도를 끝내 정하지 못하면 「영상 늘리기는 지금 해상도를 받지 않는다」는 알림이 뜨고 막힘. 어떤 영상은 그 전에 이 버전의 기본 해상도나 첫 해상도로 바꿔 이어 감 | 영상 늘리기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
-| 함께 쓸 수 없는 것 | 처음과 끝 그림 항목 · 전능 참조 항목 · 편집 항목 가운데 한 번에 하나만 고릅니다. 처음 그림만 넣는 것도 처음과 끝 그림 항목에서 합니다. 늘리기는 전능 참조 항목에서 합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
+| 함께 쓸 수 없는 것 | 처음과 끝 그림 항목 · 참조 방식 · 편집 항목 가운데 한 번에 하나만 고릅니다. 처음 그림만 넣는 것도 처음과 끝 그림 항목에서 합니다. 늘리기는 참조 방식에서 합니다 | 글→영상 빼고 모두 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 넣을 그림 파일 | jpeg · png · webp · bmp · tiff · gif · heic · heif / 가로 나누기 세로 0.4–2.5 / 한 장 크기 30까지(설정에 단위는 안 적힘) | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 넣을 그림 파일 | 공식 글에서 못 찾음 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 글에서 못 찾음 |  |
-| 넣을 그림 파일 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): jpeg · png · webp · bmp · tiff · gif · heic · heif / 가로 나누기 세로 0.4–2.5 / 한 장 크기 30까지(설정에 단위는 안 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 넣을 그림 파일 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): jpeg · png · webp · bmp · tiff · gif · heic · heif / 가로 나누기 세로 0.4–2.5 / 한 장 크기 30까지(설정에 단위는 안 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 넣을 영상 파일 | mp4 · mov / 초당 24–60장 / 가로 나누기 세로 0.4–2.5 / 하나 크기 200까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 200MB로 적힘) | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 넣을 영상 파일 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): mp4 · mov / 초당 24–60장 / 가로 나누기 세로 0.4–2.5 / 하나 크기 200까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 200MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 넣을 영상 파일 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): mp4 · mov / 초당 24–60장 / 가로 나누기 세로 0.4–2.5 / 하나 크기 200까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 200MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 넣을 소리 파일 | wav · mp3 / 하나 크기 15까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 15MB로 적힘) | 참조→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 넣을 소리 파일 | 전능 참조 항목의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): wav · mp3 / 하나 크기 15까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 15MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 만들 수 있는 길이 | 4–30초(설정은 96–720장, 초당 24장) | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 넣을 소리 파일 | 참조 방식의 설정값(고치기와 늘리기에 따로 적힌 값은 설정에 없음): wav · mp3 / 하나 크기 15까지(설정에 단위는 안 적힘. 같은 앱의 에이전트 설정에는 15MB로 적힘) | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 만들 수 있는 길이 | 4–30초(설정은 96–720장, 초당 24장) | 영상 고치기 빼고 모두 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 만들 수 있는 길이 | 따로 고르지 않습니다. 설정은 adaptive(알아서 맞춤)이고 고칠 영상은 4–30초 | 영상 고치기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 만들 수 있는 길이 | 길이 설정이 adaptive이고 고칠 영상의 길이를 알 때(앱이 계산하는 법): 고칠 영상의 길이를 나올 길이로 계산 | 영상 고치기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 만들 수 있는 해상도 | 480p · 720p · 1080p |  | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 만들 수 있는 해상도 | 드리미나 2.6 소개 페이지의 말: 720p · 1080p라고 적힘(앱 설정값에는 480p도 있습니다) |  | 공식 문서 | [드리미나](https://dreamina.capcut.com/seedance/seedance-2-6) |
 | 초당 프레임 수 | 24장 |  | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 화면 비율 | 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 참조→영상, 글→영상 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
-| 화면 비율 | adaptive(알아서 맞춤)로 정해져 있습니다 | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
+| 화면 비율 | adaptive(알아서 맞춤)로 정해져 있습니다 | 참조→영상, 글→영상 빼고 모두 | 앱에서 읽은 값 | [드리미나](https://dreamina.capcut.com/ai-tool/home?type=video) |
 | 화면 비율 | 비율 설정이 adaptive 이면(이 버전의 설정이 그러함): 고를 수 없습니다. 앱이 비율 항목을 잠그고 adaptive로 보냅니다. 넣은 그림의 크기를 알면 화면에는 그 그림에 맞춘 비율이 뜸 | 처음 그림→영상, 처음과 끝 그림→영상 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 화면 비율 | 비율 설정이 adaptive 이면(이 버전의 설정이 그러함): 고를 수 없습니다. 앱이 비율 항목을 잠그고 adaptive로 보냅니다 | 영상 고치기, 영상 늘리기 | 앱에서 읽은 값 | [드리미나 앱 코드 파일](https://sf16-web-login-neutral.capcutstatic.com/obj/capcut-web-login-static/ies/ccweb/dreamina/static/js/async/yzt.0878cea1c1.js) |
 | 한 번에 만드는 개수 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
-| 글에서 참조를 부르는 법 | 드리미나의 참조 안내(모델과 방식을 콕 집은 말은 없음): 화면에서 참조를 붙이거나 고른 다음, 거기 뜬 이름표(예: Image 1 · Video 1)로 부르고 저마다 맡은 일을 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 권장 | [드리미나](https://dreamina.capcut.com/ai-video/ai-video-reference-inputs-faq) |
+| 글에서 참조를 부르는 법 | 드리미나의 참조 안내(모델과 방식을 따로 밝힌 말은 없음): 화면에서 참조를 붙이거나 고른 다음, 거기 뜬 이름표(예: Image 1 · Video 1)로 부르고 각각 맡은 일을 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 권장 | [드리미나](https://dreamina.capcut.com/ai-video/ai-video-reference-inputs-faq) |
 | 공식이 권하는 값 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 
 </details>

@@ -6,13 +6,15 @@
 
 오픈AI, 이미지 모델, 2026년 11월 4일 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 공식 글에서 못 찾음. 
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/gpt-image-2-6.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
 |---|---|---|---|---|
-| 참조→이미지 | API는 1글자부터 32,000글자까지 받습니다. 넘으면 어떻게 되는지는 공식 글에 없습니다. 참조를 넣는다고 글자 한도가 준다는 말도 없습니다. ChatGPT 앱의 한도는 공개된 값이 없습니다. | 그림마다 번호와 맡은 일을 적습니다. 「이것만 바꿔라」라고 적고 지킬 것을 늘어놓습니다. 한 번에 하나만 바꾸고, 다음에는 앞에서 나온 그림을 넣습니다. | 고칠 그림까지 합쳐 16장까지 넣고, 한 장은 50MB 미만이어야 합니다. 고치기 상태로 이어서 고치면 많아야 2장으로 줄어듭니다. 마스크와 표시 그림은 함께 못 쓰고 저마다 첫 그림에만 걸립니다. 영상과 소리는 넣을 수 없습니다. | 작은 것 하나를 고칠 때는 계획 단계(complexity)를 low로 시작하라고 권합니다. 바꿀 것 하나와 그대로 둘 것을 함께 적습니다. 참조를 몇 장 넣으라는 말은 공식 글에 없습니다. |
+| 참조→이미지 | API는 1글자부터 32,000글자까지 받습니다. 넘으면 어떻게 되는지는 공식 글에 없습니다. 참조를 넣는다고 글자 한도가 준다는 말도 없습니다. ChatGPT 앱의 한도는 공개된 값이 없습니다. | 그림마다 번호와 맡은 일을 적습니다. 「이것만 바꿔라」라고 적고 지킬 것을 늘어놓습니다. 한 번에 하나만 바꾸고, 다음에는 앞에서 나온 그림을 넣습니다. | 고칠 그림까지 합쳐 16장까지 넣고, 한 장은 50MB 미만이어야 합니다. 앞에서 만든 결과를 이어서 고치는 방식이면 많아야 2장으로 줄어듭니다. 마스크와 표시 그림은 함께 못 쓰고 각각 첫 그림에만 걸립니다. 영상과 소리는 넣을 수 없습니다. | 작은 것 하나를 고칠 때는 계획 단계(complexity)를 low로 시작하라고 권합니다. 바꿀 것 하나와 그대로 둘 것을 함께 적습니다. 참조를 몇 장 넣으라는 말은 공식 글에 없습니다. |
 | 글→이미지 | API는 32,000글자까지이고 언어를 가리지 않습니다. 넘을 때 어떻게 되는지는 공식 글에 없고, ChatGPT 앱의 한도는 공개된 값이 없습니다. | 무엇을 어디에 쓸 그림인지부터 적고, 복잡하면 장면, 주인공, 세부, 조건으로 나눠 적습니다. 넣을 글자는 따옴표로 묶고 넣지 말 것도 적습니다. 중문으로 쓰는 법은 공식 글에 없습니다. | 글만 넣는 방식이라 참조는 없습니다. 보통은 한 번에 10장까지 나오지만 SVG로 받으면 1장으로 줄어듭니다. 투명 배경은 PNG, WebP, SVG로 받는다고 적혀 있습니다. | 크기는 1024×1024, 1536×1024, 1024×1536을 권합니다. 초안은 품질을 low로 만들고, 작은 글자가 많으면 medium이나 high로 비교해 보라고 합니다. 직접 정하면 한 변이 3,840픽셀까지입니다. |
 
 ## 공식이 말하는 만드는 차례
@@ -64,13 +66,13 @@ For complex requests, organize the prompt as scene, subject, details, and constr
 
 ## 다른 모델과 다른 점
 
-- 글을 32,000글자까지 받습니다. 여기 모은 모델 가운데 글자 수를 못 박은 곳은 이곳뿐입니다. [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/generate)
+- 글을 32,000글자까지 받습니다. [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/generate)
 - 그리기 전에 얼마나 궁리할지(complexity)와 얼마나 곱게 그릴지(quality)를 따로 고릅니다. [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md)
 - SVG와 움직이는 GIF로도 받습니다. [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md)
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→이미지
 
@@ -172,7 +174,7 @@ Match lighting, shadows, and color temperature to image 1. Do not add [accessori
 | 조건에 따라 달라지는 값 | 저장된 고치기(previous\_request\_id)로 이으면: 그림을 다시 올리지 않고, 같은 프로젝트에서 가장 최근에 저장된 고치기의 번호(x-request-id)로 이어서 고칩니다. 첫 저장 뒤 30일이면 번호가 모두 끊기고, 조직에 권한이 있어야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크를 넣으면: 첫 번째 그림에만 걸리고, 모양을 정확히 따르지 않을 수 있습니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크 파일은: 고칠 그림과 형식과 크기가 같고 투명 정보(알파)가 있어야 하며 50MB보다 작아야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
-| 조건에 따라 달라지는 값 | 표시 그림(markup)을 넣으면: 첫 번째 그림에만 걸립니다. 투명한 픽셀이 있는 따로 만든 PNG여야 하고, 사진 방향 정보를 적용한 뒤 첫 그림과 가로세로가 똑같아야 합니다. 첫 그림과 표시 그림은 한 개에 16,777,216픽셀까지, 표시 파일은 50MB 까지입니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
+| 조건에 따라 달라지는 값 | 표시 그림(markup)을 넣으면: 첫 번째 그림에만 걸립니다. 투명한 픽셀이 있는 따로 만든 PNG여야 하고, 사진 방향 정보를 적용한 뒤 첫 그림과 가로세로가 똑같아야 합니다. 첫 그림과 표시 그림은 각각 16,777,216픽셀까지, 표시 파일은 50MB 까지입니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 고치면서 SVG로 받으면: 넣는 그림은 PNG · JPEG · WebP 같은 픽셀 그림이어야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크 파일은(공식 파이썬 코드의 말): 4MB보다 작은 바른 PNG여야 하고, 고칠 그림과 가로세로가 같아야 합니다. 그림이 여러 장이면 마스크는 첫 그림에 걸립니다 | 참조→이미지 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/image_edit_params.py) |
 | 조건에 따라 달라지는 값 | 고치기 상태(encrypted\_edit\_state)로 이어서 고치면: 바로 앞에서 나온 그림과 고치기 상태를 손대지 말고 그대로 보내고, 그 그림을 맨 앞에 둡니다. 조직과 프로젝트와 지역도 앞과 같아야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
@@ -202,7 +204,7 @@ Match lighting, shadows, and color temperature to image 1. Do not add [accessori
 | 만들 수 있는 해상도 | 움직이는 GIF로 받으면: 한 칸의 크기를 가로세로 16의 배수로 적거나 auto로 둡니다. 보통 그림의 최소 픽셀이 GIF에도 걸리는지는 적혀 있지 않습니다 |  | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 만들 수 있는 해상도 | 움직이는 GIF로 받으면: 공식 예시는 512×512로 만들었습니다. 보통 그림의 최소 픽셀(655,360)보다 작습니다 | 글→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-prompting.md) |
 | 만들 수 있는 해상도 | 크기를 적지 않으면: auto로 잡혀 모델이 글을 보고 정합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/edit.md) |
-| 화면 비율 | 1:3 – 3:1 |  | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
+| 화면 비율 | 1:3–3:1 |  | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 한 번에 만드는 개수 | 1–10장(기본 1장). SVG는 1장만 됩니다 | 글→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/generate) |
 | 한 번에 만드는 개수 | 1–10장(기본 1장). SVG로 받거나 고치기 상태를 이으면 1장만 됩니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/edit.md) |
 | 글에서 참조를 부르는 법 | 번호와 맡은 일(주인공, 화풍, 옷, 배경)을 함께 적으라고 권합니다 | 참조→이미지 | 권장 | [오픈AI](https://developers.openai.com/api/docs/guides/image-prompting.md) |
@@ -244,7 +246,7 @@ Match lighting, shadows, and color temperature to image 1. Do not add [accessori
 | 조건에 따라 달라지는 값 | 저장된 고치기(previous\_request\_id)로 이으면: 그림을 다시 올리지 않고, 같은 프로젝트에서 가장 최근에 저장된 고치기의 번호(x-request-id)로 이어서 고칩니다. 첫 저장 뒤 30일이면 번호가 모두 끊기고, 조직에 권한이 있어야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크를 넣으면: 첫 번째 그림에만 걸리고, 모양을 정확히 따르지 않을 수 있습니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크 파일은: 고칠 그림과 형식과 크기가 같고 투명 정보(알파)가 있어야 하며 50MB보다 작아야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
-| 조건에 따라 달라지는 값 | 표시 그림(markup)을 넣으면: 첫 번째 그림에만 걸립니다. 투명한 픽셀이 있는 따로 만든 PNG여야 하고, 사진 방향 정보를 적용한 뒤 첫 그림과 가로세로가 똑같아야 합니다. 첫 그림과 표시 그림은 한 개에 16,777,216픽셀까지, 표시 파일은 50MB 까지입니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
+| 조건에 따라 달라지는 값 | 표시 그림(markup)을 넣으면: 첫 번째 그림에만 걸립니다. 투명한 픽셀이 있는 따로 만든 PNG여야 하고, 사진 방향 정보를 적용한 뒤 첫 그림과 가로세로가 똑같아야 합니다. 첫 그림과 표시 그림은 각각 16,777,216픽셀까지, 표시 파일은 50MB 까지입니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 고치면서 SVG로 받으면: 넣는 그림은 PNG · JPEG · WebP 같은 픽셀 그림이어야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크 파일은(공식 파이썬 코드의 말): 4MB보다 작은 바른 PNG여야 하고, 고칠 그림과 가로세로가 같아야 합니다. 그림이 여러 장이면 마스크는 첫 그림에 걸립니다 | 참조→이미지 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/image_edit_params.py) |
 | 조건에 따라 달라지는 값 | 고치기 상태(encrypted\_edit\_state)로 이어서 고치면: 바로 앞에서 나온 그림과 고치기 상태를 손대지 말고 그대로 보내고, 그 그림을 맨 앞에 둡니다. 조직과 프로젝트와 지역도 앞과 같아야 합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
@@ -272,7 +274,7 @@ Match lighting, shadows, and color temperature to image 1. Do not add [accessori
 | 만들 수 있는 해상도 | 크기를 적지 않으면: auto로 잡혀 모델이 글을 보고 정합니다 | 글→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/generate) |
 | 만들 수 있는 해상도 | 움직이는 GIF로 받으면: 한 칸의 크기를 가로세로 16의 배수로 적거나 auto로 둡니다. 보통 그림의 최소 픽셀이 GIF에도 걸리는지는 적혀 있지 않습니다 |  | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 만들 수 있는 해상도 | 크기를 적지 않으면: auto로 잡혀 모델이 글을 보고 정합니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/edit.md) |
-| 화면 비율 | 1:3 – 3:1 |  | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
+| 화면 비율 | 1:3–3:1 |  | 공식 문서 | [오픈AI](https://developers.openai.com/api/docs/guides/image-generation.md) |
 | 한 번에 만드는 개수 | 1–10장(기본 1장). SVG는 1장만 됩니다 | 글→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/generate) |
 | 한 번에 만드는 개수 | 1–10장(기본 1장). SVG로 받거나 고치기 상태를 이으면 1장만 됩니다 | 참조→이미지 | 공식 문서 | [오픈AI](https://developers.openai.com/api/reference/resources/images/methods/edit.md) |
 | 글에서 참조를 부르는 법 | 번호와 맡은 일(주인공, 화풍, 옷, 배경)을 함께 적으라고 권합니다 | 참조→이미지 | 권장 | [오픈AI](https://developers.openai.com/api/docs/guides/image-prompting.md) |

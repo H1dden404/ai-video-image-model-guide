@@ -6,6 +6,8 @@
 
 구글, 이미지 모델, 2026년 12월 8일 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 가장 잘되는 언어 목록에 한국어가 있습니다. [구글](https://aistudio.google.com/docs/image-generation.md)
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/gemini-nano-banana-3.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
@@ -73,7 +75,7 @@ A photorealistic [type of shot] of a [subject description] in a [setting descrip
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→이미지
 
@@ -117,6 +119,28 @@ Change nothing else: [faces, logo, background, framing].
 别的都不改：[脸、标志、背景、构图]。
 ```
 
+### 참조→이미지(사진 한 장 고치기)
+
+상품 사진 한 장으로 배경만 바꿀 때 씁니다. 새 배경과 빛을 적고, 그대로 둘 것에 상표와 라벨 글자를 꼭 넣습니다. 비율은 글이 아니라 비율 설정에서 고릅니다.
+
+영문
+
+```text
+Start from the attached photo of [the product].
+New background: [surface and place]. Light: [where it comes from, how soft].
+Leave the product exactly as it is: [shape, color, logo, every word on the label].
+Leave out: [people, extra props, new text].
+```
+
+중문
+
+```text
+以我附上的[产品]照片为底图。
+新背景：[台面和地点]。光线：[从哪里来、多柔和]。
+产品本身一点都不改：[形状、颜色、标志、标签上的每个字]。
+不要出现：[人物、多余的道具、新的文字]。
+```
+
 ## 한도 값
 
 등급의 뜻은 [README](../README.md#한계와-틀린-곳-알리기)에 있습니다. 방식을 적지 않은 값은 모든 방식에 똑같이 적용됩니다.
@@ -154,14 +178,14 @@ Change nothing else: [faces, logo, background, framing].
 | 조건에 따라 달라지는 값 | 그림만 받고 싶으면: 처음 설정은 글과 그림을 함께 돌려줍니다. 그림만 받으려면 response\_format에 그림 형식을 적습니다 |  | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 구글 검색을 켜면: 웹 검색만 켜면 찾은 그림은 모델에 넘어가지 않습니다. 그림을 찾아 참고하게 하려면 search\_types에 image\_search를 적습니다 |  | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 8K로 받으면: 키우는 시간이 더 들어서 기다리는 시간을 300초 이상으로 잡으라고 합니다 |  | 권장 | [구글](https://aistudio.google.com/docs/image-generation.md) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음). 겹으로 나뉜 SVG(svg\_layering)로 받으면: 한 번으로 끝납니다. 이어서 고치기와 검색 도구를 쓸 수 없고, v1beta 버전 API에서만 됩니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음). 겹으로 나뉜 SVG(svg\_layering)로 받으면: 한 번으로 끝납니다. 이어서 고치기와 검색 도구를 쓸 수 없고, v1beta 버전 API에서만 됩니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 부탁하면: v1beta 버전 API에서만 되고 3–6장으로 나뉩니다. 첫 장이 배경이고 그 뒤가 투명한 앞쪽 물건들입니다. 배경 항목은 비우거나 auto로 두라고 하고, transparent로 하면 배경까지 투명해집니다. 배경도 PNG로 받으려면 형식을 image/png로 적습니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크로 고치면: 바탕 그림은 512×512 이상, 2K 단계의 조각 수 이내이고 비율은 8:1 까지입니다. 마스크는 PNG여야 하고, 사진 방향 정보(EXIF)를 적용한 뒤의 바탕 그림과 가로세로가 똑같아야 합니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 크기만 키우면(upscale): 그림만 1–14장 넣습니다. 글을 넣으면 400 오류가 나고 크기는 2K(기본) · 4K · 8K만 됩니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 크기만 키워서 8K로 받으려면: 넣는 그림이 약 210만 픽셀(32×32 조각 2,048개)을 넘거나 긴 변이 4,096픽셀 이상이어야 합니다. 작은 그림은 400 오류가 나니 2K로 먼저 키웁니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 크기만 키울 때 넣는 그림은: 한 장마다 한 변 16–16,384픽셀, 가로×세로가 8192×8192픽셀까지, 비율 1:8–8:1이어야 합니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 이미 투명한 PNG를 고치면: 투명을 지키려면 배경 항목에 transparent를 적습니다. 적지 않으면 auto로 잡혀 모델이 글과 넣은 그림을 보고 정합니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음). 겹으로 나뉜 SVG(svg\_layering)로 받으면: 고칠 수 있는 SVG와 한 장으로 합친 PNG 미리보기가 함께 나옵니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음). 겹으로 나뉜 SVG(svg\_layering)로 받으면: 고칠 수 있는 SVG와 한 장으로 합친 PNG 미리보기가 함께 나옵니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 물건 가르기를 부탁하면(v1beta 버전): 물건마다 한 장씩 한 번에 받을 수 있습니다. 배경 항목을 transparent로 하면 그 답의 그림이 모두 투명해집니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 물체 구분, 깊이, 표면 방향 지도를 만들면(v1beta 버전): 넣는 그림이 한 장입니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
 | 조건에 따라 달라지는 값 | 마스크로 고치면: v1beta 버전 API에서만 됩니다. 바탕 한 장에 base\_image, 마스크에 mask 표시를 붙입니다. 마스크에서 값이 127을 넘는 흰 곳은 바뀔 수 있고 127 이하인 검은 곳은 그대로 남습니다. 흰 픽셀이 하나는 있어야 합니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-generation.md) |
@@ -178,7 +202,7 @@ Change nothing else: [faces, logo, background, framing].
 | 넣을 그림 파일 | 구글 클라우드 저장소(GCS)의 주소를 파일 API에 등록해서 넣으면: 파일마다 2GB 까지이고 전체 저장량 한도는 없습니다. 한 번 등록하면 길게는 30일 동안 씁니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/file-input-methods.md) |
 | 넣을 그림 파일 | 보통 참조 그림의 픽셀과 비율: 공식 글에서 못 찾음 | 참조→이미지 | 공식 글에서 못 찾음 |  |
 | 넣을 그림 파일 | 요청에 바로 넣으면(그림 이해 안내의 말): 요청 전체가 20MB 까지라고 적혀 있습니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/image-understanding.md) |
-| 넣을 그림 파일 | 모델 전체의 값(이 방식을 콕 집은 말은 없음). 2026-01-08 변경 기록의 말: 파일 크기 한도를 20MB에서 100MB로 올렸다고 적혀 있습니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/changelog.md) |
+| 넣을 그림 파일 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음). 2026-01-08 변경 기록의 말: 파일 크기 한도를 20MB에서 100MB로 올렸다고 적혀 있습니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/changelog.md) |
 | 넣을 영상 파일 | mp4 · mpeg · mov · avi · x-flv · mpg · webm · wmv · 3gpp | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/video-understanding.md) |
 | 넣을 영상 파일 | 요청에 바로 넣으면: 100MB 미만 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/video-understanding.md) |
 | 넣을 영상 파일 | 요청에 바로 넣으면: 파일과 글과 시스템 지시를 합친 요청이 20MB를 넘으면 늘 파일 API를 쓰라고 적혀 있습니다 | 참조→이미지 | 공식 문서 | [구글](https://aistudio.google.com/docs/video-understanding.md) |
@@ -219,19 +243,19 @@ Change nothing else: [faces, logo, background, framing].
 | 참조를 모두 합친 수 | 공개 주소(HTTP, HTTPS)로 넣으면 요청 하나에 그림 14장 또는 영상 10개까지입니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/video-to-image-generation) |
 | 참조를 모두 합친 수 | Interactions API로 부르면: 서로 다른 클라우드 저장소 주소를 종류를 모두 합쳐 100개까지 씁니다. 앞 차례에서 이어진 주소도 셉니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3) |
 | 조건에 따라 달라지는 값 | 여러 장을 부탁하면: 부탁한 장 수와 다르게 나올 수 있습니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
-| 조건에 따라 달라지는 값 | 가로세로를 픽셀로 직접 정하면: 가로와 세로를 저마다 양의 정수로 적습니다. 넓이가 약 512×512 – 2048×2048(약 26만–420만 픽셀)이고 비율이 1:8–8:1이어야 합니다. 비율 항목과 함께 적으면 400 오류가 납니다. API와 SDK에서만 되고 콘솔에서는 못 씁니다 | 글→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
+| 조건에 따라 달라지는 값 | 가로세로를 픽셀로 직접 정하면: 가로와 세로를 각각 양의 정수로 적습니다. 넓이가 약 512×512–2048×2048(약 26만\~420만 픽셀)이고 비율이 1:8–8:1이어야 합니다. 비율 항목과 함께 적으면 400 오류가 납니다. API와 SDK에서만 되고 콘솔에서는 못 씁니다 | 글→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 글만으로 만들면서 비율을 정하지 않으면: 글에서 알맞은 비율을 고르고, 단서가 없으면 16:9로 나옵니다 | 글→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 목록에 없는 비율을 쓰려면: 비율 항목에 적으면 400 오류가 납니다. 1:8–8:1 사이라면 글로 적어야 합니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 크기를 정하지 않으면: 1K 까지로 나옵니다(기본 천장이 1K입니다) | 글→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 4K · 8K로 받으면: 8K 투명 PNG는 80–155MB까지 커지고 몇 분이 걸립니다. 클라우드 저장소로 바로 받거나, 흘려 받으면서 기다리는 시간을 300초 이상으로 잡으라고 권합니다 |  | 권장 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 겹으로 나뉜 SVG(SVG\_LAYERING)로 받으면: 한 번으로 끝납니다. 크기는 적지 않으면 2K이고 1K, 2K, 2K 이하의 직접 정한 픽셀이 됩니다. 안에 담기는 그림은 2K 까지이고 4K, 8K를 고르면 합친 미리보기만 커집니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | generateContent로 부르면: 돌려받을 종류(responseModalities)에 IMAGE가 꼭 들어가야 합니다. TEXT만 적으면 400 오류가 납니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
-| 조건에 따라 달라지는 값 | 1K–8K로 받으면서 나오는 형식을 정하지 않으면: 불투명한 그림은 JPEG로, 투명한 그림은 PNG로 나옵니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
+| 조건에 따라 달라지는 값 | 1K\~8K로 받으면서 나오는 형식을 정하지 않으면: 불투명한 그림은 JPEG로, 투명한 그림은 PNG로 나옵니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 배경 항목(background)은: 적지 않으면 AUTO입니다. AUTO에 JPEG를 고르면 흰 바탕에 합쳐져 나옵니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images) |
 | 조건에 따라 달라지는 값 | 콘솔에 나오는 형식 고르개가 보일 때 투명 배경을 고르면: 나오는 형식이 JPEG에서 PNG로 저절로 바뀌고 JPEG를 고를 수 없습니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images) |
-| 조건에 따라 달라지는 값 | 마스크 고치기와 크기만 키우기가 아닐 때 가로세로를 픽셀로 직접 정하면: 가로와 세로를 저마다 양의 정수로 적습니다. 넓이가 약 512×512 – 2048×2048(약 26만–420만 픽셀)이고 비율이 1:8–8:1이어야 합니다. 비율 항목과 함께 적으면 400 오류가 납니다. API와 SDK에서만 되고 콘솔에서는 못 씁니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
+| 조건에 따라 달라지는 값 | 마스크 고치기와 크기만 키우기가 아닐 때 가로세로를 픽셀로 직접 정하면: 가로와 세로를 각각 양의 정수로 적습니다. 넓이가 약 512×512–2048×2048(약 26만\~420만 픽셀)이고 비율이 1:8–8:1이어야 합니다. 비율 항목과 함께 적으면 400 오류가 납니다. API와 SDK에서만 되고 콘솔에서는 못 씁니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 마스크 없이 고치면서 크기를 정하지 않으면: 넣은 그림 크기를 1K까지 따라가고, 약 512×512보다 작은 그림은 약 512픽셀로 키웁니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
-| 조건에 따라 달라지는 값 | 마스크로 고치면: 바탕 그림과 마스크는 한 개에 1장씩만 되고, 두 장 모두 넓이가 약 512×512 이상 2K(약 420만 픽셀) 이하, 비율이 1:8–8:1이어야 합니다. 다른 참조 그림은 더 넣을 수 있습니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
+| 조건에 따라 달라지는 값 | 마스크로 고치면: 바탕 그림과 마스크는 각각 1장씩만 되고, 두 장 모두 넓이가 약 512×512 이상 2K(약 420만 픽셀) 이하, 비율이 1:8–8:1이어야 합니다. 다른 참조 그림은 더 넣을 수 있습니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 마스크로 고치면: 나오는 크기가 바탕 그림 크기로 묶입니다. 4K, 8K를 고르면 400 오류가 나고, 1K, 2K, 직접 정한 픽셀, 비율 항목은 무시됩니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 마스크로 고치면: 바탕 그림에 투명한 픽셀이 하나라도 있으면 안 됩니다. 마스크는 바탕과 가로세로가 똑같은(사진 방향 정보를 적용한 뒤) 흑백 PNG이고, 바꿀 곳을 흰색으로 칠한 픽셀이 하나는 있어야 합니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 조건에 따라 달라지는 값 | 마스크와 함께 다른 그림을 두 장 이상 넣으면: 고칠 그림에 BASE\_IMAGE 표시를 꼭 붙여야 합니다. 안 붙이면 400 오류가 납니다. 마스크 없이 BASE\_IMAGE 표시만 붙여도 400 오류가 납니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/mask-edit-images) |
@@ -268,14 +292,14 @@ Change nothing else: [faces, logo, background, framing].
 | 넣을 영상 파일 | 바로 넣으면 256MB, 클라우드 저장소 2GiB−500KiB, 공개 주소 15MiB | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/video-to-image-generation) |
 | 넣을 영상 파일 | 콘솔에서 올리면: 바로 올리면 7MiB, 클라우드 저장소를 거치면 50MiB까지 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/video-to-image-generation) |
 | 넣을 영상 파일 | 콘솔에서 구글 드라이브로 가져오면: 파일마다 7MB, 모두 합쳐 10MB까지 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/video-to-image-generation) |
-| 만들 수 있는 해상도 | 1K(기본), 2K, 4K, 8K(약 6,700만 픽셀). 픽셀로 직접 정하기는 약 26만–420만 픽셀, 비율 1:8–8:1이고 API와 SDK에서만 됩니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3) |
+| 만들 수 있는 해상도 | 1K(기본), 2K, 4K, 8K(약 6,700만 픽셀). 픽셀로 직접 정하기는 약 26만\~420만 픽셀, 비율 1:8–8:1이고 API와 SDK에서만 됩니다 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3) |
 | 만들 수 있는 해상도 | 4K · 8K로 받으면: 구글 클라우드 블로그(2026-12-09)는 1K와 2K를 그대로 그리고 4K와 8K는 키워서 낸다고 적었습니다. 문서의 해상도 표에는 이 말이 없습니다 |  | 공식 문서 | [구글 클라우드](https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3) |
 | 만들 수 있는 해상도 | 크기만 키우면: 작은 그림은 고른 크기까지 안 커집니다. 512×512를 넣으면 2K를 골라도 1024×1024, 4K를 골라도 2048×2048이 나옵니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/upscale-images) |
 | 화면 비율 | 14가지 = 1:1, 3:2, 2:3, 3:4, 1:4, 4:1, 4:3, 4:5, 5:4, 1:8, 8:1, 9:16, 16:9, 21:9 |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3) |
 | 한 번에 만드는 개수 | 장 수로 정하지 않고 나오는 토큰 65,536으로 묶습니다(한 장이 1K 1,120 · 2K 1,680 · 4K 3,780 · 8K 11,340토큰) |  | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3) |
 | 한 번에 만드는 개수 | 크기만 키우면: 넣은 그림마다 한 장씩, 넣은 차례대로 나옵니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/upscale-images) |
 | 한 번에 만드는 개수 | 레이어 나누기를 하면: 보통 배경 1장과 앞쪽 레이어 3–6장이 나옵니다. 꼭 이 수라는 말은 아닙니다 | 참조→이미지 | 공식 문서 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images) |
-| 글에서 참조를 부르는 법 | 1부터 세는 번호(image 1, image 2)나 파일 이름표, 또는 그림 바로 앞에 적은 이름표로 저마다 맡은 일을 적으라고 권합니다 | 참조→이미지 | 권장 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices) |
+| 글에서 참조를 부르는 법 | 1부터 세는 번호(image 1, image 2)나 파일 이름표, 또는 그림 바로 앞에 적은 이름표로 각각 맡은 일을 적으라고 권합니다 | 참조→이미지 | 권장 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices) |
 | 공식이 권하는 값 | 작은 글자가 빽빽하거나 결이 고운 그림은 2K로 만듭니다 |  | 권장 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations) |
 | 공식이 권하는 값 | 생각 단계는 초안 MINIMAL, 보통 MEDIUM, 빽빽한 글자와 여러 물건 배치 HIGH | 글→이미지 | 권장 | [구글 클라우드](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices) |
 | 공식이 권하는 값 | 글 길이: 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |

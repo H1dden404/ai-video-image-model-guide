@@ -6,24 +6,26 @@ Sand AI가 2026년 11월 24일에 내놓은 4,800억 매개변수 영상 모델�
 
 Sand AI, 영상 모델, 2026년 11월 24일 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 공식 글에서 못 찾음. 
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/magi-2.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
 |---|---|---|---|---|
-| 참조→영상 | API 문서는 15,000글자, 프롬프트 가이드는 20,000글자라고 적어 서로 다릅니다. API로 보낼 때는 15,000글자를 따라야 합니다. 중문 문서와 영문 문서의 한도는 같습니다. | 참조마다 맡은 일과 살릴 것, 버릴 것을 적습니다. 그림 이름표가 영문은 @Image1, 중문은 @图1로 다르고, API에서도 이 이름이 이어지는지는 공식 글에 없습니다. | 그림 10장, 영상 5개, 소리 5개를 한 번에 다 넣어 20개까지 됩니다. 영상을 넣거나 길게 만들면 그림이 줄어든다는 말은 없습니다. 영상과 소리는 저마다 합쳐 30초까지입니다. | 인물 그림은 또렷하고 각도와 옷이 서로 맞는 것을 쓰라고 합니다. 글과 참조가 자세하면 글 다듬기를 끈 것과 켠 것을 비교해 보라고 합니다. |
+| 참조→영상 | API 문서는 15,000글자, 프롬프트 가이드는 20,000글자라고 적어 서로 다릅니다. API로 보낼 때는 15,000글자를 따라야 합니다. 중문 문서와 영문 문서의 한도는 같습니다. | 참조마다 맡은 일과 살릴 것, 버릴 것을 적습니다. 그림 이름표가 영문은 @Image1, 중문은 @图1로 다르고, API에서도 이 이름이 이어지는지는 공식 글에 없습니다. | 그림 10장, 영상 5개, 소리 5개를 한 번에 다 넣어 20개까지 됩니다. 영상을 넣거나 길게 만들면 그림이 줄어든다는 말은 없습니다. 영상과 소리는 각각 합쳐 30초까지입니다. | 인물 그림은 또렷하고 각도와 옷이 서로 맞는 것을 쓰라고 합니다. 글과 참조가 자세하면 글 다듬기를 끈 것과 켠 것을 비교해 보라고 합니다. |
 | 글→영상 | API 문서는 15,000글자, 프롬프트 가이드는 20,000글자라고 적어 서로 다릅니다. API로 보낼 때는 15,000글자를 따라야 합니다. 글자가 넘칠 때를 따로 다룬 말은 공식 글에 없습니다. | 구간마다 시작과 끝 시각을 적습니다. 글 다듬기가 기본으로 켜져 있어 보낸 글이 바뀔 수 있습니다. 영문이나 중문으로 쓰더라도 대사와 화면 글자는 원래 말로 두라고 합니다. | 글만 넣는 방식이라 참조는 없습니다. 4초에서 30초까지 만들 수 있고 1080p로만 나옵니다. 글 속에 모델이 못 하는 길이나 비율을 적으면 작업이 실패할 수 있습니다. | 컷마다 시각을 적고 그 합을 고른 길이와 같게 하라고 합니다. 글을 그대로 지키는 것이 중요하면 글 다듬기를 끄거나 고쳐진 글을 살펴보라고 합니다. |
 | 처음 그림→영상 | Ark 호환 API에서 15,000글자까지 받고, 그림이 있으면 글을 안 적어도 됩니다. 프롬프트 가이드 표에는 모델 전체의 값으로 20,000글자라고 적혀 있어 API 문서와 다릅니다. | 그림이 한 장뿐인데 역할을 적지 않으면 참조 그림이 아니라 처음 그림으로 읽힙니다. 처음 그림으로 시작할 때 글을 쓰는 법은 마기 2 공식 글에 따로 없습니다. | 처음 그림 1장만 넣습니다. 참조 그림, 영상, 소리는 하나도 함께 넣지 못합니다. 플랫폼의 기본 API로는 안 되고, 볼케이노 방식에 맞춘 Ark 호환 API로 보내야 합니다. | 처음 그림의 크기나 비율을 권하는 말은 공식 글에 없습니다. 그림은 한 변이 16픽셀에서 10,000픽셀 사이여야 하고, 시간표의 합은 고른 길이에 맞추라고 합니다. |
 | 처음과 끝 그림→영상 | 「처음 그림→영상」과 같습니다. | 두 그림 사이에 무엇이 바뀌는지 적습니다. 그림마다 처음 그림인지 끝 그림인지 역할 항목에 적어야 하고, 넣는 차례는 상관없습니다. | 처음 그림 1장과 끝 그림 1장만 넣습니다. 다른 참조는 하나도 함께 넣지 못하고, 끝 그림만 넣는 것도 안 됩니다. 볼케이노 방식에 맞춘 Ark 호환 API로만 됩니다. | 권하는 그림 크기나 길이는 공식 글에 없습니다. 글과 참조가 자세하면 글 다듬기를 끈 것과 비교하고, 시간표의 합은 고른 길이에 맞추라고 합니다. |
-| 영상 고치기 | API 문서는 15,000글자, 프롬프트 가이드는 20,000글자라고 적어 서로 다릅니다. API로 보낼 때는 15,000글자를 따라야 합니다. 가이드의 값은 모델 전체를 두고 적은 것이고, 고치기를 콕 집은 말은 없습니다. | 바꿀 것과 그대로 둘 것을 함께 적으라고 합니다. 고치기만을 위한 항목이 없어서, 고칠 영상을 참조 영상으로 넣고 고치는 일이라고 글로 밝힙니다. | 고칠 영상이 적어도 하나 있어야 하고, 영상은 5개까지, 한 개에 2초에서 30초, 합쳐 30초까지입니다. 그림 10장과 소리 5개를 함께 넣을 수 있고, 모두 합쳐 20개까지입니다. | 글과 참조가 자세하고 그대로 지키고 싶으면 글 다듬기를 끈 것과 비교하라고 합니다. 원본 길이를 그대로 따르게 하는 법은 공식 글에 없습니다. |
+| 영상 고치기 | API 문서는 15,000글자, 프롬프트 가이드는 20,000글자라고 적어 서로 다릅니다. API로 보낼 때는 15,000글자를 따라야 합니다. 가이드의 값은 모델 전체를 두고 적은 것이고, 고치기만 따로 다룬 말은 없습니다. | 바꿀 것과 그대로 둘 것을 함께 적으라고 합니다. 고치기만을 위한 항목이 없어서, 고칠 영상을 참조 영상으로 넣고 고치는 일이라고 글로 밝힙니다. | 고칠 영상이 적어도 하나 있어야 하고, 영상은 5개까지, 각각 2초에서 30초, 합쳐 30초까지입니다. 그림 10장과 소리 5개를 함께 넣을 수 있고, 모두 합쳐 20개까지입니다. | 글과 참조가 자세하고 그대로 지키고 싶으면 글 다듬기를 끈 것과 비교하라고 합니다. 원본 길이를 그대로 따르게 하는 법은 공식 글에 없습니다. |
 | 영상 늘리기 | 안 됩니다. 이어 만드는 항목이 공식 API 문서에 없습니다. 공식 스킬은 앞 영상의 마지막 자세와 빛과 소리를 글로 적고 거기서 새 일을 시작하라고만 합니다. 대신하려면 앞 영상을 참조 영상으로 넣고 새로 만드는 길이 있습니다. | | | |
 
 ## 참조를 섞어 넣을 때
 
 | 쓰는 곳 | 그림만 | 그림과 영상 | 그림과 영상과 소리 | 처음과 끝 그림 | 공식이 권하는 조합 |
 |---|---|---|---|---|---|
-| API | **그림 10장** 10장까지입니다. 길어도 줄어든다는 말은 없습니다. [Sand AI](https://platform.sand.ai/docs/create-generation/) | **그림 10장, 영상 5개** 영상을 넣어도 그림 10장은 그대로입니다. 영상은 한 개에 2초에서 30초, 합쳐 30초까지입니다. [Sand AI](https://platform.sand.ai/docs/create-generation/) | **그림 10장, 영상 5개, 소리 5개** 모두 합쳐 20개를 한 번에 채울 수 있습니다. 소리도 영상과 따로 합쳐 30초까지입니다. [Sand AI](https://platform.sand.ai/docs/faq/) | **처음 · 끝 그림 2장** 처음과 끝 그림을 쓰면 다른 참조를 하나도 함께 넣지 못합니다. Ark 호환 API에서만 되고, 끝 그림만 넣는 것도 안 됩니다. [Sand AI](https://platform.sand.ai/docs/ark-generations/) | 몇 장이 가장 좋은지는 공식 글에 없습니다. 인물 그림은 또렷하고 각도와 옷이 서로 맞는 것으로 고르고, 그림마다 맡은 일을 적으라고 합니다. |
+| API | **그림 10장** 10장까지입니다. 영상을 길게 만들어도 그림이 줄어든다는 말은 없습니다. [Sand AI](https://platform.sand.ai/docs/create-generation/) | **그림 10장, 영상 5개** 영상을 넣어도 그림 10장은 그대로입니다. 영상은 각각 2초에서 30초, 합쳐 30초까지입니다. [Sand AI](https://platform.sand.ai/docs/create-generation/) | **그림 10장, 영상 5개, 소리 5개** 모두 합쳐 20개를 한 번에 채울 수 있습니다. 소리도 영상과 따로 합쳐 30초까지입니다. [Sand AI](https://platform.sand.ai/docs/faq/) | **처음 · 끝 그림 2장** 처음과 끝 그림을 쓰면 다른 참조를 하나도 함께 넣지 못합니다. Ark 호환 API에서만 되고, 끝 그림만 넣는 것도 안 됩니다. [Sand AI](https://platform.sand.ai/docs/ark-generations/) | 몇 장이 가장 좋은지는 공식 글에 없습니다. 인물 그림은 또렷하고 각도와 옷이 서로 맞는 것으로 고르고, 그림마다 맡은 일을 적으라고 합니다. |
 
 ## 공식이 말하는 만드는 차례
 
@@ -40,7 +42,7 @@ Sand AI, 영상 모델, 2026년 11월 24일 공개. 공식 문서를 확인한 �
 Reference assets → Core concept → Action performance and priorities → Subjects and space → Camera plan → Shot progression → Sound and text → Global visuals → Key constraints
 ```
 
-먼저 참조와 저마다 맡은 일을 적습니다. 다음에 길이, 비율, 컷 수, 결말을 담아 전체를 한두 문장으로 말합니다. 이어서 가장 중요한 움직임, 인물과 공간, 카메라 계획을 적고, 시각을 붙인 컷을 차례로 적습니다. 끝으로 소리와 화면 글자, 전체의 빛과 색, 꼭 지킬 것을 적습니다. 쉬운 장면은 참조, 전체, 시간표, 전체 요구의 네 부분이면 되고 필요 없는 부분은 지웁니다. 이것은 API로 보내는 형식이 아니라 글을 정리하는 형식입니다. (깃허브 공식 틀을 줄여 옮김) [깃허브](https://raw.githubusercontent.com/SandAI-org/magi-skills/main/skills/magi2-prompt-guide-skill/references/advanced-structure.md)
+먼저 참조와 각각 맡은 일을 적습니다. 다음에 길이, 비율, 컷 수, 결말을 담아 전체를 한두 문장으로 말합니다. 이어서 가장 중요한 움직임, 인물과 공간, 카메라 계획을 적고, 시각을 붙인 컷을 차례로 적습니다. 끝으로 소리와 화면 글자, 전체의 빛과 색, 꼭 지킬 것을 적습니다. 쉬운 장면은 참조, 전체, 시간표, 전체 요구의 네 부분이면 되고 필요 없는 부분은 지웁니다. 이것은 API로 보내는 형식이 아니라 글을 정리하는 형식입니다. (깃허브 공식 틀을 줄여 옮김) [깃허브](https://raw.githubusercontent.com/SandAI-org/magi-skills/main/skills/magi2-prompt-guide-skill/references/advanced-structure.md)
 
 ## 영문으로 쓸 때
 
@@ -96,7 +98,7 @@ Reference assets → Core concept → Action performance and priorities → Subj
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→영상
 
@@ -196,32 +198,26 @@ Ark 호환 API에서만 됩니다. 그림은 역할 항목에 first\_frame과 la
 
 ### 영상 고치기
 
-고칠 것, 그대로 둘 것, 처음부터 끝까지 어떻게 보여야 하는지를 세 부분으로 적습니다. 공식 스킬 예시의 형식이며, 실제로 지켜지는지는 공식도 확인하지 않았다고 밝혔습니다. 길이와 비율 설정은 원본에 맞춥니다.
+고칠 것, 그대로 둘 것, 처음부터 끝까지 어떻게 보여야 하는지를 세 부분으로 적습니다. 공식 예시를 참고한 틀이고, 예시대로 지켜지는지는 공식도 확인하지 않았다고 밝혔습니다. 길이와 비율 설정은 원본에 맞춥니다.
 
 영문
 
 ```text
-[Editing goal]
-Use @Video1 as the source footage. Change only [WHAT] to [NEW LOOK]. Preserve [ITS SHAPE, MATERIAL, DETAILS].
+Editing goal: Work from @Video1. Turn only [WHAT] into [NEW LOOK], keeping [ITS SHAPE, MATERIAL, DETAILS].
 
-[Preserved scope]
-Keep the original duration, aspect ratio, shot order, framing, camera motion, cuts, action timing, and complete audio. Preserve [FACE, OTHER CLOTHING, PROPS, BACKGROUND].
+What stays: length, frame shape, shot order, framing, camera moves, cuts, timing and all sound. [FACE, OTHER CLOTHES, PROPS, BACKGROUND] stay too.
 
-[Edit behavior]
-From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TURNS, OCCLUSION, CUTS]. Other [SIMILAR THINGS] retain their original look.
+How the change behaves: from the first frame to the last, [HOW IT LOOKS IN LIGHT, FOLDS, TURNS AND CUTS]. [SIMILAR THINGS] keep their own look.
 ```
 
 중문
 
 ```text
-【编辑目标】
-以@视频1为编辑底片，仅将[对象]改为[新样子]。保持[版型、材质、细节]。
+编辑目标：以@视频1为底片，只把[对象]改成[新样子]，保留它的[版型、材质、细节]。
 
-【保留范围】
-沿用原视频时长、画幅、镜头顺序、景别、摄影机运动、切点、动作节奏与完整声音。保留[人物脸、其他服饰、道具、背景]。
+不变的部分：时长、画幅、镜头顺序、景别、运镜、切点、节奏和全部声音。[人物的脸、其他衣服、道具、背景]也不变。
 
-【修改过程】
-从首帧到末帧，[修改处在光线、褶皱、转身、遮挡、切镜中的表现]。画面其他[相似物品]保持原色。
+修改后的表现：从第一帧到最后一帧，[在光线、褶皱、转身、切镜时的样子]。[相似的物品]保持原样。
 ```
 
 ## 중문 문서와 영문 문서가 다른 곳
@@ -243,27 +239,27 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
-| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 빈칸만 있는 글은 안 됩니다 · 글 항목은 꼭 하나) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 빈칸만 있는 글은 안 됩니다 · 글 항목은 꼭 하나) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
 | 프롬프트 길이 한도 | 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 프롬프트 길이 한도 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 길이 한도를 넘기면 | 글자 초과를 따로 다룬 말은 없습니다. 규칙에 어긋난 값은 400 오류(invalid\_parameter)이고, 응답의 details가 어느 항목인지 알려 줌 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
+| 프롬프트 길이 한도 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 길이 한도를 넘기면 | 글자 초과를 따로 다룬 말은 없습니다. 규칙에 어긋난 값은 400 오류(invalid\_parameter)이고, 응답의 details가 어느 항목인지 알려 줌 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 0–10장 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
 | 참조 영상 수 | 0–5개(안 넣어도 됩니다) | 참조→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
 | 참조 영상 수 | 고칠 영상이 적어도 하나 들어가야 함(고치는 일이라 필요한 것이고, 문서에 적힌 한도는 5개까지뿐): 1–5개 | 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
 | 참조 영상 길이(모두 합쳐) | 30초까지(소리와 따로 계산) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
 | 참조 소리 수 | 0–5개 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 참조 소리 길이 | 한 개에 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
+| 참조 소리 길이 | 각각 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 참조를 모두 합친 수 | 20개까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
 | 참조를 모두 합친 수 | 글 1개를 더해 항목 21개까지(그림 10 · 영상 5 · 소리 5를 다 채우면 꼭 참조 20개) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 조건에 따라 달라지는 값 | 비율 · 해상도 · 길이 · 넣는 방식을 고를 때: 넷의 짝이 모델이 되는 것이어야 합니다(이 문서에는 안 되는 짝의 표가 없습니다) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 조건에 따라 달라지는 값 | 글 다듬기 항목(enhancePrompt)을 안 적으면: 모델의 기본 설정을 따릅니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 조건에 따라 달라지는 값 | 글 다듬기의 기본 설정은: 켜짐. 그래서 끄지 않으면 보낸 글이 다듬어질 수 있습니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
-| 조건에 따라 달라지는 값 | 시드값(seed)을 정하면: 0–4,294,967,295 가운데 하나로 고정됩니다. 안 적거나 -1이면 무작위 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 조건에 따라 달라지는 값 | 비율 · 해상도 · 길이 · 넣는 방식을 고를 때: 넷의 짝이 모델이 되는 것이어야 합니다(이 문서에는 안 되는 짝의 표가 없습니다) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 조건에 따라 달라지는 값 | 글 다듬기 항목(enhancePrompt)을 안 적으면: 모델의 기본 설정을 따릅니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 조건에 따라 달라지는 값 | 글 다듬기의 기본 설정은: 켜짐. 그래서 끄지 않으면 보낸 글이 다듬어질 수 있습니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
+| 조건에 따라 달라지는 값 | 시드값(seed)을 정하면: 0–4,294,967,295 가운데 하나로 고정됩니다. 안 적거나 -1이면 무작위 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
 | 조건에 따라 달라지는 값 | 글에 적은 시간표와 길이 설정이 다르면: 고른 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다(프롬프트 가이드의 말 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 조건에 따라 달라지는 값 | 글 속에 모델이 못 하는 길이나 비율을 적으면: 작업이 실패합니다(user\_duration\_unsupported · user\_aspect\_ratio\_unsupported) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/errors/) |
-| 조건에 따라 달라지는 값 | 묶음 처리(Batch) API로 보내면: 값이 1초 0.05달러로 내려가지만 끝나는 때가 정해져 있지 않습니다(기본 기한 72시간) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
+| 조건에 따라 달라지는 값 | 글 속에 모델이 못 하는 길이나 비율을 적으면: 작업이 실패합니다(user\_duration\_unsupported · user\_aspect\_ratio\_unsupported) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/errors/) |
+| 조건에 따라 달라지는 값 | 묶음 처리(Batch) API로 보내면: 값이 1초 0.05달러로 내려가지만 끝나는 때가 정해져 있지 않습니다(기본 기한 72시간) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
 | 조건에 따라 달라지는 값 | 같은 참조를 두 번 넣으면: 넣은 횟수만큼 개수와 길이에 계산합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 조건에 따라 달라지는 값 | 참조 영상 안에 소리가 들어 있으면: 소리 합친 길이 30초에 계산하지 않습니다. 따로 넣은 소리 파일만 계산합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 조건에 따라 달라지는 값 | 길이나 비율을 참조에서 이어받을 때: 어느 참조에서 이어받을지 정할 수 없거나, 이어받은 길이 · 비율을 모델이 못 하면 작업이 실패합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/errors/) |
@@ -279,15 +275,15 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 넣을 영상 파일 | 소리가 없는 영상도 됩니다. 소리가 있으면 MP4는 AAC · MP3, MOV는 PCM도 됩니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 넣을 소리 파일 | WAV · MP3 / 하나 15,000,000바이트까지 / 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 만들 수 있는 길이 | 4–30초(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 만들 수 있는 길이 | 1 이상의 정수 초로 꼭 적어야 합니다. -1을 적으면 모델이 되는 범위 안에서 정수 초를 고릅니다. 이 문서에는 그 범위의 숫자가 없습니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 만들 수 있는 길이 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 4–30초(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 만들 수 있는 해상도 | 1080p 하나뿐(안 적어도 1080p) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 만들 수 있는 길이 | 1 이상의 정수 초로 꼭 적어야 합니다. -1을 적으면 모델이 되는 범위 안에서 정수 초를 고릅니다. 이 문서에는 그 범위의 숫자가 없습니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 만들 수 있는 길이 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 4–30초(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 만들 수 있는 해상도 | 1080p 하나뿐(안 적어도 1080p) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
 | 초당 프레임 수 | 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 초당 프레임 수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 초당 프레임 수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 화면 비율 | 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 화면 비율 | 꼭 적어야 합니다. 16:9처럼 가로:세로로 적거나(양쪽 다 1–5자리 양의 정수이고 맨 앞에 0을 붙이지 않습니다) adaptive로 적습니다(모델이 고릅니다) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
-| 화면 비율 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 한 번에 만드는 개수 | 성공하면 영상 주소 1개. 성공했어도 결과물을 쓸 수 없으면 주소가 비어(null) 있을 수 있습니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/get-generation/) |
+| 화면 비율 | 꼭 적어야 합니다. 16:9처럼 가로:세로로 적거나(양쪽 다 1–5자리 양의 정수이고 맨 앞에 0을 붙이지 않습니다) adaptive로 적습니다(모델이 고릅니다) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/create-generation/) |
+| 화면 비율 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 한 번에 만드는 개수 | 성공하면 영상 주소 1개. 성공했어도 결과물을 쓸 수 없으면 주소가 비어(null) 있을 수 있습니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/get-generation/) |
 | 글에서 참조를 부르는 법 | 넣은 차례(parts 배열)대로 받습니다. 그림마다 맡은 일을 글에 적고, 특정한 자리에 특정한 그림을 쓰려면 글에 밝혀 적어야 합니다 | 참조→영상, 영상 고치기 | 권장 | [Sand AI](https://platform.sand.ai/docs/faq/) |
 | 글에서 참조를 부르는 법 | 공식 스킬의 고치기 예시는 고칠 영상을 @Video1로 부름(예시가 가정한 이름표라 실제 이름표로 바꿔야 합니다) | 영상 고치기 | 공식 문서 | [깃허브](https://raw.githubusercontent.com/SandAI-org/magi-skills/main/skills/magi2-prompt-guide-skill/references/examples.en.md) |
 | 공식이 권하는 값 | 컷마다 시각을 적고 합이 고른 길이와 같게 | 참조→영상, 글→영상 | 권장 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
@@ -304,8 +300,8 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 |---|---|---|---|---|
 | 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 글만 보낼 때는 빈칸이 아닌 글 하나가 꼭 있어야 합니다) | 글→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 프롬프트 길이 한도 | 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 글 항목은 하나까지이고 참조가 있으면 없어도 됩니다) | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
-| 프롬프트 길이 한도 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 글 항목은 하나까지이고 참조가 있으면 없어도 됩니다) | 글→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
+| 프롬프트 길이 한도 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 길이 한도를 넘기면 | 글자 초과를 따로 다룬 말은 없습니다. 규칙에 어긋난 항목은 400 오류이고, 어느 항목인지 알려 줄 수 있습니다 |  | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 네거티브 프롬프트 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 0–10장 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
@@ -313,10 +309,10 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 참조 그림 수 | 처음 1장 + 끝 1장 | 처음과 끝 그림→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 참조 영상 수 | 0–5개(안 넣어도 됩니다) | 참조→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 참조 영상 수 | 고칠 영상이 적어도 하나 들어가야 함(고치는 일이라 필요한 것이고, 문서에 적힌 한도는 5개까지뿐): 1–5개 | 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 참조 영상 길이(모두 합쳐) | 30초까지(소리와 따로 계산) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 참조 소리 수 | 0–5개 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
-| 참조 소리 길이 | 한 개에 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
+| 참조 소리 길이 | 각각 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 참조를 모두 합친 수 | 20개까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
 | 참조를 모두 합친 수 | 글까지 합쳐 항목 1–21개(그림 10 · 영상 5 · 소리 5를 다 채우면 꼭 참조 20개) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 참조를 모두 합친 수 | 처음 그림 1장(다른 참조 0개) | 처음 그림→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
@@ -336,22 +332,22 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 조건에 따라 달라지는 값 | 참조 개수 한도와 품질: 한도의 개수는 품질에 영향을 주지 않는다고 적힘 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
 | 조건에 따라 달라지는 값 | 큰 참조 그림을 넣어도: 줄이거나 눌러 담지 않는다고 합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/faq/) |
 | 조건에 따라 달라지는 값 | 그림이 꼭 한 장이고 다른 참조가 없는데 role을 안 적거나 null로 보내면: 참조 그림이 아니라 처음 그림으로 읽힘. 참조로 쓰려면 reference\_image를 꼭 적어야 합니다 | 참조→영상, 처음 그림→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) · 글 다듬기(PE)의 기본 설정은: 켜짐(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) · 글에 적은 시간표와 길이 설정이 다르면: 고른 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다(프롬프트 가이드의 말 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) · 글 다듬기(PE)의 기본 설정은: 켜짐(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) · 글에 적은 시간표와 길이 설정이 다르면: 고른 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다(프롬프트 가이드의 말 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 처음 · 끝 그림을 주소로 넣으면: 로그인 없이 내려받을 수 있는 HTTPS 주소나 같은 조직이 올린 파일 번호(asset://)나 data: 주소(base64)를 받습니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 조건에 따라 달라지는 값 | 파일을 올리지 않고 요청 안에 바로(base64) 넣으려면: 처음 · 끝 그림도 됩니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 조건에 따라 달라지는 값 | 끝 그림만 넣으려 하면: 되는 짝에 없습니다. 처음 그림만, 또는 처음과 끝을 함께 | 처음과 끝 그림→영상 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 함께 쓸 수 없는 것 | frames · output\_format · camera\_fixed · return\_last\_frame · draft · service\_tier · callback\_url · execution\_expires\_after · priority · tools 항목: 안 적거나 null이면 괜찮고, 다른 값이면 400 오류 |  | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
-| 함께 쓸 수 없는 것 | 처음 · 끝 그림 + 다른 참조 그림 · 영상 · 소리: 한 요청에 함께 못 넣습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
-| 넣을 그림 파일 | JPEG · PNG · WebP · BMP · TIFF · GIF · HEIC · HEIF / 한 장 30,000,000바이트 미만 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
-| 넣을 그림 파일 | 한 변 16–10,000픽셀 · 모두 16,000,000픽셀까지 · 긴 변은 짧은 변의 100배까지 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
+| 함께 쓸 수 없는 것 | 처음 · 끝 그림 + 다른 참조 그림 · 영상 · 소리: 한 요청에 함께 못 넣습니다 | 글→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
+| 넣을 그림 파일 | JPEG · PNG · WebP · BMP · TIFF · GIF · HEIC · HEIF / 한 장 30,000,000바이트 미만 | 글→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
+| 넣을 그림 파일 | 한 변 16–10,000픽셀 · 모두 16,000,000픽셀까지 · 긴 변은 짧은 변의 100배까지 | 글→영상 빼고 모두 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 넣을 영상 파일 | MP4 · MOV(H.264 · H.265) / 하나 200,000,000바이트까지 / 2–30초(초당 장 수와 픽셀 한도는 적혀 있지 않습니다) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 넣을 영상 파일 | 소리가 없는 영상도 됩니다. 소리가 있으면 MP4는 AAC · MP3, MOV는 PCM도 됩니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 넣을 소리 파일 | WAV · MP3 / 하나 15,000,000바이트까지 / 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/upload-asset/) |
 | 만들 수 있는 길이 | 4–30초(1초 단위로 꼭 적어야 합니다 · -1이면 모델이 고릅니다) |  | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 만들 수 있는 해상도 | 1080p 하나뿐(안 적어도 1080p) |  | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 초당 프레임 수 | 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 초당 프레임 수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 초당 프레임 수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 화면 비율 | 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 · adaptive(모델이 고릅니다). 꼭 적어야 합니다 |  | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 한 번에 만드는 개수 | 성공하면 영상 주소 하나가 나옵니다(개수를 고르는 항목은 없습니다) |  | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
 | 글에서 참조를 부르는 법 | 항목마다 role에 reference\_image · reference\_video · reference\_audio를 적습니다. 영상과 소리는 꼭 적어야 하고, 참조 그림은 한 장뿐이라도 reference\_image를 밝혀 적어야 합니다. 이 문서에는 글에서 참조를 부르는 이름이 적혀 있지 않습니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI](https://platform.sand.ai/docs/ark-generations/) |
@@ -361,8 +357,8 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 공식이 권하는 값 | 컷마다 시각을 적고 합이 고른 길이와 같게 | 참조→영상, 글→영상 | 권장 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 공식이 권하는 값 | 글 다듬기 기능이 있고 글을 그대로 지키는 것이 중요하면, 끌 수 있는 곳에서는 저절로 고쳐 쓰기를 끄거나 고쳐진 글을 살펴보기(끄는 항목이 있다고 미리 여기지 말 것) | 글→영상 | 권장 | [깃허브](https://raw.githubusercontent.com/SandAI-org/magi-skills/main/skills/magi2-prompt-guide-skill/references/troubleshooting.md) |
 | 공식이 권하는 값 | 인물 참조는 또렷하고 각도와 옷이 서로 맞는 그림으로 고르고, 그림마다 맡은 일과 살릴 것 · 버릴 것을 적기 | 참조→영상, 영상 고치기 | 권장 | [Sand AI](https://platform.sand.ai/docs/faq/) |
-| 공식이 권하는 값 | 플랫폼 FAQ가 기본 형식의 항목(enhancePrompt)을 두고 적은 말(Ark 호환의 이 방식에도 해당하는지는 적혀 있지 않음): 글과 참조가 자세하고 컷 계획을 그대로 지키고 싶으면 글 다듬기를 끈 것과 비교하기 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 권장 | [Sand AI](https://platform.sand.ai/docs/faq/) |
-| 공식이 권하는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 컷마다 시각을 적고 합이 고른 길이와 같게 | 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 공식이 권하는 값 | 플랫폼 FAQ가 기본 형식의 항목(enhancePrompt)을 두고 적은 말(Ark 호환의 이 방식에도 해당하는지는 적혀 있지 않음): 글과 참조가 자세하고 컷 계획을 그대로 지키고 싶으면 글 다듬기를 끈 것과 비교하기 | 글→영상 빼고 모두 | 권장 | [Sand AI](https://platform.sand.ai/docs/faq/) |
+| 공식이 권하는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 컷마다 시각을 적고 합이 고른 길이와 같게 | 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 
 </details>
 
@@ -370,28 +366,28 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
-| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 빈칸만 있는 글은 안 됩니다 · 글 항목은 꼭 하나) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 빈칸만 있는 글은 안 됩니다 · 글 항목은 꼭 하나) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
 | 프롬프트 길이 한도 | 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 프롬프트 길이 한도 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 길이 한도를 넘기면 | 글자 초과를 따로 다룬 말은 없습니다. 규칙에 어긋난 값은 400 오류(invalid\_parameter)이고, 응답의 details가 어느 항목인지 알려 줌 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 참조→영상, 글→영상, 영상 고치기 | 공식 글에서 못 찾음 |  |
+| 프롬프트 길이 한도 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 길이 한도를 넘기면 | 글자 초과를 따로 다룬 말은 없습니다. 규칙에 어긋난 값은 400 오류(invalid\_parameter)이고, 응답의 details가 어느 항목인지 알려 줌 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 네거티브 프롬프트 | 공식 글에서 못 찾음 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 0–10장 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
 | 참조 영상 수 | 0–5개(안 넣어도 됩니다) | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
 | 참조 영상 수 | 고칠 영상이 적어도 하나 들어가야 함(고치는 일이라 필요한 것이고, 문서에 적힌 한도는 5개까지뿐): 1–5개 | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
 | 참조 영상 길이(모두 합쳐) | 30초까지(소리와 따로 계산) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
 | 참조 소리 수 | 0–5개 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 참조 소리 길이 | 한 개에 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
+| 참조 소리 길이 | 각각 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 참조를 모두 합친 수 | 20개까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
 | 참조를 모두 합친 수 | 글 1개를 더해 항목 21개까지(그림 10 · 영상 5 · 소리 5를 다 채우면 꼭 참조 20개) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 조건에 따라 달라지는 값 | 비율 · 해상도 · 길이 · 넣는 방식을 고를 때: 넷의 짝이 모델이 되는 것이어야 합니다(이 문서에는 안 되는 짝의 표가 없습니다) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 조건에 따라 달라지는 값 | 글 다듬기 항목(enhancePrompt)을 안 적으면: 모델의 기본 설정을 따릅니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 조건에 따라 달라지는 값 | 글 다듬기의 기본 설정은: 켜짐. 그래서 끄지 않으면 보낸 글이 다듬어질 수 있습니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
-| 조건에 따라 달라지는 값 | 시드값(seed)을 정하면: 0–4,294,967,295 가운데 하나로 고정됩니다. 안 적거나 -1이면 무작위 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 조건에 따라 달라지는 값 | watermark를 true로 보내면: 눈에 보이는 워터마크가 찍힘(기본은 꺼짐) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 조건에 따라 달라지는 값 | 비율 · 해상도 · 길이 · 넣는 방식을 고를 때: 넷의 짝이 모델이 되는 것이어야 합니다(이 문서에는 안 되는 짝의 표가 없습니다) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 조건에 따라 달라지는 값 | 글 다듬기 항목(enhancePrompt)을 안 적으면: 모델의 기본 설정을 따릅니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 조건에 따라 달라지는 값 | 글 다듬기의 기본 설정은: 켜짐. 그래서 끄지 않으면 보낸 글이 다듬어질 수 있습니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
+| 조건에 따라 달라지는 값 | 시드값(seed)을 정하면: 0–4,294,967,295 가운데 하나로 고정됩니다. 안 적거나 -1이면 무작위 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 조건에 따라 달라지는 값 | watermark를 true로 보내면: 눈에 보이는 워터마크가 찍힘(기본은 꺼짐) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
 | 조건에 따라 달라지는 값 | 글에 적은 시간표보다 설정한 길이가 더 짧으면: 고른 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다(프롬프트 가이드의 말 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 조건에 따라 달라지는 값 | 글 속에 모델이 못 하는 길이나 비율을 적으면: 작업이 실패합니다(user\_duration\_unsupported · user\_aspect\_ratio\_unsupported) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/errors/) |
-| 조건에 따라 달라지는 값 | 묶음 처리(Batch) API로 보내면: 값이 1초 0.3위안으로 내려가지만 끝나는 때가 정해져 있지 않습니다(기본 기한 72시간) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
+| 조건에 따라 달라지는 값 | 글 속에 모델이 못 하는 길이나 비율을 적으면: 작업이 실패합니다(user\_duration\_unsupported · user\_aspect\_ratio\_unsupported) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/errors/) |
+| 조건에 따라 달라지는 값 | 묶음 처리(Batch) API로 보내면: 값이 1초 0.3위안으로 내려가지만 끝나는 때가 정해져 있지 않습니다(기본 기한 72시간) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
 | 조건에 따라 달라지는 값 | 같은 참조를 두 번 넣으면: 넣은 횟수만큼 개수와 길이에 계산합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 조건에 따라 달라지는 값 | 참조 영상 안에 소리가 들어 있으면: 소리 합친 길이 30초에 계산하지 않습니다. 따로 넣은 소리 파일만 계산합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 조건에 따라 달라지는 값 | 길이나 비율을 참조에서 이어받을 때: 어느 참조에서 이어받을지 정할 수 없거나, 이어받은 길이 · 비율을 모델이 못 하면 작업이 실패합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/errors/) |
@@ -407,15 +403,15 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 넣을 영상 파일 | 소리가 없는 영상도 됩니다. 소리가 있으면 MP4는 AAC · MP3, MOV는 PCM도 됩니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 넣을 소리 파일 | WAV · MP3 / 하나 15,000,000바이트까지 / 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 만들 수 있는 길이 | 4–30초(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 만들 수 있는 길이 | 1 이상의 정수 초로 꼭 적어야 합니다. -1을 적으면 모델이 되는 범위 안에서 정수 초를 고릅니다. 이 문서에는 그 범위의 숫자가 없습니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 만들 수 있는 길이 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 4–30초(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 만들 수 있는 해상도 | 1080p 하나뿐(안 적어도 1080p) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 만들 수 있는 길이 | 1 이상의 정수 초로 꼭 적어야 합니다. -1을 적으면 모델이 되는 범위 안에서 정수 초를 고릅니다. 이 문서에는 그 범위의 숫자가 없습니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 만들 수 있는 길이 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 4–30초(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 만들 수 있는 해상도 | 1080p 하나뿐(안 적어도 1080p) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
 | 초당 프레임 수 | 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 초당 프레임 수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 초당 프레임 수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 화면 비율 | 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 화면 비율 | 꼭 적어야 합니다. 16:9처럼 가로:세로로 적거나(양쪽 다 1–5자리 양의 정수이고 맨 앞에 0을 붙이지 않습니다) adaptive로 적습니다(모델이 고릅니다) | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
-| 화면 비율 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 한 번에 만드는 개수 | 성공하면 영상 주소 1개. 성공했어도 결과물을 쓸 수 없으면 주소가 비어(null) 있을 수 있습니다 | 참조→영상, 글→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/get-generation/) |
+| 화면 비율 | 꼭 적어야 합니다. 16:9처럼 가로:세로로 적거나(양쪽 다 1–5자리 양의 정수이고 맨 앞에 0을 붙이지 않습니다) adaptive로 적습니다(모델이 고릅니다) | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/create-generation/) |
+| 화면 비율 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 한 번에 만드는 개수 | 성공하면 영상 주소 1개. 성공했어도 결과물을 쓸 수 없으면 주소가 비어(null) 있을 수 있습니다 | 처음 그림→영상, 처음과 끝 그림→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/get-generation/) |
 | 글에서 참조를 부르는 법 | 넣은 차례(parts 배열)대로 받습니다. 그림마다 맡은 일을 글에 적을 수 있고, 특정한 자리에 특정한 그림을 쓰려면 글에 밝혀 적어야 합니다 | 참조→영상, 영상 고치기 | 권장 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
 | 글에서 참조를 부르는 법 | 공식 스킬의 중문 고치기 예시는 고칠 영상을 @视频1로 부름(예시가 가정한 이름표라 실제 이름표로 바꿔야 합니다) | 영상 고치기 | 공식 문서 | [깃허브](https://raw.githubusercontent.com/SandAI-org/magi-skills/main/skills/magi2-prompt-guide-skill/references/examples.zh-CN.md) |
 | 공식이 권하는 값 | 컷마다 시각을 적고 합이 고른 길이와 같게 | 참조→영상, 글→영상 | 권장 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
@@ -432,8 +428,8 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 |---|---|---|---|---|
 | 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 글만 보낼 때는 빈칸이 아닌 글 하나가 꼭 있어야 합니다) | 글→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 프롬프트 길이 한도 | 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 글 항목은 하나까지이고 참조가 있으면 없어도 됩니다) | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
-| 프롬프트 길이 한도 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 프롬프트 길이 한도 | 15,000글자(유니코드 코드 포인트로 계산합니다 · 글 항목은 하나까지이고 참조가 있으면 없어도 됩니다) | 글→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
+| 프롬프트 길이 한도 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 20,000글자까지(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 길이 한도를 넘기면 | 글자 초과를 따로 다룬 말은 없습니다. 규칙에 어긋난 항목은 400 오류이고, 어느 항목인지 알려 줄 수 있습니다 |  | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 네거티브 프롬프트 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 0–10장 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
@@ -441,10 +437,10 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 참조 그림 수 | 처음 1장 + 끝 1장 | 처음과 끝 그림→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 참조 영상 수 | 0–5개(안 넣어도 됩니다) | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 참조 영상 수 | 고칠 영상이 적어도 하나 들어가야 함(고치는 일이라 필요한 것이고, 문서에 적힌 한도는 5개까지뿐): 1–5개 | 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 참조 영상 길이(모두 합쳐) | 30초까지(소리와 따로 계산) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 참조 소리 수 | 0–5개 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
-| 참조 소리 길이 | 한 개에 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
+| 참조 소리 길이 | 각각 2–30초 · 합쳐 30초까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 참조를 모두 합친 수 | 20개까지 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
 | 참조를 모두 합친 수 | 글까지 합쳐 항목 1–21개(그림 10 · 영상 5 · 소리 5를 다 채우면 꼭 참조 20개) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 참조를 모두 합친 수 | 처음 그림 1장(다른 참조 0개) | 처음 그림→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
@@ -465,22 +461,22 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 조건에 따라 달라지는 값 | 참조 개수 한도와 품질: 한도의 개수는 품질에 영향을 주지 않는다고 적힘 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
 | 조건에 따라 달라지는 값 | 큰 참조 그림을 넣어도: 줄이거나 눌러 담지 않는다고 합니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
 | 조건에 따라 달라지는 값 | 그림이 꼭 한 장이고 다른 참조가 없는데 role을 안 적거나 null로 보내면: 참조 그림이 아니라 처음 그림으로 읽힘. 참조로 쓰려면 reference\_image를 꼭 적어야 합니다 | 참조→영상, 처음 그림→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) · 글 다듬기(PE)의 기본 설정은: 켜짐(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) · 글에 적은 시간표보다 설정한 길이가 더 짧으면: 고른 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다(프롬프트 가이드의 말 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) · 글 다듬기(PE)의 기본 설정은: 켜짐(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) · 글에 적은 시간표보다 설정한 길이가 더 짧으면: 고른 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다(프롬프트 가이드의 말 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 처음 · 끝 그림을 주소로 넣으면: 로그인 없이 내려받을 수 있는 HTTPS 주소나 같은 조직이 올린 파일 번호(asset://)나 data: 주소(base64)를 받습니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 조건에 따라 달라지는 값 | 파일을 올리지 않고 요청 안에 바로(base64) 넣으려면: 처음 · 끝 그림도 됩니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 조건에 따라 달라지는 값 | 끝 그림만 넣으려 하면: 되는 짝에 없습니다. 처음 그림만, 또는 처음과 끝을 함께 | 처음과 끝 그림→영상 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 함께 쓸 수 없는 것 | frames · output\_format · camera\_fixed · return\_last\_frame · draft · service\_tier · callback\_url · execution\_expires\_after · priority · tools 항목: 안 적거나 null이면 괜찮고, 다른 값이면 400 오류 |  | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
-| 함께 쓸 수 없는 것 | 처음 · 끝 그림 + 다른 참조 그림 · 영상 · 소리: 한 요청에 함께 못 넣습니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
-| 넣을 그림 파일 | JPEG · PNG · WebP · BMP · TIFF · GIF · HEIC · HEIF / 한 장 30,000,000바이트 미만 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
-| 넣을 그림 파일 | 한 변 16–10,000픽셀 · 모두 16,000,000픽셀까지 · 긴 변은 짧은 변의 100배까지 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
+| 함께 쓸 수 없는 것 | 처음 · 끝 그림 + 다른 참조 그림 · 영상 · 소리: 한 요청에 함께 못 넣습니다 | 글→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
+| 넣을 그림 파일 | JPEG · PNG · WebP · BMP · TIFF · GIF · HEIC · HEIF / 한 장 30,000,000바이트 미만 | 글→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
+| 넣을 그림 파일 | 한 변 16–10,000픽셀 · 모두 16,000,000픽셀까지 · 긴 변은 짧은 변의 100배까지 | 글→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 넣을 영상 파일 | MP4 · MOV(H.264 · H.265) / 하나 200,000,000바이트까지 / 2–30초(초당 장 수와 픽셀 한도는 적혀 있지 않습니다) | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 넣을 영상 파일 | 소리가 없는 영상도 됩니다. 소리가 있으면 MP4는 AAC · MP3, MOV는 PCM도 됩니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 넣을 소리 파일 | WAV · MP3 / 하나 15,000,000바이트까지 / 2–30초 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/upload-asset/) |
 | 만들 수 있는 길이 | 4–30초(1초 단위로 꼭 적어야 합니다 · -1이면 모델이 고릅니다) |  | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 만들 수 있는 해상도 | 1080p 하나뿐(안 적어도 1080p) |  | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 초당 프레임 수 | 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 초당 프레임 수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 초당 프레임 수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 25장(프롬프트 가이드의 모델 표 · API를 가르지 않습니다) | 참조→영상, 글→영상 빼고 모두 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 화면 비율 | 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 · adaptive(모델이 고릅니다). 꼭 적어야 합니다 |  | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 한 번에 만드는 개수 | 성공하면 영상 주소 하나가 나옵니다(개수를 고르는 항목은 없습니다) |  | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
 | 글에서 참조를 부르는 법 | 항목마다 role에 reference\_image · reference\_video · reference\_audio를 적습니다. 영상과 소리는 꼭 적어야 하고, 참조 그림은 한 장뿐이라도 reference\_image를 밝혀 적어야 합니다. 이 문서에는 글에서 참조를 부르는 이름이 적혀 있지 않습니다 | 참조→영상, 영상 고치기 | 공식 문서 | [Sand AI(중문)](https://platform.sandai.cn/docs/ark-generations/) |
@@ -490,8 +486,8 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 공식이 권하는 값 | 컷마다 시각을 적고 합이 고른 길이와 같게 | 참조→영상, 글→영상 | 권장 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 공식이 권하는 값 | 글 다듬기 기능이 있고 글을 그대로 지키는 것이 중요하면, 끌 수 있는 곳에서는 저절로 고쳐 쓰기를 끄거나 고쳐진 글을 살펴보기(끄는 항목이 있다고 미리 여기지 말 것) | 글→영상 | 권장 | [깃허브](https://raw.githubusercontent.com/SandAI-org/magi-skills/main/skills/magi2-prompt-guide-skill/references/troubleshooting.md) |
 | 공식이 권하는 값 | 인물 참조는 또렷하고 각도와 옷이 서로 맞는 그림으로 고르고, 그림마다 맡은 일과 살릴 것 · 버릴 것을 적기 | 참조→영상, 영상 고치기 | 권장 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
-| 공식이 권하는 값 | 플랫폼 FAQ가 기본 형식의 항목(enhancePrompt)을 두고 적은 말(Ark 호환의 이 방식에도 해당하는지는 적혀 있지 않음): 글과 참조가 자세하고 컷 계획을 그대로 지키고 싶으면 글 다듬기를 끈 것과 비교하기 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 권장 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
-| 공식이 권하는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 컷마다 시각을 적고 합이 고른 길이와 같게 | 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 공식이 권하는 값 | 플랫폼 FAQ가 기본 형식의 항목(enhancePrompt)을 두고 적은 말(Ark 호환의 이 방식에도 해당하는지는 적혀 있지 않음): 글과 참조가 자세하고 컷 계획을 그대로 지키고 싶으면 글 다듬기를 끈 것과 비교하기 | 글→영상 빼고 모두 | 권장 | [Sand AI(중문)](https://platform.sandai.cn/docs/faq/) |
+| 공식이 권하는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 컷마다 시각을 적고 합이 고른 길이와 같게 | 처음 그림→영상, 처음과 끝 그림→영상 | 권장 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 
 </details>
 
@@ -504,11 +500,11 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 네거티브 프롬프트 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 10장까지 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 참조 영상 수 | 5개까지 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 참조 영상 길이(모두 합쳐) | 30초까지(소리와 따로 계산) | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 참조 소리 수 | 5개까지 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 참조 소리 길이 | 한 개에 2–30초 · 합쳐 30초까지 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
-| 참조를 모두 합친 수 | 모든 종류를 섞어 넣는 방식(전능 참조)에서 보통 참조 20개까지 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 참조 소리 길이 | 각각 2–30초 · 합쳐 30초까지 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
+| 참조를 모두 합친 수 | 모든 종류를 섞어 넣는 방식(옴니 참조)에서 보통 참조 20개까지 | 참조→영상 | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 글에 적은 시간표와 길이 설정이 다르면: 설정한 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다 |  | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 글 다듬기(PE)를 안 건드리면: 기본이 켜짐 |  | 공식 문서 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 여러 대상이 한 그림에 있으면: 자리나 생김새로 갈라 적기 | 참조→영상 | 권장 | [Sand AI](https://sand.ai/resource/magi-2-prompt-guide/) |
@@ -535,11 +531,11 @@ From the first frame to the last, [HOW THE CHANGE BEHAVES UNDER LIGHT, FOLDS, TU
 | 네거티브 프롬프트 | 공식 글에서 못 찾음 |  | 공식 글에서 못 찾음 |  |
 | 참조 그림 수 | 10장까지 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 참조 영상 수 | 5개까지 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 참조 영상 길이(한 개) | 한 개에 2–30초 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 참조 영상 길이(한 개) | 각각 2–30초 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 참조 영상 길이(모두 합쳐) | 30초까지(소리와 따로 계산) | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 참조 소리 수 | 5개까지 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 참조 소리 길이 | 한 개에 2–30초 · 합쳐 30초까지 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
-| 참조를 모두 합친 수 | 모든 종류를 섞어 넣는 방식(전능 참조)에서 보통 참조 20개까지 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 참조 소리 길이 | 각각 2–30초 · 합쳐 30초까지 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
+| 참조를 모두 합친 수 | 모든 종류를 섞어 넣는 방식(옴니 참조)에서 보통 참조 20개까지 | 참조→영상 | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 글에 적은 시간표보다 설정한 길이가 더 짧으면: 설정한 길이에 맞춰 내용이 같은 비율로 눌려 담깁니다 |  | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 글 다듬기(PE)를 안 건드리면: 기본이 켜짐 |  | 공식 문서 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |
 | 조건에 따라 달라지는 값 | 여러 대상이 한 그림에 있으면: 자리나 생김새로 갈라 적기 | 참조→영상 | 권장 | [Sand AI(중문)](https://sandai.cn/resource/magi-2-prompt-guide/) |

@@ -6,6 +6,8 @@
 
 바이트댄스, 이미지 모델, 2026년 9월 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 프롬프트로 쓸 수 있는 언어에 한국어가 있습니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md)
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/seedream-5-0-flash.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
@@ -57,6 +59,7 @@
 
 ## 가장 좋은 조건
 
+- 프롬프트를 중문과 영문 말고 한국어를 비롯한 14개 언어로도 쓸 수 있습니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md)
 - 크기는 단계로 고르고, 비율이나 모양이나 쓰임을 글로 적습니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md)
 - 평면도나 손그림에서 만들 때는 또렷한 원본을 넣고, 원본과 똑같아야 할 것을 짚어 적습니다. [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/seedream-4-0-5-0-prompt-guide.md)
 - 한국어를 비롯한 14개 언어의 글자를 그림에 넣을 수 있습니다. [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md)
@@ -70,7 +73,7 @@
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→이미지
 
@@ -138,7 +141,7 @@ Replace [the target in words] in Image 1 <bbox>[x1 y1 x2 y2]</bbox> with [the su
 | 조건에 따라 달라지는 값 | 나오는 형식(output\_format)을 적지 않으면: JPEG로 나옵니다. PNG도 고를 수 있습니다 | 글→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜면: 넣는 그림이 10장에서 1장으로 줄어듭니다. 여러 장을 넣으면 오류가 납니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜면: 크기를 픽셀로 정할 수 없습니다. 1K · 1.5K · 2K · auto(기본)만 됩니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
-| 조건에 따라 달라지는 값 | 레이어 나누기를 켜고 크기를 auto로 두면: 바탕과 레이어마다 따로 따집니다. 저마다 원래 크기가 1K보다 작으면 1K로, 2K보다 크면 2K로 나오고, 그 사이(921,600–4,624,220픽셀)면 원래 크기로 나옵니다. 비율은 원래대로 지킵니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
+| 조건에 따라 달라지는 값 | 레이어 나누기를 켜고 크기를 auto로 두면: 바탕과 레이어마다 따로 따집니다. 각각 원래 크기가 1K보다 작으면 1K로, 2K보다 크면 2K로 나오고, 그 사이(921,600–4,624,220픽셀)면 원래 크기로 나옵니다. 비율은 원래대로 지킵니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜면: 고른 형식은 바탕 그림에만 걸리고 레이어는 늘 PNG로 나옵니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜고 글을 적지 않으면: cURL, Java, Go에서는 프롬프트를 빼면 모델이 알아서 나눕니다. 파이썬 SDK와 OpenAI SDK는 프롬프트 항목이 꼭 있어야 해서 「주요 요소를 나눠 달라」는 글을 적습니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기에서 하나라도 실패하면: 요청 전체가 실패합니다. 일부만 받을 수 없습니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
@@ -158,12 +161,12 @@ Replace [the target in words] in Image 1 <bbox>[x1 y1 x2 y2]</bbox> with [the su
 | 함께 쓸 수 없는 것 | 참조를 넣어 투명 그림을 만들 때: 투명 배경과 JPEG 형식을 함께 고르면 오류가 납니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
 | 함께 쓸 수 없는 것 | 레이어 나누기와 배경 항목(background)을 함께 넣으면 오류가 납니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 함께 쓸 수 없는 것 | 바탕까지 더한 최대 장 수 정하기(max\_images)와 글자 읽기(text\_recognition)는 5.5에만 있습니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
-| 넣을 그림 파일 | 레이어 나누기와 투명 배경을 쓰지 않으면: jpeg · png · webp · bmp · tiff · gif · heic · heif, 한 장 30MB까지, 가로와 세로가 한 개에 14픽셀 초과, 비율 1/16–16, 한 장의 가로×세로가 196–36,000,000픽셀 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
-| 넣을 그림 파일 | 레이어 나누기를 켜면: png, jpeg만. 한 장 30MB까지, 가로÷세로 1/16–16, 한 장의 가로×세로가 262,144(512×512)–36,000,000픽셀 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
+| 넣을 그림 파일 | 레이어 나누기와 투명 배경을 쓰지 않으면: jpeg · png · webp · bmp · tiff · gif · heic · heif, 한 장 30MB까지, 가로와 세로가 각각 14픽셀 초과, 비율 1/16–16, 한 장의 가로×세로가 196–36,000,000픽셀 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
+| 넣을 그림 파일 | 레이어 나누기를 켜면: png, jpeg만. 한 장 30MB까지, 가로÷세로 1/16–16, 한 장의 가로×세로가 262,144(512×512)\~36,000,000픽셀 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 넣을 그림 파일 | 주소(URL)나 base64 글로 넣습니다. base64는 data:image/\<그림 형식\>;base64, 로 시작하고 그림 형식 이름을 소문자로 적습니다(예 data:image/png;base64,) | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 만들 수 있는 해상도 | 단계로 고르기 = 1K · 1.5K · 2K (기본 2K) |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
-| 만들 수 있는 해상도 | 픽셀로 정하기 = 모두 921,600–4,624,220픽셀 (1280×720 – 2048×2048×1.1025) |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
-| 화면 비율 | 픽셀로 정할 때: 가로÷세로 1/16 – 16. 모두 합친 픽셀 한도도 함께 맞아야 합니다 |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
+| 만들 수 있는 해상도 | 픽셀로 정하기 = 모두 921,600–4,624,220픽셀 (1280×720–2048×2048×1.1025) |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
+| 화면 비율 | 픽셀로 정할 때: 가로÷세로 1/16–16. 모두 합친 픽셀 한도도 함께 맞아야 합니다 |  | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
 | 화면 비율 | 1K · 1.5K · 2K로 고를 때: 비율이나 모양이나 쓰임을 글로 적으면 모델이 마지막 크기를 정합니다 | 글→이미지 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
 | 화면 비율 | 레이어 나누기를 켜지 않고 1K · 1.5K · 2K로 고를 때: 비율이나 모양이나 쓰임을 글로 적으면 모델이 마지막 크기를 정합니다 | 참조→이미지 | 권장 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro.md) |
 | 화면 비율 | 레이어 나누기에서 크기를 단계로 고르면: 바탕은 고른 단계의 크기와 원래 그림의 가로세로 비율로 나옵니다. 레이어는 고른 단계에 가까운 크기로 나오고, 그 부분이 원래 그림에서 지닌 가로세로 비율을 지킵니다 | 참조→이미지 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api.md) |
@@ -194,9 +197,9 @@ Replace [the target in words] in Image 1 <bbox>[x1 y1 x2 y2]</bbox> with [the su
 | 조건에 따라 달라지는 값 | 나오는 형식(output\_format)을 적지 않으면: JPEG로 나옵니다. PNG도 고를 수 있습니다 | 글→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜면: 넣는 그림이 10장에서 1장으로 줄어듭니다. 여러 장을 넣으면 오류가 납니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜면: 크기를 픽셀로 정할 수 없습니다. 1K · 1.5K · 2K · auto(기본)만 됩니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/seedream-5-0-pro.md) |
-| 조건에 따라 달라지는 값 | 레이어 나누기를 켜고 크기를 auto로 두면: 바탕과 레이어마다 따로 따집니다. 저마다 원래 크기가 1K보다 작으면 1K로, 2K보다 크면 2K로 나오고, 그 사이(921,600–4,624,220픽셀)면 원래 크기로 나옵니다. 비율은 원래대로 지킵니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
+| 조건에 따라 달라지는 값 | 레이어 나누기를 켜고 크기를 auto로 두면: 바탕과 레이어마다 따로 따집니다. 각각 원래 크기가 1K보다 작으면 1K로, 2K보다 크면 2K로 나오고, 그 사이(921,600–4,624,220픽셀)면 원래 크기로 나옵니다. 비율은 원래대로 지킵니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜면: 고른 형식은 바탕 그림에만 걸리고 레이어는 늘 PNG로 나옵니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
-| 조건에 따라 달라지는 값 | 레이어 나누기를 켜고 글을 적지 않으면: 모델이 그림의 주요 요소를 모두 알아보고 저마다 레이어로 나눕니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
+| 조건에 따라 달라지는 값 | 레이어 나누기를 켜고 글을 적지 않으면: 모델이 그림의 주요 요소를 모두 알아보고 각각 레이어로 나눕니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기에서 하나라도 실패하면: 요청 전체가 실패합니다. 일부만 받을 수 없습니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어를 한도보다 많이 나눠 달라고 적으면: 일부 레이어의 정보가 빠질 수 있다고 적혀 있습니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 조건에 따라 달라지는 값 | 레이어 나누기를 켜면: 바탕 1장과 레이어 16장을 합쳐 많아야 17장이 나옵니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
@@ -214,12 +217,12 @@ Replace [the target in words] in Image 1 <bbox>[x1 y1 x2 y2]</bbox> with [the su
 | 함께 쓸 수 없는 것 | 참조를 넣어 투명 그림을 만들 때: 투명 배경과 JPEG 형식을 함께 고르면 오류가 납니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/seedream-5-0-pro.md) |
 | 함께 쓸 수 없는 것 | 레이어 나누기와 배경 항목(background)을 함께 넣으면 오류가 납니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 함께 쓸 수 없는 것 | 바탕까지 더한 최대 장 수 정하기(max\_images)와 글자 읽기(text\_recognition)는 5.5에만 있습니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
-| 넣을 그림 파일 | 레이어 나누기와 투명 배경을 쓰지 않으면: jpeg · png · webp · bmp · tiff · gif · heic · heif, 한 장 30MB까지, 가로와 세로가 한 개에 14픽셀 초과, 비율 1/16–16, 한 장의 가로×세로가 196–36,000,000픽셀 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
-| 넣을 그림 파일 | 레이어 나누기를 켜면: png, jpeg만. 한 장 30MB까지, 가로÷세로 1/16–16, 한 장의 가로×세로가 262,144(512×512)–36,000,000픽셀 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
+| 넣을 그림 파일 | 레이어 나누기와 투명 배경을 쓰지 않으면: jpeg · png · webp · bmp · tiff · gif · heic · heif, 한 장 30MB까지, 가로와 세로가 각각 14픽셀 초과, 비율 1/16–16, 한 장의 가로×세로가 196–36,000,000픽셀 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
+| 넣을 그림 파일 | 레이어 나누기를 켜면: png, jpeg만. 한 장 30MB까지, 가로÷세로 1/16–16, 한 장의 가로×세로가 262,144(512×512)\~36,000,000픽셀 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 넣을 그림 파일 | 주소(URL)나 base64 글로 넣습니다. base64는 data:image/\<그림 형식\>;base64, 로 시작하고 그림 형식 이름을 소문자로 적습니다(예 data:image/png;base64,) | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 만들 수 있는 해상도 | 단계로 고르기 = 1K · 1.5K · 2K (기본 2K) |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/seedream-5-0-pro.md) |
-| 만들 수 있는 해상도 | 픽셀로 정하기 = 모두 921,600–4,624,220픽셀 (1280×720 – 2048×2048×1.1025) |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/seedream-5-0-pro.md) |
-| 화면 비율 | 픽셀로 정할 때: 가로÷세로 1/16 – 16. 모두 합친 픽셀 한도도 함께 맞아야 합니다 |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
+| 만들 수 있는 해상도 | 픽셀로 정하기 = 모두 921,600–4,624,220픽셀 (1280×720–2048×2048×1.1025) |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/seedream-5-0-pro.md) |
+| 화면 비율 | 픽셀로 정할 때: 가로÷세로 1/16–16. 모두 합친 픽셀 한도도 함께 맞아야 합니다 |  | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 화면 비율 | 1K · 1.5K · 2K로 고를 때: 비율이나 모양이나 쓰임을 글로 적으면 모델이 마지막 크기를 정합니다 | 글→이미지 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 화면 비율 | 레이어 나누기를 켜지 않고 1K · 1.5K · 2K로 고를 때: 비율이나 모양이나 쓰임을 글로 적으면 모델이 마지막 크기를 정합니다 | 참조→이미지 | 권장 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |
 | 화면 비율 | 레이어 나누기에서 크기를 단계로 고르면: 바탕은 고른 단계의 크기와 원래 그림의 가로세로 비율로 나옵니다. 레이어는 고른 단계에 가까운 크기로 나오고, 그 부분이 원래 그림에서 지닌 가로세로 비율을 지킵니다 | 참조→이미지 | 공식 문서 | [볼케이노(중문)](https://docs.volcengine.com/docs/zh/ark/image-generation-api.md) |

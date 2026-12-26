@@ -6,6 +6,8 @@
 
 알리바바, 영상 모델, 2026년 12월 7일 공개. 공식 문서를 확인한 날은 2026년 12월 26일입니다.
 
+**한국어로 쓸 수 있나요?** 대사와 화면 글자로 쓸 수 있는 언어에 한국어가 있습니다. 프롬프트는 영문과 중문을 받는다고 적혀 있습니다. [알리바바 클라우드](https://www.alibabacloud.com/blog/from-brief-to-final-cut-happywan-is-now-available_603885) [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference)
+
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/happywan.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
 ## 방식마다 한도와 주의할 점
@@ -124,7 +126,7 @@ Overview + Reference mapping + Overall setup + Shots
 
 ## 복사해 쓰는 틀
 
-대괄호 [ ] 안을 채워 넣으면 됩니다.
+대괄호 [ ]를 지우고 그 자리에 내용을 적으면 됩니다. 그대로 두어야 하는 대괄호는 틀마다 적었습니다.
 
 ### 글→영상
 
@@ -139,8 +141,8 @@ Scene: [location, time, weather, where things stand].
 Subject: [age, look, wardrobe, props, voice].
 Aesthetics: [1–3 style words first], [light source and direction], [main colors], [materials].
 Global controls: [music style, or "no BGM"], [ambience throughout]; [one take / fixed camera / smooth tracking]; no subtitles, no extra people. Keep [face, clothes, props, layout] the same in every shot.
-Shot 1 (0:00–0:[..]): [camera position and angle]. [Subject] [action, step by step]. [shot size + camera move + where it ends]. [Speaker] says [tone], "[exact line]" {[sound effect]}.
-Shot 2 (0:[..]–0:[..]): [how it cuts from Shot 1]. [action]. [camera]. [sound].
+Shot 1 (0:00–0:[05]): [camera position and angle]. [Subject] [action, step by step]. [shot size + camera move + where it ends]. [Speaker] says [tone], "[exact line]" {[sound effect]}.
+Shot 2 (0:[05]–0:[10]): [how it cuts from Shot 1]. [action]. [camera]. [sound].
 ```
 
 중문
@@ -152,8 +154,8 @@ Shot 2 (0:[..]–0:[..]): [how it cuts from Shot 1]. [action]. [camera]. [sound]
 主体：[年龄、外貌、服装、道具、音色]。
 美学：[一至三个风格词放最前]，[光源与方向]，[主色]，[材质]。
 全局控制：[配乐风格，或“无BGM”]，[贯穿全片的环境声]；[一镜到底/固定机位/平稳跟拍]；无字幕，不出现额外人物；[外貌、服装、道具、布局]全片保持一致。
-镜头1（0:00–0:[..]）：[拍摄位置与角度]。[主体][动作，按顺序写]。[景别+运镜+停在哪里]。[说话人][语气]说：「[台词原句]」{[音效]}
-镜头2（0:[..]–0:[..]）：[与上一镜怎么衔接]。[动作]。[镜头]。[声音]。
+镜头1（0:00–0:[05]）：[拍摄位置与角度]。[主体][动作，按顺序写]。[景别+运镜+停在哪里]。[说话人][语气]说：「[台词原句]」{[音效]}
+镜头2（0:[05]–0:[10]）：[与上一镜怎么衔接]。[动作]。[镜头]。[声音]。
 ```
 
 ### 참조→영상
@@ -171,8 +173,8 @@ Reference mapping
 @Audio1: [Character A]'s speaking voice only. Do not use its words or music.
 Overall setup
 [scene / subject / aesthetics / global controls that the references do not already show].
-Shot 1 (0:00–0:[..]): [camera position]. [Character A] [action]. [camera move]. [dialogue in quotes] {[sound effect]}.
-Shot 2 (0:[..]–0:[..]): Reference the camera movement of @Video1. [action]. [sound].
+Shot 1 (0:00–0:[05]): [camera position]. [Character A] [action]. [camera move]. [dialogue in quotes] {[sound effect]}.
+Shot 2 (0:[05]–0:[10]): Reference the camera movement of @Video1. [action]. [sound].
 ```
 
 중문
@@ -186,8 +188,8 @@ Shot 2 (0:[..]–0:[..]): Reference the camera movement of @Video1. [action]. [s
 @音频1：[角色A]的说话音色；不使用原台词和音乐。
 整体设定
 [参考素材没有呈现的场景、主体、美学、全局控制]。
-镜头1（0:00–0:[..]）：[拍摄位置]。[角色A][动作]。[运镜]。[说话人][语气]说：「[台词]」{[音效]}
-镜头2（0:[..]–0:[..]）：参考@视频1的运镜。[动作]。[声音]。
+镜头1（0:00–0:[05]）：[拍摄位置]。[角色A][动作]。[运镜]。[说话人][语气]说：「[台词]」{[音效]}
+镜头2（0:[05]–0:[10]）：参考@视频1的运镜。[动作]。[声音]。
 ```
 
 ### 처음 그림→영상
@@ -288,10 +290,10 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 참조를 모두 합친 수 | 영상 10개까지 | 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 빼고 싶은 것이 있으면: 뺄 것과 남길 것을 프롬프트에 함께 적으라고 합니다 |  | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) |
 | 조건에 따라 달라지는 값 | 글만 넣을 때: 작업 종류(reference\_task\_type)를 auto로 둬야 합니다 | 글→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 조건에 따라 달라지는 값 | 해상도와 길이를 안 적으면(기본값): 1080P로 나오고, 길이는 모델이 2–45초 사이에서 알아서 정합니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 조건에 따라 달라지는 값 | 해상도와 길이를 안 적으면(기본값): 1080P로 나오고, 길이는 모델이 2–45초 사이에서 알아서 정합니다 | 영상 고치기 빼고 모두 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 글을 자동으로 다듬어 주기를 바라면: 자동으로 글을 다듬는 기능(prompt rewriting)이 없다고 적혀 있습니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan) |
 | 조건에 따라 달라지는 값 | 글만 넣는 방식이면: 글을 꼭 적어야 합니다. 글과 참조 가운데 적어도 하나는 있어야 하기 때문입니다 | 글→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 조건에 따라 달라지는 값 | 한국어로 프롬프트를 쓰면: 공식 글은 영문과 중문을 받는다고만 적었습니다. 한국어가 되는지는 적혀 있지 않습니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 조건에 따라 달라지는 값 | 한국어로 프롬프트를 쓰면: API 문서는 영문과 중문을 받는다고만 적었습니다. 공식 블로그는 대사와 화면 글자로 쓸 수 있는 언어에 한국어를 적어 두었습니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 소리 없는 영상을 바라면: 소리 항목(audio)을 false로 둡니다. 안 적으면 소리가 함께 나옵니다. 값은 켜나 끄나 같습니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 만들기에 실패하면: 돈을 받지 않습니다. 다만 무료로 주는 몫도 없습니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
 | 조건에 따라 달라지는 값 | 명령줄 도구(bl video generate)에서 모델 이름을 안 적고 네거티브 프롬프트, 글 다듬기, 시드, 파일 항목을 쓰면: 저장해 둔 기본 모델(Profile)이 없거나 해피완이나 auto이면, 해피완이 아니라 wan3.0-video로 바뀌어 나갑니다 | 글→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/cli/video) |
@@ -306,7 +308,7 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 조건에 따라 달라지는 값 | 배경 음악을 참조하거나 그대로 되살리면: 영상 길이가 그 소리 길이와 같아야 한다고 프롬프트 가이드에 적혀 있습니다 | 참조→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) |
 | 조건에 따라 달라지는 값 | 그림이나 영상을 넣고 화풍 말도 적으면: 화풍은 넣은 그림이나 영상을 따라갑니다. 글에 화풍 말을 적으면 섞이거나 덮어씁니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) |
 | 조건에 따라 달라지는 값 | 작업 종류(reference\_task\_type)를 안 적으면: auto로 돌아갑니다. 모델이 넣은 것을 보고 참조인지 고치기인지 늘리기인지 알아서 정합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 조건에 따라 달라지는 값 | 영상을 하나라도 넣으면: 넣은 영상과 나온 영상에 저마다 초 단위로 돈이 듭니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
+| 조건에 따라 달라지는 값 | 영상을 하나라도 넣으면: 넣은 영상과 나온 영상에 각각 초 단위로 돈이 듭니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
 | 조건에 따라 달라지는 값 | 참조로 그림과 소리만 넣고 영상은 안 넣으면: 돈이 더 들지 않습니다. 나온 영상 길이만 계산합니다. 만들기에 실패하면 돈을 받지 않습니다 | 참조→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/model-pricing) |
 | 조건에 따라 달라지는 값 | 글을 비우고 참조만 넣으면: 글 없이도 받습니다. 글과 참조 가운데 하나만 있으면 됩니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 명령줄 도구(bl video ref)에서 모델 이름을 안 적고 글 다듬기나 시드 항목을 쓰면: 저장해 둔 기본 모델(Profile)이 없거나 해피완이나 auto이면, 해피완이 아니라 wan3.0-video로 바뀌어 나갑니다 | 참조→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/cli/video) |
@@ -330,27 +332,27 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 조건에 따라 달라지는 값 | 어느 쪽으로 늘릴지 글로 적을 때: 뒤로 늘리기는 向后, 앞을 채우기는 向前 이라고 적습니다 | 영상 늘리기 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 입력 규칙만 보면 글 없이도 받지만, 같은 문서가 늘릴 쪽을 글로 적으라고 합니다 | 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 그림 · 영상 · 소리 항목 | 참조→영상, 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 함께 쓸 수 없는 것 | 표준 모델 happywan과 4K. 넣으면 오류가 납니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 함께 쓸 수 없는 것 | 표준 모델 happywan과 4K. 넣으면 오류가 납니다 | 글→영상 빼고 모두 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 그림 · 영상 · 소리 항목. 섞으면 오류가 납니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 명령줄 도구의 고치기 명령(bl video edit)과 해피완. 그 명령은 다른 모델만 받습니다 | 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/cli/video) |
 | 함께 쓸 수 없는 것 | 늘리기 작업과 참조 그림 · 참조 소리 | 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 영상 항목 | 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 넣을 그림 파일 | JPEG · JPG · PNG(투명한 그림은 권하지 않습니다) · BMP · WEBP · HEIC · HEIF · TIFF · GIF. 한 변 240–8000픽셀, 긴 변과 짧은 변이 8대 1 안, 한 장 30MB까지 | 참조→영상, 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 넣을 그림 파일 | 그림을 보내는 길: 누구나 열 수 있는 주소로 넣는 것을 먼저 권합니다. 글자로 바꾼 형식(Base64)도 받지만 큰 그림에는 쓰지 말라고 합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
+| 넣을 그림 파일 | 그림을 보내는 길: 누구나 열 수 있는 주소로 넣는 것을 먼저 권합니다. 글자로 바꾼 형식(Base64)도 받지만 큰 그림에는 쓰지 말라고 합니다 | 글→영상, 영상 늘리기 빼고 모두 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
 | 넣을 그림 파일 | JPEG · JPG · PNG(투명한 그림은 권하지 않습니다) · BMP · WEBP · HEIC · HEIF · TIFF · GIF. 한 변 240–8000픽셀, 긴 변과 짧은 변이 8대 1 안, 한 장 30MB까지. 움직이는 GIF는 첫 장만 씁니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 넣을 영상 파일 | MP4 · MOV(영상은 H.264나 H.265, 영상에 든 소리는 AAC나 MP3, MOV는 PCM도 됩니다). 초당 24–60장(장 수가 바뀌는 영상은 평균으로 봅니다), 한 변 240–4096픽셀, 8대 1 안, 하나 200MB까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 넣을 영상 파일 | 글자로 바꾼 형식(Base64)은 안 받습니다. 영상 파일이 바로 열리는 주소로 넣습니다. 웹 페이지 주소, 문서 첨부 주소, 내 컴퓨터의 경로는 안 됩니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
 | 넣을 소리 파일 | WAV · MP3, 하나 15MB까지 | 참조→영상, 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 넣을 소리 파일 | 소리를 보내는 길: 주소로 넣거나 글자로 바꾼 형식(Base64)로 넣습니다 | 참조→영상, 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
-| 만들 수 있는 길이 | 2–45초(정수). -1로 두면 모델이 알아서 정하고, 이것이 기본값입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 만들 수 있는 길이 | 2–45초(정수). -1로 두면 모델이 알아서 정하고, 이것이 기본값입니다 | 영상 고치기 빼고 모두 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 만들 수 있는 길이 | 고를 수 없습니다(-1만). 넣은 영상 길이에 맞춰 나오고, 0.2초쯤 짧거나 딱 떨어지는 초가 아닐 수 있습니다. 넣는 영상이 45초까지라서 나오는 것도 그 안입니다(직접 계산한 값) | 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 만들 수 있는 해상도 | 480P · 720P · 1080P(기본값) |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
-| 만들 수 있는 해상도 | 16:9로 뽑으면: 480P는 854×480, 720P는 1280×720, 1080P는 1920×1080 픽셀입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 만들 수 있는 해상도 | 1080P를 다른 비율로 뽑으면: 4:3은 1664×1248, 1:1은 1440×1440, 3:4는 1248×1664, 9:16은 1080×1920, 21:9는 2206×946 픽셀입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 만들 수 있는 해상도 | 16:9로 뽑으면: 480P는 854×480, 720P는 1280×720, 1080P는 1920×1080 픽셀입니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 만들 수 있는 해상도 | 1080P를 다른 비율로 뽑으면: 4:3은 1664×1248, 1:1은 1440×1440, 3:4는 1248×1664, 9:16은 1080×1920, 21:9는 2206×946 픽셀입니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 만들 수 있는 해상도 | 4K를 고르면: 4K는 안 됩니다. 넣으면 오류가 납니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 초당 프레임 수 | 24장 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
-| 화면 비율 | adaptive(기본값 · 넣은 것에 맞춰 알아서) · 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
-| 화면 비율 | adaptive로 두면: 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 화면 비율 | adaptive(기본값 · 넣은 것에 맞춰 알아서) · 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
+| 화면 비율 | adaptive로 두면: 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 화면 비율 | adaptive만 됩니다. 넣은 영상의 비율과 글의 뜻을 보고 모델이 알맞은 비율을 정합니다 | 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 화면 비율 | 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 영상 고치기, 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 한 번에 만드는 개수 | 1개 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
@@ -358,8 +360,8 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 글에서 참조를 부르는 법 | 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @图1 · @视频1 · @音频1(사용 안내의 형식). 영문 @Image1 · @Video1 · @Audio1도 같은 것을 가리킵니다 | 참조→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
 | 글에서 참조를 부르는 법 | 처음 그림이 @图1입니다. 「以@图1作为首帧」라고 적습니다(프롬프트 가이드의 형식) | 처음 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) |
 | 글에서 참조를 부르는 법 | 처음 그림이 @图1, 끝 그림이 @图2입니다. 「以@图1作为首帧，@图2作为尾帧」라고 적습니다(프롬프트 가이드의 형식) | 처음과 끝 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) |
-| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 图1 · 视频1 · 音频1처럼 넣은 차례대로 부릅니다(API 참조의 형식) | 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @图1 · @视频1 · @音频1(사용 안내의 형식). 영문 @Image1 · @Video1 · @Audio1도 같은 것을 가리킵니다 | 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
+| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 图1 · 视频1 · 音频1처럼 넣은 차례대로 부릅니다(API 참조의 형식) | 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @图1 · @视频1 · @音频1(사용 안내의 형식). 영문 @Image1 · @Video1 · @Audio1도 같은 것을 가리킵니다 | 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
 | 글에서 참조를 부르는 법 | 고치기 예문에는 @视频1, @图1로 적혀 있습니다(프롬프트 가이드) | 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) |
 | 글에서 참조를 부르는 법 | 늘리기 예문에는 视频1로 적혀 있습니다(API 참조) | 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 글에서 참조를 부르는 법 | 늘리기 예문에는 @视频1로 적혀 있습니다(사용 안내) | 영상 늘리기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) |
@@ -401,10 +403,10 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 참조를 모두 합친 수 | 영상 10개까지 | 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 빼고 싶은 것이 있으면: 뺄 것과 남길 것을 프롬프트에 함께 적으라고 합니다 |  | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 조건에 따라 달라지는 값 | 글만 넣을 때: 작업 종류(reference\_task\_type)를 auto로 둬야 합니다 | 글→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 조건에 따라 달라지는 값 | 해상도와 길이를 안 적으면(기본값): 1080P로 나오고, 길이는 모델이 2–45초 사이에서 알아서 정합니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 조건에 따라 달라지는 값 | 해상도와 길이를 안 적으면(기본값): 1080P로 나오고, 길이는 모델이 2–45초 사이에서 알아서 정합니다 | 영상 고치기 빼고 모두 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 글을 자동으로 다듬어 주기를 바라면: 자동으로 글을 다듬는 기능(prompt rewriting)이 없다고 적혀 있습니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan) |
 | 조건에 따라 달라지는 값 | 글만 넣는 방식이면: 글을 꼭 적어야 합니다. 글과 참조 가운데 적어도 하나는 있어야 하기 때문입니다 | 글→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 조건에 따라 달라지는 값 | 한국어로 프롬프트를 쓰면: 공식 글은 영문과 중문을 받는다고만 적었습니다. 한국어가 되는지는 적혀 있지 않습니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 조건에 따라 달라지는 값 | 한국어로 프롬프트를 쓰면: API 문서는 영문과 중문을 받는다고만 적었습니다. 공식 블로그는 대사와 화면 글자로 쓸 수 있는 언어에 한국어를 적어 두었습니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 소리 없는 영상을 바라면: 소리 항목(audio)을 false로 둡니다. 안 적으면 소리가 함께 나옵니다. 값은 켜나 끄나 같습니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 만들기에 실패하면: 돈을 받지 않습니다. 다만 무료로 주는 몫도 없습니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
 | 조건에 따라 달라지는 값 | 명령줄 도구(bl video generate)에서 모델 이름을 안 적고 네거티브 프롬프트, 글 다듬기, 시드, 파일 항목을 쓰면: 저장해 둔 기본 모델(Profile)이 없거나 해피완이나 auto이면, 해피완이 아니라 wan3.0-video로 바뀌어 나갑니다 | 글→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/cli/video) |
@@ -418,7 +420,7 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 조건에 따라 달라지는 값 | 배경 음악을 참조하거나 그대로 되살리면: 영상과 소리의 길이를 같게 맞추라고 합니다 | 참조→영상 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 조건에 따라 달라지는 값 | 그림이나 영상을 넣고 화풍 말도 적으면: 화풍은 넣은 그림이나 영상을 따라갑니다. 글에 화풍 말을 적으면 섞이거나 덮어씁니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 조건에 따라 달라지는 값 | 작업 종류(reference\_task\_type)를 안 적으면: auto로 돌아갑니다. 모델이 넣은 것을 보고 참조인지 고치기인지 늘리기인지 알아서 정합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 조건에 따라 달라지는 값 | 영상을 하나라도 넣으면: 넣은 영상과 나온 영상에 저마다 초 단위로 돈이 듭니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
+| 조건에 따라 달라지는 값 | 영상을 하나라도 넣으면: 넣은 영상과 나온 영상에 각각 초 단위로 돈이 듭니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
 | 조건에 따라 달라지는 값 | 참조로 그림과 소리만 넣고 영상은 안 넣으면: 돈이 더 들지 않습니다. 나온 영상 길이만 계산합니다. 만들기에 실패하면 돈을 받지 않습니다 | 참조→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/model-pricing) |
 | 조건에 따라 달라지는 값 | 글을 비우고 참조만 넣으면: 글 없이도 받습니다. 글과 참조 가운데 하나만 있으면 됩니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 조건에 따라 달라지는 값 | 명령줄 도구(bl video ref)에서 모델 이름을 안 적고 글 다듬기나 시드 항목을 쓰면: 저장해 둔 기본 모델(Profile)이 없거나 해피완이나 auto이면, 해피완이 아니라 wan3.0-video로 바뀌어 나갑니다 | 참조→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/cli/video) |
@@ -441,27 +443,27 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 조건에 따라 달라지는 값 | 어느 쪽으로 늘릴지 글로 적을 때(프롬프트 가이드): 예문이 「Extend @Video1 forward」와 「Extend @Video1 backward」입니다. 어느 쪽이 끝 뒤인지는 풀어 적지 않았습니다 | 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 입력 규칙만 보면 글 없이도 받지만, 같은 문서가 늘릴 쪽을 글로 적으라고 합니다 | 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 그림 · 영상 · 소리 항목 | 참조→영상, 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 함께 쓸 수 없는 것 | 표준 모델 happywan과 4K. 넣으면 오류가 납니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 함께 쓸 수 없는 것 | 표준 모델 happywan과 4K. 넣으면 오류가 납니다 | 글→영상 빼고 모두 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 그림 · 영상 · 소리 항목. 섞으면 오류가 납니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 명령줄 도구의 고치기 명령(bl video edit)과 해피완. 그 명령은 다른 모델만 받습니다 | 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/cli/video) |
 | 함께 쓸 수 없는 것 | 늘리기 작업과 참조 그림 · 참조 소리 | 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 영상 항목 | 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 넣을 그림 파일 | JPEG · JPG · PNG(투명한 그림은 권하지 않습니다) · BMP · WEBP · HEIC · HEIF · TIFF · GIF. 한 변 240–8000픽셀, 긴 변과 짧은 변이 8대 1 안, 한 장 30MB까지 | 참조→영상, 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 넣을 그림 파일 | 그림을 보내는 길: 누구나 열 수 있는 주소로 넣는 것을 먼저 권합니다. 글자로 바꾼 형식(Base64)도 받지만 큰 그림에는 쓰지 말라고 합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
+| 넣을 그림 파일 | 그림을 보내는 길: 누구나 열 수 있는 주소로 넣는 것을 먼저 권합니다. 글자로 바꾼 형식(Base64)도 받지만 큰 그림에는 쓰지 말라고 합니다 | 글→영상, 영상 늘리기 빼고 모두 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
 | 넣을 그림 파일 | JPEG · JPG · PNG(투명한 그림은 권하지 않습니다) · BMP · WEBP · HEIC · HEIF · TIFF · GIF. 한 변 240–8000픽셀, 긴 변과 짧은 변이 8대 1 안, 한 장 30MB까지. 움직이는 GIF는 첫 장만 씁니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 넣을 영상 파일 | MP4 · MOV(영상은 H.264나 H.265, 영상에 든 소리는 AAC나 MP3, MOV는 PCM도 됩니다). 초당 24–60장(장 수가 바뀌는 영상은 평균으로 봅니다), 한 변 240–4096픽셀, 8대 1 안, 하나 200MB까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 넣을 영상 파일 | 글자로 바꾼 형식(Base64)은 안 받습니다. 영상 파일이 바로 열리는 주소로 넣습니다. 웹 페이지 주소, 문서 첨부 주소, 내 컴퓨터의 경로는 안 됩니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
 | 넣을 소리 파일 | WAV · MP3, 하나 15MB까지 | 참조→영상, 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 넣을 소리 파일 | 소리를 보내는 길: 주소로 넣거나 글자로 바꾼 형식(Base64)로 넣습니다 | 참조→영상, 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
-| 만들 수 있는 길이 | 2–45초(정수). -1로 두면 모델이 알아서 정하고, 이것이 기본값입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 만들 수 있는 길이 | 2–45초(정수). -1로 두면 모델이 알아서 정하고, 이것이 기본값입니다 | 영상 고치기 빼고 모두 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 만들 수 있는 길이 | 고를 수 없습니다(-1만). 넣은 영상 길이에 맞춰 나오고, 0.2초쯤 짧거나 딱 떨어지는 초가 아닐 수 있습니다. 넣는 영상이 45초까지라서 나오는 것도 그 안입니다(직접 계산한 값) | 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 만들 수 있는 해상도 | 480P · 720P · 1080P(기본값) |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
-| 만들 수 있는 해상도 | 16:9로 뽑으면: 480P는 854×480, 720P는 1280×720, 1080P는 1920×1080 픽셀입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 만들 수 있는 해상도 | 1080P를 다른 비율로 뽑으면: 4:3은 1664×1248, 1:1은 1440×1440, 3:4는 1248×1664, 9:16은 1080×1920, 21:9는 2206×946 픽셀입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 만들 수 있는 해상도 | 16:9로 뽑으면: 480P는 854×480, 720P는 1280×720, 1080P는 1920×1080 픽셀입니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 만들 수 있는 해상도 | 1080P를 다른 비율로 뽑으면: 4:3은 1664×1248, 1:1은 1440×1440, 3:4는 1248×1664, 9:16은 1080×1920, 21:9는 2206×946 픽셀입니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 만들 수 있는 해상도 | 4K를 고르면: 4K는 안 됩니다. 넣으면 오류가 납니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 초당 프레임 수 | 24장(기본값이라고 적혀 있습니다) |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 화면 비율 | adaptive(기본값 · 넣은 것에 맞춰 알아서) · 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
-| 화면 비율 | adaptive로 두면: 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 화면 비율 | adaptive(기본값 · 넣은 것에 맞춰 알아서) · 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
+| 화면 비율 | adaptive로 두면: 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 화면 비율 | adaptive만 됩니다. 넣은 영상의 비율과 글의 뜻을 보고 모델이 알맞은 비율을 정합니다 | 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 화면 비율 | 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 영상 고치기, 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 한 번에 만드는 개수 | 1개 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
@@ -469,8 +471,8 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 글에서 참조를 부르는 법 | 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @Image1 · @Video1 · @Audio1(사용 안내의 형식). 중문 @图1 · @视频1 · @音频1도 같은 것을 가리킵니다 | 참조→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
 | 글에서 참조를 부르는 법 | 처음 그림이 @Image1입니다. 「Use @Image1 as the first frame」라고 적습니다(프롬프트 가이드의 형식) | 처음 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 글에서 참조를 부르는 법 | 처음 그림이 @Image1, 끝 그림이 @Image2입니다. 「Use @Image1 as the first frame and @Image2 as the last frame」라고 적습니다(프롬프트 가이드의 형식) | 처음과 끝 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
-| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): Image 1 · Video 1 · Audio 1처럼 넣은 차례대로 부릅니다(API 참조의 형식) | 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
-| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @Image1 · @Video1 · @Audio1(사용 안내의 형식). 중문 @图1 · @视频1 · @音频1도 같은 것을 가리킵니다 | 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
+| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): Image 1 · Video 1 · Audio 1처럼 넣은 차례대로 부릅니다(API 참조의 형식) | 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @Image1 · @Video1 · @Audio1(사용 안내의 형식). 중문 @图1 · @视频1 · @音频1도 같은 것을 가리킵니다 | 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
 | 글에서 참조를 부르는 법 | 고치기 예문에는 @Video1로 적혀 있습니다(프롬프트 가이드) | 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 글에서 참조를 부르는 법 | 늘리기 예문에는 Video 1로 적혀 있습니다(API 참조) | 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 글에서 참조를 부르는 법 | 늘리기 예문에는 @Video1로 적혀 있습니다(사용 안내) | 영상 늘리기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
@@ -511,10 +513,10 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 참조를 모두 합친 수 | 영상 10개까지 | 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 조건에 따라 달라지는 값 | 빼고 싶은 것이 있으면: 뺄 것과 남길 것을 프롬프트에 함께 적으라고 합니다 |  | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) |
 | 조건에 따라 달라지는 값 | 글만 넣을 때: 작업 종류(reference\_task\_type)를 auto로 둬야 합니다 | 글→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
-| 조건에 따라 달라지는 값 | 해상도와 길이를 안 적으면(기본값): 1080P로 나오고, 길이는 모델이 2–45초 사이에서 알아서 정합니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
+| 조건에 따라 달라지는 값 | 해상도와 길이를 안 적으면(기본값): 1080P로 나오고, 길이는 모델이 2–45초 사이에서 알아서 정합니다 | 영상 고치기 빼고 모두 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 조건에 따라 달라지는 값 | 글을 자동으로 다듬어 주기를 바라면: 자동으로 글을 다듬는 기능(prompt rewriting)이 없다고 적혀 있습니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/models/happywan) |
 | 조건에 따라 달라지는 값 | 글만 넣는 방식이면: 글을 꼭 적어야 합니다. 글과 참조 가운데 적어도 하나는 있어야 하기 때문입니다 | 글→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
-| 조건에 따라 달라지는 값 | 한국어로 프롬프트를 쓰면: 공식 글은 영문과 중문을 받는다고만 적었습니다. 한국어가 되는지는 적혀 있지 않습니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
+| 조건에 따라 달라지는 값 | 한국어로 프롬프트를 쓰면: API 문서는 영문과 중문을 받는다고만 적었습니다. 공식 블로그는 대사와 화면 글자로 쓸 수 있는 언어에 한국어를 적어 두었습니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 조건에 따라 달라지는 값 | 소리 없는 영상을 바라면: 소리 항목(audio)을 false로 둡니다. 안 적으면 소리가 함께 나옵니다. 값은 켜나 끄나 같습니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 조건에 따라 달라지는 값 | 만들기에 실패하면: 돈을 받지 않습니다. 다만 무료로 주는 몫도 없습니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 조건에 따라 달라지는 값 | 참조 영상이나 소리를 함께 넣어도: 그림 수가 줄지 않습니다. 그림 50장 · 영상 10개 · 소리 10개를 종류마다 따로 세고 자유롭게 섞습니다 | 참조→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
@@ -524,7 +526,7 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 조건에 따라 달라지는 값 | 배경 음악을 참조하거나 그대로 되살리면: 영상과 소리의 길이를 같게 맞추라고 합니다 | 참조→영상 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) |
 | 조건에 따라 달라지는 값 | 그림이나 영상을 넣고 화풍 말도 적으면: 화풍은 넣은 그림이나 영상을 따라갑니다. 글에 화풍 말을 적으면 섞이거나 덮어씁니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) |
 | 조건에 따라 달라지는 값 | 작업 종류(reference\_task\_type)를 안 적으면: auto로 돌아갑니다. 모델이 넣은 것을 보고 참조인지 고치기인지 늘리기인지 알아서 정합니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
-| 조건에 따라 달라지는 값 | 영상을 하나라도 넣으면: 넣은 영상과 나온 영상에 저마다 초 단위로 돈이 듭니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
+| 조건에 따라 달라지는 값 | 영상을 하나라도 넣으면: 넣은 영상과 나온 영상에 각각 초 단위로 돈이 듭니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 조건에 따라 달라지는 값 | 글을 비우고 참조만 넣으면: 글 없이도 받습니다. 글과 참조 가운데 하나만 있으면 됩니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 조건에 따라 달라지는 값 | 처음 그림이나 끝 그림을 넣으면: 비율을 adaptive로 두면 나오는 비율이 넣은 그림 비율을 따라갑니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 조건에 따라 달라지는 값 | 처음 그림이나 끝 그림을 넣으면: 작업 종류(reference\_task\_type)를 auto로 둬야 합니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
@@ -543,26 +545,26 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 조건에 따라 달라지는 값 | 어느 쪽으로 늘릴지 글로 적을 때(API 참조): 예문에 「Extend Video 1 forward」와 「Extend Video 1 after its end」가 모두 나옵니다 | 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 입력 규칙만 보면 글 없이도 받지만, 같은 문서가 늘릴 쪽을 글로 적으라고 합니다 | 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 그림 · 영상 · 소리 항목 | 참조→영상, 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
-| 함께 쓸 수 없는 것 | 표준 모델 happywan과 4K. 넣으면 오류가 납니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
+| 함께 쓸 수 없는 것 | 표준 모델 happywan과 4K. 넣으면 오류가 납니다 | 글→영상 빼고 모두 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 그림 · 영상 · 소리 항목. 섞으면 오류가 납니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/query-result) |
 | 함께 쓸 수 없는 것 | 늘리기 작업과 참조 그림 · 참조 소리 | 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 함께 쓸 수 없는 것 | 처음 그림 · 끝 그림 항목과 참조 영상 항목 | 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 넣을 그림 파일 | JPEG · JPG · PNG(투명한 그림은 권하지 않습니다) · BMP · WEBP · HEIC · HEIF · TIFF · GIF. 한 변 240–8000픽셀, 긴 변과 짧은 변이 8대 1 안, 한 장 30MB까지 | 참조→영상, 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
-| 넣을 그림 파일 | 그림을 보내는 길: 누구나 열 수 있는 주소로 넣는 것을 먼저 권합니다. 글자로 바꾼 형식(Base64)도 받지만 큰 그림에는 쓰지 말라고 합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
+| 넣을 그림 파일 | 그림을 보내는 길: 누구나 열 수 있는 주소로 넣는 것을 먼저 권합니다. 글자로 바꾼 형식(Base64)도 받지만 큰 그림에는 쓰지 말라고 합니다 | 글→영상, 영상 늘리기 빼고 모두 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 넣을 그림 파일 | JPEG · JPG · PNG(투명한 그림은 권하지 않습니다) · BMP · WEBP · HEIC · HEIF · TIFF · GIF. 한 변 240–8000픽셀, 긴 변과 짧은 변이 8대 1 안, 한 장 30MB까지. 움직이는 GIF는 첫 장만 씁니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 넣을 영상 파일 | MP4 · MOV(영상은 H.264나 H.265, 영상에 든 소리는 AAC나 MP3, MOV는 PCM도 됩니다). 하나에 2–45초, 초당 24–60장(장 수가 바뀌는 영상은 평균으로 봅니다), 한 변 240–4096픽셀, 8대 1 안, 하나 200MB까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 넣을 영상 파일 | 글자로 바꾼 형식(Base64)은 안 받습니다. 영상 파일이 바로 열리는 주소로 넣습니다. 웹 페이지 주소, 문서 첨부 주소, 내 컴퓨터의 경로는 안 됩니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 넣을 소리 파일 | WAV · MP3, 하나 15MB까지 | 참조→영상, 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 넣을 소리 파일 | 소리를 보내는 길: 주소로 넣거나 글자로 바꾼 형식(Base64)로 넣습니다 | 참조→영상, 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
-| 만들 수 있는 길이 | 2–45초(정수). -1로 두면 모델이 알아서 정하고, 이것이 기본값입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
+| 만들 수 있는 길이 | 2–45초(정수). -1로 두면 모델이 알아서 정하고, 이것이 기본값입니다 | 영상 고치기 빼고 모두 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 만들 수 있는 길이 | 고를 수 없습니다(-1만). 넣은 영상 길이에 맞춰 나오고, 0.2초쯤 짧거나 딱 떨어지는 초가 아닐 수 있습니다. 넣는 영상이 45초까지라서 나오는 것도 그 안입니다(직접 계산한 값) | 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 만들 수 있는 해상도 | 480P · 720P · 1080P(기본값) |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
-| 만들 수 있는 해상도 | 16:9로 뽑으면: 480P는 854×480, 720P는 1280×720, 1080P는 1920×1080 픽셀입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
-| 만들 수 있는 해상도 | 1080P를 다른 비율로 뽑으면: 4:3은 1664×1248, 1:1은 1440×1440, 3:4는 1248×1664, 9:16은 1080×1920, 21:9는 2206×946 픽셀입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
+| 만들 수 있는 해상도 | 16:9로 뽑으면: 480P는 854×480, 720P는 1280×720, 1080P는 1920×1080 픽셀입니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
+| 만들 수 있는 해상도 | 1080P를 다른 비율로 뽑으면: 4:3은 1664×1248, 1:1은 1440×1440, 3:4는 1248×1664, 9:16은 1080×1920, 21:9는 2206×946 픽셀입니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 만들 수 있는 해상도 | 4K를 고르면: 4K는 안 됩니다. 넣으면 오류가 납니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 초당 프레임 수 | 24장(기본값이라고 적혀 있습니다) |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/query-result) |
-| 화면 비율 | adaptive(기본값 · 넣은 것에 맞춰 알아서) · 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
-| 화면 비율 | adaptive로 두면: 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/query-result) |
+| 화면 비율 | adaptive(기본값 · 넣은 것에 맞춰 알아서) · 21:9 · 16:9 · 4:3 · 1:1 · 3:4 · 9:16 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
+| 화면 비율 | adaptive로 두면: 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/query-result) |
 | 화면 비율 | adaptive만 됩니다. 넣은 영상의 비율과 글의 뜻을 보고 모델이 알맞은 비율을 정합니다 | 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 화면 비율 | 고르는 목록에 없는 비율(예 1259:540)로 나올 수도 있습니다 | 영상 고치기, 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/query-result) |
 | 한 번에 만드는 개수 | 1개 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/query-result) |
@@ -570,8 +572,8 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 글에서 참조를 부르는 법 | 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @Image1 · @Video1 · @Audio1(사용 안내의 형식). 중문 @图1 · @视频1 · @音频1도 같은 것을 가리킵니다 | 참조→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 글에서 참조를 부르는 법 | 처음 그림이 @Image1입니다. 「Use @Image1 as the first frame」라고 적습니다(프롬프트 가이드의 형식) | 처음 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) |
 | 글에서 참조를 부르는 법 | 처음 그림이 @Image1, 끝 그림이 @Image2입니다. 「Use @Image1 as the first frame and @Image2 as the last frame」라고 적습니다(프롬프트 가이드의 형식) | 처음과 끝 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) |
-| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): Image 1 · Video 1 · Audio 1처럼 넣은 차례대로 부릅니다(API 참조의 형식) | 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
-| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @Image1 · @Video1 · @Audio1(사용 안내의 형식). 중문 @图1 · @视频1 · @音频1도 같은 것을 가리킵니다 | 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
+| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): Image 1 · Video 1 · Audio 1처럼 넣은 차례대로 부릅니다(API 참조의 형식) | 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
+| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 그림, 영상, 소리마다 따로 1번부터, 넣은 차례대로 번호를 붙입니다. @Image1 · @Video1 · @Audio1(사용 안내의 형식). 중문 @图1 · @视频1 · @音频1도 같은 것을 가리킵니다 | 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 글에서 참조를 부르는 법 | 고치기 예문에는 @Video1로 적혀 있습니다(프롬프트 가이드) | 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) |
 | 글에서 참조를 부르는 법 | 고치기 예문에는 Video 1, Image 1로 적혀 있습니다(API 참조) | 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 글에서 참조를 부르는 법 | 늘리기 예문에는 Video 1로 적혀 있습니다(API 참조) | 영상 늘리기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
@@ -587,10 +589,10 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
 | 프롬프트 길이 한도 | 25,000글자까지. 한자 · 영문 글자 · 기호를 모두 1글자로 셉니다 |  | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
-| 프롬프트 길이 한도 | 화면 코드의 한도도 25,000글자입니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 프롬프트 길이 한도 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 화면 코드의 한도도 25,000글자입니다 | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 길이 한도를 넘기면 | 오류. 글자 수를 넘었으니 줄이고 다시 하라는 말이 뜹니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
-| 길이 한도를 넘기면 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 오류. 글자 수를 넘었으니 줄이고 다시 하라는 말이 뜹니다 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 프롬프트 길이 한도 | 화면 코드의 한도도 25,000글자입니다 | 영상 늘리기 빼고 모두 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 프롬프트 길이 한도 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 화면 코드의 한도도 25,000글자입니다 | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 길이 한도를 넘기면 | 오류. 글자 수를 넘었으니 줄이고 다시 하라는 말이 뜹니다 | 영상 늘리기 빼고 모두 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 길이 한도를 넘기면 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 오류. 글자 수를 넘었으니 줄이고 다시 하라는 말이 뜹니다 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 네거티브 프롬프트 | 따로 된 항목은 안내서에 없습니다. 프롬프트 안에 뺄 것과 남길 것을 함께 적습니다 |  | 권장 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 참조 그림 수 | 50장까지 | 참조→영상 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 참조 그림 수 | 1장(처음 그림이나 끝 그림) | 처음 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
@@ -600,22 +602,22 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 참조 영상 수 | 10개까지 | 참조→영상 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 참조 영상 수 | 못 넣습니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 참조 영상 수 | 10개까지(화면 코드의 고치기 항목) | 영상 고치기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 참조 영상 수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 10개까지 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 참조 영상 수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 10개까지 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 참조 영상 길이(한 개) | 하나에 2–45초 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 참조 영상 길이(모두 합쳐) | 모두 합쳐 45초까지 | 참조→영상, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 참조 영상 길이(모두 합쳐) | 모두 합쳐 45초까지(화면 코드의 값) | 영상 고치기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 참조 소리 수 | 10개까지 | 참조→영상 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 참조 소리 수 | 못 넣습니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 참조 소리 수 | 10개까지(화면 코드의 고치기 항목) | 영상 고치기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 참조 소리 수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 10개까지 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 참조 소리 수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 10개까지 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 참조 소리 길이 | 하나에 2–45초, 모두 합쳐 45초까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 참조를 모두 합친 수 | 70개까지(그림 50장 + 영상 10개 + 소리 10개) | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 참조를 모두 합친 수 | 참조를 모두 더해 70개까지 | 참조→영상 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 참조를 모두 합친 수 | 그림 1장 | 처음 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 참조를 모두 합친 수 | 그림 2장 | 처음과 끝 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 참조를 모두 합친 수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 참조를 모두 더해 70개까지 | 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
-| 조건에 따라 달라지는 값 | 1080P로 뽑으려면: 유료 회원이어야 1080P를 고를 수 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
-| 조건에 따라 달라지는 값 | 한 번에 2–4개를 뽑으려면: 유료 회원이어야 고를 수 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 참조를 모두 합친 수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 참조를 모두 더해 70개까지 | 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 조건에 따라 달라지는 값 | 1080P로 뽑으려면: 유료 회원이어야 1080P를 고를 수 있습니다 | 영상 늘리기 빼고 모두 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 조건에 따라 달라지는 값 | 한 번에 2–4개를 뽑으려면: 유료 회원이어야 고를 수 있습니다 | 영상 고치기, 영상 늘리기 빼고 모두 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 조건에 따라 달라지는 값 | 참조 영상을 함께 넣어도: 그림 수가 줄어든다는 말은 없습니다. 그림 50 · 영상 10 · 소리 10을 따로 셉니다 | 참조→영상 | 공식 문서 | [해피완 앱(중문)](https://www.happywan.cn/) |
 | 조건에 따라 달라지는 값 | 소리에 맞춰 움직이게 하거나 회색 모형 영상(白模)을 참조로 쓰면: 길이를 -1(알아서)로 두기를 권합니다 | 참조→영상 | 권장 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 조건에 따라 달라지는 값 | 참조 영상을 넣으면: 넣은 영상 길이도 요금 계산에 더해집니다 | 참조→영상 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
@@ -628,8 +630,8 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 조건에 따라 달라지는 값 | 고치기에 참조를 더하면: 그림, 영상, 소리를 참조로 더할 수 있습니다 | 영상 고치기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 조건에 따라 달라지는 값 | 고치기 입력란(중문 사이트): 안내 글에 「그림 1–4장을 참조로 받는다」고 적혀 있습니다. 어느 모델의 항목인지는 적혀 있지 않습니다 | 영상 고치기 | 공식 문서 | [해피완 앱(중문)](https://www.happywan.cn/) |
 | 조건에 따라 달라지는 값 | 고치기 입력란(영문 사이트): 안내 글에 「그림 1–4장을 참조로 받는다」고 적혀 있습니다. 어느 모델의 항목인지는 적혀 있지 않습니다 | 영상 고치기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) 1080P로 뽑으려면: 유료 회원이어야 1080P를 고를 수 있습니다 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
-| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식을 콕 집은 말은 없음) 한 번에 2–4개를 뽑으려면: 유료 회원이어야 고를 수 있습니다 | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) 1080P로 뽑으려면: 유료 회원이어야 1080P를 고를 수 있습니다 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 조건에 따라 달라지는 값 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음) 한 번에 2–4개를 뽑으려면: 유료 회원이어야 고를 수 있습니다 | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 조건에 따라 달라지는 값 | 한쪽으로만 늘리면: 새로 늘어난 조각만 나오고, 돈도 그 조각 길이로 계산한다고 적혀 있습니다(API 문서는 넣은 영상도 계산한다고 적습니다) | 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 조건에 따라 달라지는 값 | 앞뒤로 함께 늘리면: 이은 한 편이 모두 나오고, 그 길이만큼 돈을 계산합니다 | 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 조건에 따라 달라지는 값 | 영상을 늘리면: 비율을 알아서(adaptive)로 둬야 합니다 | 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
@@ -640,29 +642,29 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 넣을 그림 파일 | JPEG · JPG · PNG · BMP · WEBP · HEIC · HEIF · TIFF · GIF. 한 변 240–8000픽셀, 8대 1 안, 한 장 30MB까지. 움직이는 GIF는 첫 장만 씁니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 넣을 영상 파일 | MP4 · MOV. 초당 24–60장, 한 변 240–4096픽셀, 8대 1 안, 하나 200MB까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 넣을 소리 파일 | WAV · MP3, 하나 15MB까지 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
-| 만들 수 있는 길이 | 화면에서는 3–45초 사이에서 고릅니다(기본 5초) | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 만들 수 있는 길이 | 사용 안내에는 2–45초(정수)와 -1(알아서)로 적혀 있습니다 | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
+| 만들 수 있는 길이 | 화면에서는 3–45초 사이에서 고릅니다(기본 5초) | 영상 고치기, 영상 늘리기 빼고 모두 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 만들 수 있는 길이 | 사용 안내에는 2–45초(정수)와 -1(알아서)로 적혀 있습니다 | 영상 고치기 빼고 모두 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 만들 수 있는 길이 | 고를 수 없습니다. 원래 영상과 같습니다 | 영상 고치기 | 공식 문서 | [해피완 앱(중문)](https://www.happywan.cn/) |
-| 만들 수 있는 길이 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 화면에서는 3–45초 사이에서 고릅니다(기본 5초) | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 만들 수 있는 해상도 | 480P · 720P(기본값) · 1080P(유료 회원) | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 만들 수 있는 해상도 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 480P · 720P(기본값) · 1080P(유료 회원) | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 만들 수 있는 길이 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 화면에서는 3–45초 사이에서 고릅니다(기본 5초) | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 만들 수 있는 해상도 | 480P · 720P(기본값) · 1080P(유료 회원) | 영상 늘리기 빼고 모두 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 만들 수 있는 해상도 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 480P · 720P(기본값) · 1080P(유료 회원) | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 초당 프레임 수 | 24장 |  | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 화면 비율 | 16:9(기본값) · 알아서(adaptive) · 21:9 · 4:3 · 1:1 · 3:4 · 9:16 | 참조→영상, 글→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 화면 비율 | 넣은 그림의 비율을 따라가고 바꿀 수 없습니다 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 화면 비율 | 원래 영상 비율을 따라갑니다 | 영상 고치기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
-| 화면 비율 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 16:9(기본값) · 알아서(adaptive) · 21:9 · 4:3 · 1:1 · 3:4 · 9:16 | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
-| 한 번에 만드는 개수 | 1–4개 가운데 고릅니다(2개부터는 유료 회원) | 참조→영상, 글→영상, 처음 그림→영상, 처음과 끝 그림→영상 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 화면 비율 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 16:9(기본값) · 알아서(adaptive) · 21:9 · 4:3 · 1:1 · 3:4 · 9:16 | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 한 번에 만드는 개수 | 1–4개 가운데 고릅니다(2개부터는 유료 회원) | 영상 고치기, 영상 늘리기 빼고 모두 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 한 번에 만드는 개수 | 1개(화면 코드가 고치기에서는 1개로 묶습니다) | 영상 고치기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/3epumv4xrllaz.js) |
-| 한 번에 만드는 개수 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 1–4개 가운데 고릅니다(2개부터는 유료 회원) | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
+| 한 번에 만드는 개수 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 1–4개 가운데 고릅니다(2개부터는 유료 회원) | 영상 늘리기 | 앱에서 읽은 값 | [해피완 앱 코드 파일](https://g.alicdn.com/future-life-web/happyhorse-next/0.0.97/_next/static/chunks/0syd4_2jdutjt.js) |
 | 글에서 참조를 부르는 법 | 부르는 말: @ 를 쳐서 부릅니다 | 참조→영상 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 글에서 참조를 부르는 법 | 중문 사용 안내는 @图1 · @视频1 · @音频1로 적습니다 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 글에서 참조를 부르는 법 | 공식 글에서 못 찾음 | 처음 그림→영상, 처음과 끝 그림→영상 | 공식 글에서 못 찾음 |  |
 | 글에서 참조를 부르는 법 | 고치기 항목의 예문에는 @Image1로 적혀 있습니다. 어느 모델의 항목인지는 적혀 있지 않습니다 | 영상 고치기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
-| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식을 콕 집은 말은 없음): 부르는 말: @ 를 쳐서 부릅니다 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
+| 글에서 참조를 부르는 법 | 모델 전체의 값(이 방식만 따로 다룬 말은 없음): 부르는 말: @ 를 쳐서 부릅니다 | 영상 늘리기 | 공식 문서 | [해피완 앱](https://www.happywan.com/) |
 | 공식이 권하는 값 | 구간마다 그 길이에 담을 수 있는 만큼만 움직임과 대사를 넣습니다 | 글→영상 | 권장 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 공식이 권하는 값 | 소리 내어 말하는 시간만 세어, 보통 중문 주된 대사는 1초에 4.5글자쯤, 연기 지시가 없는 짧은 곁대사는 6글자쯤으로 잡으라고 합니다. 중문 1초 10글자, 영문 1초 5낱말을 넘지 않기를 권합니다 |  | 권장 | [해피완 앱(중문)](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md) |
 | 공식이 권하는 값 | 총 길이와 화면 비율은 글에 적지 말고 설정에서 정합니다. 컷마다의 시간은 글에 적어도 됩니다 |  | 권장 | [해피완 앱(중문)](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md) |
-| 공식이 권하는 값 | 참조를 넣을 때는 저마다 무엇을 맡는지 글로 적기를 권합니다 | 참조→영상, 처음 그림→영상, 처음과 끝 그림→영상, 영상 고치기, 영상 늘리기 | 권장 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
+| 공식이 권하는 값 | 참조를 넣을 때는 각각 무엇을 맡는지 글로 적기를 권합니다 | 글→영상 빼고 모두 | 권장 | [해피완 설명서](https://alidocs.dingtalk.com/i/nodes/gvNG4YZ7Jnxop15OCoMx7Ye7W2LD0oRE) |
 | 공식이 권하는 값 | 가까운 컷에는 이목구비가 또렷한 얼굴 그림을, 온몸이 움직이는 컷에는 머리부터 신발까지 다 나온 그림을 넣습니다. 바탕은 단순하게, 빛은 고르고 부드럽게 합니다 | 참조→영상, 영상 고치기 | 권장 | [해피완 앱(중문)](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md) |
 | 공식이 권하는 값 | 목소리 참조는 한 사람만 말하는 또렷한 녹음으로 넣습니다 | 참조→영상, 영상 고치기 | 권장 | [해피완 앱(중문)](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md) |
 | 공식이 권하는 값 | 참조가 한도를 넘으면: 겹치거나 없어도 되는 참조부터 뺍니다. 꼭 필요한 인물 · 물건 · 핵심 장면 · 맞춰야 할 소리를 먼저 남깁니다 | 참조→영상 | 권장 | [해피완 앱(중문)](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md) |
