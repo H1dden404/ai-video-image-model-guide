@@ -1,0 +1,105 @@
+# 영상 · 이미지 AI 모델 가이드
+
+**각 회사와 관계없는 비공식 정리입니다.**
+
+AI로 영상과 그림을 만들 때 그림 · 영상 · 소리를 몇 개까지 함께 넣을 수 있는지, 프롬프트는 몇 자까지 쓸 수 있는지를 모델마다 정리했습니다.
+씨댄스, 클링, 해피완, 뮤즈, 나노바나나, GPT Image 등 모델 44개의 값을 공식 문서와 공식 앱에서 찾아, 값마다 출처 주소와 확인한 날을 붙였습니다.
+
+**웹에서 보기: <https://h1dden404.github.io/ai-video-image-model-guide/>**
+
+[![영상 · 이미지 AI 모델 가이드 첫 화면](assets/screenshot.webp)](https://h1dden404.github.io/ai-video-image-model-guide/)
+
+## 가장 많이 찾는 한도
+
+참조로 함께 넣을 수 있는 가장 많은 수입니다. 2026년 12월 26일에 확인한 API 문서의 값이고, 웹 앱은 다를 수 있습니다.
+
+| 모델 | 그림만 | 그림과 영상 | 그림과 영상과 소리 | 프롬프트 길이 |
+|---|---|---|---|---|
+| [Seedance 2.6 · 2.5](models/seedance-2-6.md) | 그림 30 | 그림 30, 영상 10 | 그림 30, 영상 10, 소리 10 | 중문 500자, 영문 1,000낱말까지 권장. 막는 한도는 공식 문서에서 못 찾음 |
+| [Seedance 2.6-flash · 2.5-flash](models/seedance-2-6-flash.md) | 그림 10 | 그림 10, 영상 5 | 그림 10, 영상 5, 소리 5 | 중문 500자, 영문 1,000낱말까지 권장. 막는 한도는 공식 문서에서 못 찾음 |
+| [Seedance 2.0 계열](models/seedance-2-0.md) | 그림 9 | 그림 9, 영상 3 | 그림 9, 영상 3, 소리 3 | 중문 500자, 영문 1,000낱말까지 권장. 막는 한도는 공식 문서에서 못 찾음 |
+| [Kling 4.5 Preview](models/kling-4-5-preview.md) | 그림 9 | 안 됨 | 안 됨 | 영문만 쓰면 52,000자, 영문이 아닌 글만 쓰면 22,000자 |
+| [Kling 4.0](models/kling-4-0.md) | 그림 10 | 그림 10, 영상 5 | 그림 10, 영상 2, 목소리 3 (모두 합쳐 15개) | 영문만 쓰면 26,000자, 영문이 아닌 글만 쓰면 11,000자 |
+| [HappyWan](models/happywan.md) | 그림 50 | 그림 50, 영상 10 | 그림 50, 영상 10, 소리 10 | 25,000글자. API는 넘은 뒷부분을 자름 |
+| [Muse Video 2](models/muse-video-2.md) | 그림 20 | 그림 20, 영상 5 | 그림 20, 영상 5, 소리 5 | 32,000글자. 넘으면 오류 |
+| [MAGI-2](models/magi-2.md) | 그림 10 | 그림 10, 영상 5 | 그림 10, 영상 5, 소리 5 | 15,000글자. 프롬프트 가이드의 표에는 20,000글자 |
+| [Gemini Omni 1.2 Flash](models/gemini-omni-1-2-flash.md) | 그림 6 | 그림 6, 영상 3 | 안 됨 | 입력 131,072토큰. 글자 수로 적은 한도는 없음 |
+| [MiniMax H3](models/minimax-h3.md) | 그림 9 | 그림 9, 영상 3 | 그림 6, 영상 3, 소리 3 (모두 합쳐 12개) | 7,000자 |
+| [PixVerse V7](models/pixverse-v7.md) | 그림 30 | 그림 30, 영상 5 | 그림 30, 영상 5, 소리 5 | 공식 글에서 못 찾음. 너무 길면 오류 |
+| [FLUX 3.1 Video](models/flux-3-1-video.md) | 그림 8 | 그림 7, 영상 1 | 그림 6, 영상 1, 소리 1 (모두 합쳐 8개) | 공식 글에서 못 찾음 |
+
+- 수보다 길이가 먼저 찰 수 있습니다. 넣는 영상은 모두 더해 해피완이 45초, 씨댄스 2.6과 2.5, 클링 4.0, 뮤즈 비디오 2, 마기 2, 픽스버스 V7이 30초, 씨댄스 2.0 계열과 미니맥스 H3이 15초까지입니다.
+- 참조를 모두 합친 수의 한도가 따로 있는 모델이 있습니다. 클링 4.0은 15개, 미니맥스 H3은 12개, FLUX 3.1 Video는 8개까지입니다.
+- 처음 그림과 끝 그림을 정해 만들 때 씨댄스, 해피완, 클링 4.5 Preview, 마기 2, 미니맥스 H3은 다른 참조를 함께 받지 않습니다.
+
+## 쓰는 법
+
+1. 웹 화면 맨 위의 찾기에 모델 이름을 넣습니다. 참조를 몇 개까지 넣는지, 프롬프트는 몇 자까지인지 바로 나옵니다.
+2. 모델 이름을 눌러 참조를 부르는 법, 하지 말라는 것, 가장 좋은 조건을 읽습니다.
+3. 프롬프트 틀을 복사해 대괄호 [ ] 안을 채웁니다.
+4. 숫자가 중요한 작업이라면 옆에 붙은 주소를 눌러 지금도 같은 값인지 확인합니다. 「앱에서 읽은 값」은 주소를 눌러도 숫자가 바로 보이지 않으니 앱 화면에서 확인해 주세요.
+
+## 파일 안내
+
+| 파일 | 내용 |
+|---|---|
+| [`index.html`](index.html) | 웹 화면입니다. 폴더째 내려받아 더블클릭해도 열립니다. |
+| [`models/`](models/) | 모델마다 한 쪽입니다. `.md`는 깃허브에서 바로 읽는 글이고, `.html`은 공식 문장까지 담은 웹 화면입니다. |
+| [`data/limits.csv`](data/limits.csv) | 한도 표 14,316줄입니다. 엑셀이나 구글 시트로 열 수 있습니다. |
+| [`data/limits.json`](data/limits.json) | 같은 표를 프로그램에서 읽기 좋게 담았습니다. |
+
+표의 열은 `회사`, `모델`, `모델 ID`, `종류`, `방식`, `제공 경로`, `경로 종류`, `항목`, `값`, `숫자`, `단위`, `조건`, `등급`, `출처 종류`, `출처 주소`, `확인한 날`, `재확인`입니다. `방식`에 맞지 않는 항목(글만 넣는 방식의 참조 그림 수 같은 것)은 줄을 두지 않았습니다.
+
+## 모델별 페이지
+
+- 바이트댄스(영상): [Seedance 2.6](models/seedance-2-6.md), [Seedance 2.6-flash](models/seedance-2-6-flash.md), [Seedance 2.5](models/seedance-2-5.md), [Seedance 2.5-flash](models/seedance-2-5-flash.md), [Seedance 2.0](models/seedance-2-0.md), [Seedance 2.0-fast](models/seedance-2-0-fast.md), [Seedance 2.0-mini](models/seedance-2-0-mini.md)
+- 클링 AI(영상): [Kling 4.5 Preview](models/kling-4-5-preview.md), [Kling 4.0](models/kling-4-0.md), [Kling 4.0 Flash](models/kling-4-0-flash.md), [Kling 3.0 Omni](models/kling-3-0-omni.md), [Kling O1](models/kling-o1.md)
+- 알리바바(영상): [HappyWan](models/happywan.md), [HappyWan Prime](models/happywan-prime.md)
+- 메타(영상): [Muse Video 2](models/muse-video-2.md)
+- Sand AI(영상): [MAGI-2](models/magi-2.md), [MAGI-2 Preview](models/magi-2-preview.md)
+- 구글(영상): [Gemini Omni 1.2 Flash](models/gemini-omni-1-2-flash.md)
+- 미니맥스(영상): [MiniMax H3](models/minimax-h3.md)
+- 픽스버스(영상): [PixVerse V7](models/pixverse-v7.md)
+- 블랙 포레스트 랩스(영상): [FLUX 3.1 Video](models/flux-3-1-video.md)
+- 바이트댄스(이미지): [Seedream 5.5](models/seedream-5-5.md), [Seedream 5.0 Pro](models/seedream-5-0-pro.md), [Seedream 5.0 Flash](models/seedream-5-0-flash.md)
+- 구글(이미지): [Gemini Nano Banana 3](models/gemini-nano-banana-3.md)
+- 오픈AI(이미지): [GPT Image 2.6](models/gpt-image-2-6.md)
+- 클링 AI(이미지): [Kling Image 4.0](models/kling-image-4-0.md)
+- 알리바바(이미지): [Qwen-Image-3.0-Pro](models/qwen-image-3-0-pro.md), [Qwen-Image-3.0](models/qwen-image-3-0.md), [Qwen-Image-2.1-Pro](models/qwen-image-2-1-pro.md), [Wan2.7-Image-Pro](models/wan2-7-image-pro.md)
+- 메타(이미지): [Muse Image 2](models/muse-image-2.md)
+- 블랙 포레스트 랩스(이미지): [FLUX 3.1 Image](models/flux-3-1-image.md)
+
+## 한계와 틀린 곳 알리기
+
+값마다 등급을 붙였습니다.
+
+- **공식 문서**: 회사의 API 문서, 안내서, 공식 블로그와 도움말에 적힌 값입니다. 데이터 파일에는 문서와 블로그 · 도움말을 나눠 적었습니다.
+- **공식 깃허브**: 회사가 공개한 깃허브 저장소의 안내 글과 코드에 적힌 값입니다.
+- **앱에서 읽은 값**: 로그인하지 않고 열리는 앱 웹페이지와 그 코드 파일에 든 값입니다. 화면에 보이는 안내가 아니고, 회사가 한도라고 알린 값도 아닙니다. 예고 없이 바뀔 수 있고, 주소를 눌러도 숫자가 바로 보이지 않습니다.
+- **권장**: 넘겨도 막히지 않지만, 공식이 그렇게 하라고 권하는 값입니다.
+- **공식 문서인지 확인하지 못함**: 클링 이름으로 공개된 글에 있지만, 클링 공식 페이지에서 그 글로 가는 링크를 찾지 못한 값입니다. Kling 4.5 Preview에만 몇 개 있습니다.
+- **공식 글에서 못 찾음**: 값이 없다는 뜻이 아니라, 열어 본 공식 문서에서 찾지 못했다는 뜻입니다.
+
+값을 옮겨 적은 뒤, 공식 문서를 처음부터 다시 열어 한 번 더 맞춰 봤습니다. 값이 있는 12,497줄 가운데 12,013줄은 두 번 모두 맞았습니다.
+
+69줄은 두 번째에 조건이나 등급을 바로잡았습니다. 한도 숫자는 바뀌지 않았습니다.
+
+284줄은 조건을 읽는 방식이 갈렸습니다.
+
+131줄은 두 번째에 페이지가 열리지 않았습니다.
+
+이 수는 데이터 파일의 「재확인」 열을 센 것입니다.
+
+이 자료를 만들면서 영상과 그림을 실제로 만들어 보지는 않았습니다.
+
+틀린 값이나 바뀐 값을 찾으면 [이슈](https://github.com/H1dden404/ai-video-image-model-guide/issues)에 모델 이름, 항목, 공식 문서 주소를 적어 알려 주세요.
+
+---
+
+각 회사와 관계없는 비공식 정리입니다. 모델은 자주 바뀌므로 쓰기 전에 출처를 확인해 주세요. 2026년 12월 26일 확인 기준입니다.
+
+## 라이선스
+
+이 자료의 글과 표는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko) 으로 공개합니다. 출처(영상 · 이미지 AI 모델 가이드, <https://github.com/H1dden404/ai-video-image-model-guide>)와 바꾼 곳을 밝히면 상업적으로도 쓰고 고치고 나눌 수 있습니다. 짧게 옮긴 공식 문장, 공식 틀에서 가져온 프롬프트 틀과 뼈대, 회사 · 모델 이름은 각 회사의 것이라 이 라이선스에 들어가지 않습니다.
+
+전문은 [LICENSE](LICENSE)에 있습니다.
