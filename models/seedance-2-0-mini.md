@@ -10,6 +10,10 @@
 
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/seedance-2-0-mini.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
+## 공식 문서에서 달라진 점
+
+- BytePlus에서 씨댄스에 얼굴이 나온 이미지를 다시 넣을 때는 같은 계정에서 30일 안에 만든 원본을 쓰세요. 글로 만든 이미지의 대상 목록에 시드림 5.5가 들어가고 5.0 Lite가 빠졌습니다. 5.0 Pro와 Flash는 그대로입니다. [공식 문서](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) (2027-01-01)
+
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
@@ -236,7 +240,7 @@ Generate the content after Video 1: [what happens next].
 | 조건에 따라 달라지는 값 | 참조 소리만 넣으면: 안 됩니다. 그림이나 영상이 적어도 하나 있어야 합니다 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
 | 조건에 따라 달라지는 값 | 글과 참조 소리만 넣으면: 글과 소리만 넣는 것도 안 됩니다 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-0) |
 | 조건에 따라 달라지는 값 | 참조 그림이나 영상에 진짜 사람 얼굴이 있으면: 바로 올릴 수 없습니다. 셋 가운데 하나로 넣음: 정해진 모델로 같은 계정에서 30일 안에 만든 원본 결과물 · 미리 준비된 디지털 인물 · 사용 허락을 받은 실제 인물 자산 | 참조→영상, 영상 고치기, 영상 늘리기 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |
-| 조건에 따라 달라지는 값 | 얼굴이 나온 자기 결과물을 다시 넣으면: 같은 계정에서 30일 안에 만든 원본만 받습니다. 씨댄스 2.6 · 2.5 · 2.0 계열의 영상과 그 끝 그림, 그리고 시드림 5.0-lite · 5.0-pro · 5.0-flash가 글로 만든 그림이 해당됩니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
+| 조건에 따라 달라지는 값 | 얼굴이 나온 자기 결과물을 다시 넣으면: 같은 계정에서 30일 안에 만든 원본만 받습니다. 씨댄스 2.6 · 2.5 · 2.0 계열의 영상과 그 끝 그림, 그리고 시드림 5.5 · 5.0-pro · 5.0-flash가 글로 만든 그림이 해당됩니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
 | 조건에 따라 달라지는 값 | 얼굴이 나온 결과물을 편집하거나 다른 곳에서 가져오면: 받지 않습니다. 다른 곳에서 만든 것이나 다시 편집한 것은 안 되고, 압축하거나 전달한 파일도 막힐 수 있습니다. 얼굴이 없는 결과물에는 이 제한이 없습니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
 | 조건에 따라 달라지는 값 | 허락받은 실제 인물을 쓰려면: 본인 확인과 본인의 허락을 거친 뒤 그림 · 영상 · 소리를 올리고, 하나마다 받은 자산 ID로 넣습니다 | 글→영상 빼고 모두 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-portrait-asset-guide) |
 | 조건에 따라 달라지는 값 | 글을 비우면: 됩니다. 글은 꼭 넣지 않아도 됩니다 | 참조→영상 | 공식 문서 | [바이트플러스](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/create-video-generation-task-api) |

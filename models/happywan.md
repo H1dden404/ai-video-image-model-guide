@@ -10,11 +10,15 @@
 
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/happywan.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
+## 공식 문서에서 달라진 점
+
+- HappyWan과 HappyWan Prime API에 25,000글자를 넘겨 보내면 작업이 실패합니다. 결과를 조회하면 output.code에 InvalidParameter가 나옵니다. [알리윈 중문](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) · [알리바바 영문](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) · [Qwen Cloud](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) (2027-01-01)
+
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
 |---|---|---|---|---|
-| 참조→영상 | 25,000글자까지이고 꼭 지켜야 하는 한도입니다. 한자 한 자도 영문 글자 하나도 1글자로 셉니다. API는 넘친 뒷부분을 자동으로 잘라 내고, 해피완 앱은 만들기를 막습니다. | 참조마다 무엇을 맡는지 글로 적습니다. 그림, 영상, 소리를 따로 1번부터 세어 중문은 @图1, 영문은 @Image1처럼 부릅니다. 화풍은 참조를 따라가므로, 바꾸고 싶으면 화풍 말을 글에 적습니다. | 그림 50장, 영상 10개, 소리 10개를 따로 세어 모두 70개까지 넣습니다. 영상을 넣어도 그림 수는 줄지 않습니다. 영상끼리 합쳐 45초, 소리끼리 합쳐 45초까지입니다. 처음 그림 항목이나 끝 그림 항목과는 함께 못 씁니다. | 권하는 장 수는 공식 글에 없습니다. 인물 그림은 얼굴이 크게 보이는 것으로 고릅니다. 소리를 배경 음악으로 쓰면 영상 길이를 그 소리 길이에 맞추라고 합니다. 영상을 넣으면 그 길이에도 돈이 듭니다. 4K와 HDR은 Prime에서만 됩니다. |
+| 참조→영상 | 한자 한 자도 영문 글자 하나도 1글자로 셉니다. 25,000글자를 넘기면 API 작업이 실패하고 해피완 앱은 만들기를 막습니다. | 참조마다 무엇을 맡는지 글로 적습니다. 그림, 영상, 소리를 따로 1번부터 세어 중문은 @图1, 영문은 @Image1처럼 부릅니다. 화풍은 참조를 따라가므로, 바꾸고 싶으면 화풍 말을 글에 적습니다. | 그림 50장, 영상 10개, 소리 10개를 따로 세어 모두 70개까지 넣습니다. 영상을 넣어도 그림 수는 줄지 않습니다. 영상끼리 합쳐 45초, 소리끼리 합쳐 45초까지입니다. 처음 그림 항목이나 끝 그림 항목과는 함께 못 씁니다. | 권하는 장 수는 공식 글에 없습니다. 인물 그림은 얼굴이 크게 보이는 것으로 고릅니다. 소리를 배경 음악으로 쓰면 영상 길이를 그 소리 길이에 맞추라고 합니다. 영상을 넣으면 그 길이에도 돈이 듭니다. 4K와 HDR은 Prime에서만 됩니다. |
 | 글→영상 | 「참조→영상」과 같습니다. | 대사는 중문이면 「 」로, 영문이면 큰따옴표로 감쌉니다. 중문은 1초에 10글자, 영문은 1초에 5낱말 안으로 적으라고 권합니다. 네거티브 프롬프트 항목이 없어 빼고 싶은 것도 글 안에 적습니다. 영문으로 옮기면 글자 수가 크게 늘어납니다. | 참조를 하나도 넣지 않는 방식입니다. 그림이나 영상이나 소리를 넣으면 다른 방식으로 바뀝니다. 4K는 Prime에서만 되고, 표준 모델에 4K를 넣으면 오류가 납니다. HDR은 4K일 때만 고를 수 있습니다. | 먼저 720P의 짧은 길이로 시험한 뒤 본 규격으로 뽑으라고 권합니다. API로는 480P가 더 쌉니다. 구간마다 그 길이에 담을 만큼만 움직임과 대사를 넣습니다. 권하는 글 길이는 공식 글에 없습니다. |
 | 처음 그림→영상 | 「참조→영상」과 같습니다. | 글을 비워도 만들어집니다. 글을 적을 때는 「以@图1作为首帧」이나 「Use @Image1 as the first frame」처럼 첫 장면이라고 밝힙니다. 참조에 이미 또렷한 것은 되풀이하지 않아도 됩니다. | 처음 그림 1장만 넣습니다. 다른 참조 그림과 영상과 소리는 함께 못 넣고, 섞으면 오류가 납니다. 함께 쓰고 싶으면 처음 그림 항목 대신 참조 그림으로 넣고, 글에 첫 장면으로 쓴다고 적으면 됩니다. | 비율을 adaptive로 두면 넣은 그림의 비율을 따라갑니다. 그림은 한 변이 240–8000픽셀이고 한 장이 30MB 까지입니다. 바탕이 비치는 그림은 권하지 않습니다. 끝 그림만 넣는 것도 됩니다. 4K와 HDR은 Prime에서만 됩니다. |
 | 처음과 끝 그림→영상 | 「참조→영상」과 같습니다. | 글을 비워도 만들어집니다. 글을 적을 때는 처음 그림을 @图1이나 @Image1로, 끝 그림을 @图2나 @Image2로 부릅니다. 화풍은 넣은 그림을 따라가므로, 바꾸고 싶으면 화풍 말을 글에 적습니다. | 처음 그림 1장과 끝 그림 1장을 더해 2장만 넣습니다. 다른 참조 그림과 영상과 소리는 함께 못 넣고, 섞으면 오류가 납니다. Prime에서 4K의 UHD나 DCI 비율이 되는지는 문서끼리 말이 다릅니다. | 비율을 adaptive로 두면 넣은 그림의 비율을 따라갑니다. 두 그림의 비율이 다르면 해피완 앱은 먼저 넣은 그림을 따릅니다. 길이는 2–45초에서 고르고, 안 고르면 모델이 정합니다. 4K와 HDR은 Prime에서만 됩니다. |
@@ -247,14 +251,14 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 참조를 부르는 형식이 다릅니다. 중문 API 참조는 띄어쓰기 없이 图1, 영문 API 참조는 한 자리 띄운 Image 1로 적습니다. 사용 안내와 프롬프트 가이드는 두 말 모두 @ 를 붙여 @图1, @Image1로 붙여 씁니다. 두 형식은 같은 것을 가리킵니다. 공식 예제 안에는 〈视频1〉, {{@视频1}}, @参考图12 같은 형식도 섞여 있습니다. | 둘 다 2026-12-25에 고쳐 최신과 헌것이 없습니다. 글에는 사용 안내의 형식(@图1, @Image1)을 쓰면 두 말에서 통합니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 영상을 뒤로 잇는 말이 영문에서 뒤집혀 있습니다. 영문 안내서는 끝 뒤에 잇는 것을 backward라고 하고, 영문 프롬프트 가이드(「Extend @Video1 forward」)와 큐원클라우드 API 예제(「Extend Video 1 forward」)는 같은 것을 forward라고 합니다. 중문은 向后(끝 뒤)와 向前(앞)으로 한결같습니다. | 영문 안내서(2026-12-24)가 가장 최신 문서이지만 혼자 반대로 씁니다. 공식 스킬(2026-12-07)도 forward를 끝에서 이어 가는 것으로 씁니다. 헷갈리지 않게 API 참조(2026-12-25)의 예제처럼 「after its end」로 적습니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-guide) |
 | 대사 표시가 다릅니다. 중문은 「 」, 영문은 큰따옴표입니다. 영문은 자막도 큰따옴표라서 자리를 함께 적어야 갈립니다. | 중문 2026-12-10, 영문 2026-12-11로 거의 같은 때의 글입니다. 말마다 정해 둔 형식을 따릅니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
-| 글자 한도가 적힌 자리가 다릅니다. 영문 프롬프트 가이드에는 25,000글자와 세는 법이 적혀 있고, 중문 프롬프트 가이드에는 없어서 API 참조를 봐야 합니다. 값은 같습니다. | 값이 같아 어느 쪽을 봐도 됩니다. 넘으면 잘린다는 말은 중문과 영문의 API 참조(2026-12-25)에 있습니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
+| 글자 한도가 적힌 자리가 다릅니다. 영문 프롬프트 가이드에는 25,000글자와 세는 법이 적혀 있고, 중문 프롬프트 가이드에는 없어서 API 참조를 봐야 합니다. 값은 같습니다. | 중문과 영문 API 참조 모두 25,000글자를 넘기면 작업이 실패한다고 안내합니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 그림에서 시작하는 영상에 4K의 UHD나 DCI 비율을 쓸 수 있는지가 다릅니다. 중문과 영문 API 참조는 고른 비율로 나온다고 하고, 큐원클라우드 API 문서는 표 아래 글에서 못 한다고 적었습니다. 같은 페이지의 항목 설명에는 된다고 적혀 있어 두 설명이 서로 다릅니다. | 중문과 영문 API 참조는 2026-12-25에 고쳤고 큐원클라우드 문서는 고친 날이 없습니다. 날짜가 있는 쪽, 곧 된다는 쪽이 최신일 가능성이 크지만 실제로 만들어 봐야 압니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 한쪽으로 늘릴 때의 돈 설명이 다릅니다. 중문과 영문 사용 안내의 늘리기 대목은 나온 조각 값만 말해 넣은 영상 값이 빠진 것처럼 읽힙니다. 큐원클라우드 안내와 API 참조는 넣은 영상도 돈을 받는다고 또렷이 적습니다. | API 참조(2026-12-25)가 넣은 영상과 나온 조각을 모두 계산한다고 적었으니 그쪽을 따릅니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-guide) | [큐원클라우드](https://docs.qwencloud.com/developer-guides/video-generation/happywan-guide) |
 | 늘리기에 다른 참조를 함께 넣을 수 있는지가 문서끼리 다릅니다. 프롬프트 가이드는 중문과 영문 모두 되는 일로 적고, API 참조는 중문과 영문 모두 영상만 받는다고 적습니다. | API 참조(2026-12-25)가 프롬프트 가이드(중문 2026-12-10, 영문 2026-12-11)보다 최신입니다. 늘리기 작업(extend)으로 두면 영상만 넣습니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 대사 빠르기가 문서마다 다르게 적혀 있습니다. 프롬프트 가이드는 1초 10글자를 넘지 말라고만 하고, 공식 스킬은 주된 대사를 1초 4.5글자쯤으로 잡으라고 합니다. 10글자는 넘지 않기를 권하는 선이고 4.5글자가 보통 빠르기입니다. | 스킬은 2026-12-07, 프롬프트 가이드는 중문 2026-12-10, 영문 2026-12-11입니다. 부딪치는 값이 아니라 쓰임이 다릅니다. | [해피완 앱(중문)](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 총 길이와 비율을 글에 적는지가 다릅니다. 공식 스킬은 적지 말고 설정에 두라고 하고, 프롬프트 가이드의 예제는 첫 줄에 길이를 적습니다. | 프롬프트 가이드(중문 2026-12-10, 영문 2026-12-11)가 스킬(2026-12-07)보다 최신이지만, 규칙으로 또렷이 적은 것은 스킬입니다. 설정에 꼭 적고 글에는 안 적는 쪽을 따릅니다. | [해피완 앱(중문)](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 | 글 다듬기 도구(스킬)의 이름과 받는 곳이 다릅니다. 중문은 happywan.cn의 happywan-pe, 영문은 happywan.com의 happywan-pe-en입니다. | 프롬프트를 중문으로 쓰면 happywan-pe, 영문으로 쓰면 happywan-pe-en을 고르면 됩니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
-| 같은 내용이라도 영문으로 옮기면 글자 수가 훨씬 많아집니다. 가장 긴 공식 예시는 중문판이 1만 4천 글자쯤인데 영문판은 4만 5천 글자쯤이라, 영문 그대로 넣으면 25,000글자 한도를 넘어 뒤가 잘립니다. 글자 수는 직접 센 값입니다. | 영문판(2026-12-11)은 중문판(2026-12-10)을 옮긴 글이라고 첫머리에 적혀 있습니다. 긴 프롬프트는 중문으로 쓰는 쪽이 한도에 여유가 있습니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
+| 같은 내용이라도 영문으로 옮기면 글자 수가 훨씬 많아집니다. 가장 긴 공식 예시는 중문판이 1만 4천 글자쯤인데 영문판은 4만 5천 글자쯤이라, 영문 그대로 넣으면 25,000글자 한도를 넘어 API 작업이 실패합니다. 글자 수는 직접 센 값입니다. | 영문판(2026-12-11)은 중문판(2026-12-10)을 옮긴 글이라고 첫머리에 적혀 있습니다. 긴 프롬프트는 중문으로 쓰는 쪽이 한도에 여유가 있습니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
 
 ## 한도 값
 
@@ -265,7 +269,7 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
 | 프롬프트 길이 한도 | 25,000글자까지. 한자 한 자도 영문 글자 하나도 1글자로 셉니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
-| 길이 한도를 넘기면 | 잘립니다. 25,000글자를 넘는 뒷부분이 자동으로 잘립니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
+| 길이 한도를 넘기면 | 25,000글자를 넘기면 작업이 실패합니다. 결과를 조회하면 output.code에 InvalidParameter가 나옵니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 네거티브 프롬프트 | 네거티브 프롬프트를 넣는 항목이 없습니다. 요청 항목은 작업 종류, 해상도, 밝기 범위, 비율, 길이, 소리, 끝 장면 받기, 파일 형식, 워터마크 아홉입니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 참조 그림 수 | 0–50장 | 참조→영상, 영상 고치기 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
 | 참조 그림 수 | 처음 그림 1장 | 처음 그림→영상 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference) |
@@ -378,7 +382,7 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 |---|---|---|---|---|
 | 프롬프트 길이 한도 | 25,000글자까지. 한자 한 자도 영문 글자 하나도 1글자로 셉니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 프롬프트 길이 한도 | 한자 한 자 · 영문 글자 하나 · 기호 하나를 모두 1글자로 셉니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide) |
-| 길이 한도를 넘기면 | 잘립니다. 25,000글자를 넘는 뒷부분이 자동으로 잘립니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
+| 길이 한도를 넘기면 | 25,000글자를 넘기면 작업이 실패합니다. 결과를 조회하면 output.code에 InvalidParameter가 나옵니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 네거티브 프롬프트 | 네거티브 프롬프트를 넣는 항목이 없습니다. 요청 항목은 작업 종류, 해상도, 밝기 범위, 비율, 길이, 소리, 끝 장면 받기, 파일 형식, 워터마크 아홉입니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 참조 그림 수 | 0–50장 | 참조→영상, 영상 고치기 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
 | 참조 그림 수 | 처음 그림 1장 | 처음 그림→영상 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference) |
@@ -488,7 +492,7 @@ Continue @Video1 after its end for [5] seconds. First [event], then [event]. Sam
 |---|---|---|---|---|
 | 프롬프트 길이 한도 | 25,000글자까지 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 프롬프트 길이 한도 | 한자 한 자 · 영문 글자 하나 · 기호 하나를 모두 1글자로 셉니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/accuracy-tuning/happywan-prompt-guide) |
-| 길이 한도를 넘기면 | 잘립니다. 25,000글자를 넘는 뒷부분이 자동으로 잘립니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
+| 길이 한도를 넘기면 | 25,000글자를 넘기면 작업이 실패합니다. 결과를 조회하면 output.code에 InvalidParameter가 나옵니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 네거티브 프롬프트 | 네거티브 프롬프트를 넣는 항목이 없습니다. 요청 항목은 작업 종류, 해상도, 밝기 범위, 비율, 길이, 소리, 끝 장면 받기, 파일 형식, 워터마크 아홉입니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 참조 그림 수 | 0–50장 | 참조→영상, 영상 고치기 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |
 | 참조 그림 수 | 처음 그림 1장 | 처음 그림→영상 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/video-generation/happywan-video/create-task) |

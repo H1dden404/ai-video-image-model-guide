@@ -10,6 +10,10 @@
 
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/pixverse-v7.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
+## 공식 문서에서 달라진 점
+
+- PixVerse V7은 CLI 1.5.7부터 create edit --extend로 3–30초짜리 영상을 늘릴 수 있습니다. --duration에는 이어 붙인 영상의 전체 길이를 4–60초 사이의 정수로 넣습니다. 원본 길이를 초 단위로 올림한 값보다 1초 이상 길어야 하며, 생략하면 60초입니다. [CLI 안내](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) · [CLI 설정표](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/capabilities.json) · [옛 명령 설명](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) (2027-01-01)
+
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
@@ -357,7 +361,7 @@ shot2 | [5]–[10] 秒
 | 공식이 권하는 값 | 참조마다 맡은 일을 주고, 무엇을 지키고 무엇을 바꿀지 적습니다 | 참조→영상, 영상 고치기 | 권장 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/pixverse-v7-prompting/SKILL.md) |
 | 공식이 권하는 값 | 그림에 있는 것을 다시 묘사하지 말고, 그림의 자세에서 시작해 다음에 바뀌는 것을 적습니다 | 처음 그림→영상 | 권장 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/pixverse-v7-prompting/SKILL.md) |
 | 공식이 권하는 값 | 그대로 둘 것을 모두 적고 바꿀 것 하나를 또렷이 적습니다(앱 프롬프트 안내의 말) | 영상 고치기 | 권장 | [픽스버스](https://pixverse.ai/en/blog/pixverse-v7-prompt-guide) |
-| 지원 여부 | CLI 1.5.0에서 늘리기 명령(create extend)이 빠졌습니다 | 영상 늘리기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/skills/HEAD/skills/capabilities/edit-video.md) |
+| 지원 여부 | CLI 1.5.0에서 create extend가 빠졌습니다. 1.5.7부터 create edit --extend로 3–30초 영상을 전체 길이 최대 60초까지 늘릴 수 있습니다 | 영상 늘리기 | 공식 깃허브 | [깃허브](https://raw.githubusercontent.com/PixVerseAI/cli/HEAD/README.md) |
 
 </details>
 

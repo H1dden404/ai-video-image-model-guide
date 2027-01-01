@@ -10,11 +10,17 @@
 
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/qwen-image-3-0-pro.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
+## 공식 문서에서 달라진 점
+
+- Qwen-Image 편집 안내와 API 참조가 모두 참조 그림의 가로와 세로를 각각 384–2048픽셀로 권합니다. 입력 가능한 범위는 한 변에 1–8000픽셀입니다. [편집 안내 중문](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide) · [편집 안내 영문](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide) · [API 중문](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) · [API 영문](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) (2027-01-01)
+- Qwen Cloud에서 Qwen-Image 3.0·2.1로 그림을 고칠 때 크기를 적지 않으면 모델이 입력한 글을 보고 해상도를 정합니다. 여러 장 중 마지막 그림의 크기를 따르는 기본 설정은 2.0에 해당합니다. [공식 문서](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) (2027-01-01)
+- Qwen-Image 3.0 Pro·3.0·2.1 Pro·2.1 Turbo의 그림 생성과 편집에서 URL로 받으면 한 번에 1–6장입니다. b64_json으로 받으려면 동기 호출을 쓰고 n을 1로 지정하세요. 비동기 호출은 URL만 지원합니다. [API 중문](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) · [API 영문](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) · [Qwen Cloud 생성](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) · [Qwen Cloud 편집](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) (2027-01-01)
+
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
 |---|---|---|---|---|
-| 참조→이미지 | 4,500토큰 안을 권합니다. 모델 소개 페이지는 이것이 가장 많이 받는 양이라고 적었습니다. 글자로 바꾸는 세는 법은 공식 글에 없습니다. 큐원클라우드 문서에는 넘친 토큰을 잘라 낸다고 적혀 있습니다. | 그림마다 무엇을 가져오는지 적고, 넣은 차례대로 중문은 图1, 영문은 Image 1로 부릅니다. 중문 간체나 영문으로 쓰라고 권하며, 다른 말은 결과가 들쭉날쭉할 수 있다고 합니다. | 참조 그림은 3장까지입니다. 그림만 넣고 글을 비우면 오류가 납니다. 더 꼼꼼한 글 다듬기(agent)를 함께 켜도 오류가 납니다. 고칠 자리를 칠한 마스크는 OpenAI 호환 방식에서 받지 않습니다. | 참조 그림은 가로와 세로 384–2048픽셀을 권합니다. 같은 회사의 고치기 안내는 3072픽셀까지 권해 서로 다릅니다. 한 장은 10MB 까지입니다. 넣은 그림마다 값이 따로 들고, 2K로 뽑으면 3.0 Pro만 값이 두 배쯤이 됩니다. |
+| 참조→이미지 | 4,500토큰 안을 권합니다. 모델 소개 페이지는 이것이 가장 많이 받는 양이라고 적었습니다. 글자로 바꾸는 세는 법은 공식 글에 없습니다. 큐원클라우드 문서에는 넘친 토큰을 잘라 낸다고 적혀 있습니다. | 그림마다 무엇을 가져오는지 적고, 넣은 차례대로 중문은 图1, 영문은 Image 1로 부릅니다. 중문 간체나 영문으로 쓰라고 권하며, 다른 말은 결과가 들쭉날쭉할 수 있다고 합니다. | 참조 그림은 3장까지입니다. 그림만 넣고 글을 비우면 오류가 납니다. 더 꼼꼼한 글 다듬기(agent)를 함께 켜도 오류가 납니다. 고칠 자리를 칠한 마스크는 OpenAI 호환 방식에서 받지 않습니다. | 참조 그림은 가로와 세로 384–2048픽셀을 권합니다. 한 장은 10MB 까지입니다. 넣은 그림마다 값이 따로 들고, 2K로 뽑으면 3.0 Pro만 값이 두 배쯤이 됩니다. |
 | 글→이미지 | 「참조→이미지」과 같습니다. | 중문과 영문을 받습니다. 글을 자동으로 고쳐 쓰는 기능이 켜져 있어, 자세히 적었다면 끄라고 권합니다. 네거티브 프롬프트 항목이 있고, 큐원클라우드 문서는 그 항목을 500글자까지라고 적었습니다. | 참조 그림을 넣지 않는 방식입니다. 그림을 넣으면 참조→이미지로 바뀌고, 더 꼼꼼한 글 다듬기(agent)를 못 씁니다. 넓이는 2048×2048 까지이고 한 번에 6장까지 뽑습니다. | 2K로 뽑을 때 1:1은 2048×2048, 16:9는 2688×1536을 권합니다. 그림 속 글자는 제목이나 짧은 말만 넣으라고 합니다. 3.0 Pro는 2K 값이 1K의 두 배쯤이고, 3.0은 값이 같습니다. |
 
 ## 공식이 말하는 만드는 차례
@@ -110,8 +116,6 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 다른 점 | 권하는 쪽 | 중문 | 영문 |
 |---|---|---|---|
 | 글이 넘쳤을 때의 처리와 네거티브 프롬프트 항목의 한도가 큐원클라우드 문서에만 있습니다. 넘친 토큰은 잘리고, 네거티브 프롬프트는 500글자까지입니다. 중문과 영문 API 참조에는 두 값이 없습니다. | 중문 2026-12-04, 영문 2026-12-11, 큐원클라우드는 고친 날이 없습니다. 값이 부딪치지는 않고 한쪽에만 적혀 있습니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) |
-| 참조 그림의 권하는 크기가 문서끼리 다릅니다. API 참조는 384–2048픽셀, 그림 고치기 안내는 384–3072픽셀입니다. 중문과 영문이 똑같이 이렇습니다. | 안내(2026-12-24)가 API 참조(중문 2026-12-04, 영문 2026-12-11)보다 최신입니다. 그래도 두 값에 다 들어가는 2048 안쪽이 안전합니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide) | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
-| 여러 장을 넣었을 때 나오는 비율은 큐원클라우드에만 적혀 있습니다. 비율은 마지막 그림을 따른다고 합니다. 크기를 안 적으면 글을 보고 해상도를 정한다는 말은 두 문서에 다 있습니다. | 부딪치는 말은 아니고 한쪽에만 적혀 있습니다. 바라는 크기가 있으면 적어 두는 쪽이 안전합니다. | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 
 ## 한도 값
 
@@ -148,14 +152,14 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 만들 수 있는 해상도 | 가로 곱하기 세로가 512×512에서 2048×2048 사이 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 만들 수 있는 해상도 | 파일 형식: 주소로 받으면 PNG 그림입니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 화면 비율 | 1:8에서 8:1 사이면 마음대로 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) |
-| 한 번에 만드는 개수 | 1–6장(기본 1장) |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) |
+| 한 번에 만드는 개수 | URL로 받으면 1–6장(기본 1장)입니다. b64\_json으로 받으면 동기 호출에서만 1장입니다 |  | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 글에서 참조를 부르는 법 | 넣은 차례대로 번호를 붙입니다. 예시로 든 형식은 图1 · 图2, 또는 \[图1\] · \[图2\] | 참조→이미지 | 공식 문서 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide) |
 | 공식이 권하는 값 | 짧거나 두루뭉술한 글이면 자동 글 다듬기를 켜고, 자세히 적었거나 빨리 받아야 하면 끄기를 권합니다 | 글→이미지 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/text-to-image) |
 | 공식이 권하는 값 | 2K로 뽑을 때의 크기: 1:1은 2048×2048, 16:9는 2688×1536, 9:16은 1536×2688, 4:3은 2368×1728, 3:4는 1728×2368을 권합니다 | 글→이미지 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/text-to-image) |
 | 공식이 권하는 값 | 그림 속 글자는 짧게(제목이나 짧은 말만). 긴 글은 틀린 글자가 나오기 쉽습니다 | 글→이미지 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/text-to-image) |
 | 공식이 권하는 값 | 그림을 고칠 때의 자동 글 다듬기: 짧은 글이면 켜고, 자세히 적었거나 빨리 받아야 하면 끄기를 권합니다 | 참조→이미지 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide) |
 | 공식이 권하는 값 | 참조 그림은 가로와 세로 384–2048픽셀 | 참조→이미지 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-generation-and-editing-api-reference) |
-| 공식이 권하는 값 | 같은 회사 그림 고치기 안내는 384–3072픽셀을 권해 API 참조와 다릅니다 | 참조→이미지 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide) |
+| 공식이 권하는 값 | 그림 고치기 안내와 API 참조 모두 가로와 세로를 각각 384–2048픽셀로 권합니다 | 참조→이미지 | 권장 | [알리윈(중문)](https://help.aliyun.com/zh/model-studio/qwen-image-edit-guide) |
 
 </details>
 
@@ -190,18 +194,18 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 만들 수 있는 해상도 | 가로 곱하기 세로가 512×512에서 2048×2048 사이 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 만들 수 있는 해상도 | 파일 형식: 주소로 받으면 PNG 그림입니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 화면 비율 | 1:8에서 8:1 사이면 마음대로 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
-| 한 번에 만드는 개수 | 1–6장(기본 1장) |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
+| 한 번에 만드는 개수 | URL로 받으면 1–6장(기본 1장)입니다. b64\_json으로 받으면 동기 호출에서만 1장입니다 |  | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
 | 글에서 참조를 부르는 법 | 넣은 차례대로 번호를 붙입니다. 예시로 든 형식은 Image 1 · Image 2, 또는 \[Image 1\] · \[Image 2\] | 참조→이미지 | 공식 문서 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide) |
 | 공식이 권하는 값 | 짧거나 두루뭉술한 글이면 자동 글 다듬기를 켜고, 자세히 적었거나 빨리 받아야 하면 끄기를 권합니다 | 글→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/text-to-image) |
 | 공식이 권하는 값 | 2K로 뽑을 때의 크기: 1:1은 2048×2048, 16:9는 2688×1536, 9:16은 1536×2688, 4:3은 2368×1728, 3:4는 1728×2368을 권합니다 | 글→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/text-to-image) |
 | 공식이 권하는 값 | 그림 속 글자는 짧게(제목이나 짧은 말만). 긴 글은 틀린 글자가 나오기 쉽습니다 | 글→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/text-to-image) |
 | 공식이 권하는 값 | 그림을 고칠 때의 자동 글 다듬기: 짧은 글이면 켜고, 자세히 적었거나 빨리 받아야 하면 끄기를 권합니다 | 참조→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide) |
 | 공식이 권하는 값 | 참조 그림은 가로와 세로 384–2048픽셀 | 참조→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference) |
-| 공식이 권하는 값 | 같은 회사 그림 고치기 안내는 384–3072픽셀을 권해 API 참조와 다릅니다 | 참조→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide) |
+| 공식이 권하는 값 | 그림 고치기 안내와 API 참조 모두 가로와 세로를 각각 384–2048픽셀로 권합니다 | 참조→이미지 | 권장 | [알리바바 클라우드](https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide) |
 
 </details>
 
-<details><summary>큐원클라우드 API(영문 문서 · docs.qwencloud.com) (값 40개)</summary>
+<details><summary>큐원클라우드 API(영문 문서 · docs.qwencloud.com) (값 39개)</summary>
 
 | 항목 | 값 | 방식 | 등급 | 출처 |
 |---|---|---|---|---|
@@ -225,8 +229,8 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 조건에 따라 달라지는 값 | 그림만 넣고 글을 비우면: 글을 꼭 하나 함께 넣어야 합니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
 | 조건에 따라 달라지는 값 | 참조 그림을 넣으면: 넣은 그림마다 돈이 따로 듭니다. 모델 소개 페이지의 가격표: 배포 범위 International은 한 장에 0.003달러, Global은 0.00275달러 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/models/qwen-image-3-0-pro) |
 | 조건에 따라 달라지는 값 | 한국어처럼 다른 말로 프롬프트를 쓰면: 중문 간체나 영문으로 쓰라고 권합니다. 다른 말은 결과가 들쭉날쭉할 수 있다고 합니다 | 참조→이미지 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
-| 조건에 따라 달라지는 값 | 그림을 여러 장 넣으면: 나오는 비율은 마지막에 넣은 그림을 따르고, 크기를 안 적으면 글을 보고 해상도를 정한다고 적혀 있습니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
-| 조건에 따라 달라지는 값 | 한 변이 2048픽셀보다 긴 크기로 뽑으려면: 되는지 확실하지 않습니다. 같은 페이지 모델 표는 가로와 세로가 각각 512–2048픽셀이라고 적어, 넓이로 따지는 크기 항목 설명과 어긋납니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
+| 조건에 따라 달라지는 값 | 그림을 여러 장 넣으면: 크기를 안 적으면 글을 보고 해상도를 정합니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
+| 조건에 따라 달라지는 값 | 한 변이 2048픽셀보다 긴 크기로 뽑으려면: 한 변의 상한은 명시하지 않습니다. 출력 크기는 전체 픽셀 수와 가로세로 비율로 안내합니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 함께 쓸 수 없는 것 | 이 모델과 배경을 고르는 항목(background). OpenAI 호환 방식에서 받지 않습니다 |  | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
 | 함께 쓸 수 없는 것 | 참조 그림과 agent 방식 글 다듬기(prompt\_extend\_mode=agent). 넣으면 400 오류 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 함께 쓸 수 없는 것 | 이 모델과 마스크 항목, 파일을 바로 올리는 방식(multipart). OpenAI 호환 방식에서 받지 않습니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/image-editing) |
@@ -236,9 +240,8 @@ Take the person from Image 1, the [garment] from Image 2 and the pose from Image
 | 만들 수 있는 해상도 | 가로 곱하기 세로가 512×512에서 2048×2048 사이 |  | 공식 문서 | [큐원클라우드 1](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) [큐원클라우드 2](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 만들 수 있는 해상도 | 파일 형식: 주소로 받으면 PNG 그림입니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 화면 비율 | 1:8에서 8:1 사이면 마음대로 | 글→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) |
-| 화면 비율 | 1:8에서 8:1 사이라고 적혀 있습니다. 같은 페이지 모델 표의 한 변 512–2048픽셀과는 어긋납니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
-| 한 번에 만드는 개수 | 1–6장(기본 1장) | 글→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) |
-| 한 번에 만드는 개수 | 1–6장(기본 1장) | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
+| 화면 비율 | 1:8에서 8:1 사이입니다 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
+| 한 번에 만드는 개수 | URL로 받으면 1–6장(기본 1장)입니다. b64\_json으로 받으면 동기 호출에서만 1장입니다 |  | 공식 문서 | [큐원클라우드 1](https://docs.qwencloud.com/api-reference/image-generation/qwen-text-to-image) [큐원클라우드 2](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 글에서 참조를 부르는 법 | 넣은 차례대로 번호를 붙입니다. 예시로 든 형식은 Image 1 · Image 2 · Image 3 | 참조→이미지 | 공식 문서 | [큐원클라우드](https://docs.qwencloud.com/api-reference/image-generation/qwen-image-editing) |
 | 공식이 권하는 값 | 짧거나 두루뭉술한 글이면 자동 글 다듬기를 켜고, 자세히 적었거나 빨리 받아야 하면 끄기를 권합니다 | 글→이미지 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/text-to-image) |
 | 공식이 권하는 값 | 2K로 뽑을 때의 크기: 1:1은 2048×2048, 16:9는 2688×1536, 9:16은 1536×2688, 4:3은 2368×1728, 3:4는 1728×2368을 권합니다 | 글→이미지 | 권장 | [큐원클라우드](https://docs.qwencloud.com/developer-guides/image-generation/text-to-image) |

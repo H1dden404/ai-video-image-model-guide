@@ -10,6 +10,10 @@
 
 [웹에서 보기](https://h1dden404.github.io/ai-video-image-model-guide/models/seedream-5-0-flash.html) (공식 문장과 복사 단추가 있습니다) / [전체 표로 돌아가기](../README.md)
 
+## 공식 문서에서 달라진 점
+
+- 시드림 5.0 Pro와 Flash로 그림의 한 지점을 고칠 때는 좌표를 반올림한 뒤 x와 y가 각각 999를 넘지 않게 하세요. 오른쪽이나 아래쪽 가장자리에서 반올림한 값이 1,000이 될 수 있습니다. [공식 문서](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedream-5-0-pro-editing-guide.md) (2027-01-01)
+
 ## 방식마다 한도와 주의할 점
 
 | 방식 | 프롬프트 길이 | 쓸 때 주의할 점 | 참조를 섞는 한도 | 가장 좋은 조건 |
